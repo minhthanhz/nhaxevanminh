@@ -9,7 +9,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#main-content"><?php esc_html_e( 'Bỏ qua đến nội dung', 'van-minh-ticket' ); ?></a>
-<div class="topline"><div class="container topline-inner"><span>🚍 Đi muôn nơi, trọn niềm vui</span><a href="tel:1900633713">Tổng đài hỗ trợ <strong>1900 633 713</strong></a></div></div>
+<div class="topline"><div class="container topline-inner"><span>🚍 Đi muôn nơi, trọn niềm vui</span><a href="tel:1900575725">Tổng đài hỗ trợ <strong>1900 57 57 25</strong></a></div></div>
 <header class="site-header">
 	<div class="container header-inner">
 		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Nhà xe Văn Minh – Trang chủ">
@@ -18,9 +18,9 @@
 		<button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span><b class="screen-reader-text">Mở menu</b></button>
 		<nav class="primary-nav" id="primary-navigation" aria-label="Menu chính">
 			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'nav-list', 'fallback_cb' => false ) ); ?>
-			<?php if ( ! has_nav_menu( 'primary' ) ) : ?><ul class="nav-list"><li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Trang chủ</a></li><li><a href="<?php echo esc_url( home_url( '/#booking' ) ); ?>">Đặt Vé</a></li><li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">Văn Phòng</a></li><li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">Hóa Đơn</a></li><li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">Liên Hệ</a></li></ul><?php endif; ?>
+			<?php if ( ! has_nav_menu( 'primary' ) ) : ?><ul class="nav-list"><li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Trang chủ</a></li><li><a href="<?php echo esc_url( home_url( '/dat-ve/' ) ); ?>">Đặt Vé</a></li><li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">Văn Phòng</a></li><li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">Hóa Đơn</a></li><li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">Liên Hệ</a></li></ul><?php endif; ?>
 		</nav>
 		<a class="header-booking" href="tel:1900575725"><svg class="nav-phone-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.8 9 3.2l2 4.9-1.8 1.4a14.5 14.5 0 0 0 5.3 5.3l1.4-1.8 4.9 2-.6 2.4a2 2 0 0 1-2 1.5A15.5 15.5 0 0 1 5.1 5.8a2 2 0 0 1 1.5-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="booking-label">Đặt Vé Ngay</span></a>
-		<a class="header-phone" href="tel:1900633713"><span aria-hidden="true">☎</span><span><small>Đặt vé nhanh</small><strong>1900 633 713</strong></span></a>
+		<a class="header-phone" href="tel:1900575725"><span aria-hidden="true">☎</span><span><small>Đặt vé nhanh</small><strong>1900 57 57 25</strong></span></a>
 	</div>
 </header>

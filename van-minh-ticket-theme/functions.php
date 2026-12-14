@@ -26,26 +26,33 @@ add_action( 'wp_enqueue_scripts', 'van_minh_ticket_assets' );
 
 function van_minh_ticket_body_classes( $classes ) {
 	if ( is_front_page() ) { $classes[] = 'is-home'; }
+	if ( get_query_var( 'van_minh_ticket_booking' ) ) { $classes[] = 'is-ticket-booking'; }
 	return $classes;
 }
 add_filter( 'body_class', 'van_minh_ticket_body_classes' );
 
 function van_minh_ticket_register_route_rewrite() {
 	add_rewrite_rule( '^ve-xe/([a-z0-9-]+)/?$', 'index.php?van_minh_ticket_route=$matches[1]', 'top' );
-	if ( get_option( 'van_minh_ticket_route_rewrite_version' ) !== '1' ) {
+	add_rewrite_rule( '^dat-ve/?$', 'index.php?van_minh_ticket_booking=1', 'top' );
+	if ( get_option( 'van_minh_ticket_route_rewrite_version' ) !== '2' ) {
 		flush_rewrite_rules( false );
-		update_option( 'van_minh_ticket_route_rewrite_version', '1' );
+		update_option( 'van_minh_ticket_route_rewrite_version', '2' );
 	}
 }
 add_action( 'init', 'van_minh_ticket_register_route_rewrite' );
 
 function van_minh_ticket_route_query_var( $vars ) {
 	$vars[] = 'van_minh_ticket_route';
+	$vars[] = 'van_minh_ticket_booking';
 	return $vars;
 }
 add_filter( 'query_vars', 'van_minh_ticket_route_query_var' );
 
 function van_minh_ticket_route_template( $template ) {
+	if ( get_query_var( 'van_minh_ticket_booking' ) ) {
+		$booking_template = get_template_directory() . '/page-dat-ve.php';
+		if ( file_exists( $booking_template ) ) { return $booking_template; }
+	}
 	if ( get_query_var( 'van_minh_ticket_route' ) ) {
 		$route_template = get_template_directory() . '/route-results.php';
 		if ( file_exists( $route_template ) ) { return $route_template; }
