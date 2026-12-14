@@ -31,6 +31,17 @@ function van_minh_ticket_body_classes( $classes ) {
 }
 add_filter( 'body_class', 'van_minh_ticket_body_classes' );
 
+function van_minh_ticket_booking_menu_link( $items, $args ) {
+	if ( empty( $args->theme_location ) || 'primary' !== $args->theme_location ) { return $items; }
+	foreach ( $items as $item ) {
+		if ( 'dat-ve' === sanitize_title( $item->title ) ) {
+			$item->url = home_url( '/dat-ve/' );
+		}
+	}
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'van_minh_ticket_booking_menu_link', 10, 2 );
+
 function van_minh_ticket_register_route_rewrite() {
 	add_rewrite_rule( '^ve-xe/([a-z0-9-]+)/?$', 'index.php?van_minh_ticket_route=$matches[1]', 'top' );
 	add_rewrite_rule( '^dat-ve/?$', 'index.php?van_minh_ticket_booking=1', 'top' );

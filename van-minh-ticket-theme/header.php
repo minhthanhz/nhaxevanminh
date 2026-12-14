@@ -20,7 +20,7 @@
 			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_class' => 'nav-list', 'fallback_cb' => false ) ); ?>
 			<?php if ( ! has_nav_menu( 'primary' ) ) : ?><ul class="nav-list"><li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Trang chủ</a></li><li><a href="<?php echo esc_url( home_url( '/dat-ve/' ) ); ?>">Đặt Vé</a></li><li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">Văn Phòng</a></li><li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">Hóa Đơn</a></li><li><a href="<?php echo esc_url( home_url( '/#contact' ) ); ?>">Liên Hệ</a></li></ul><?php endif; ?>
 		</nav>
-		<a class="header-booking" href="tel:1900575725"><svg class="nav-phone-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 3.8 9 3.2l2 4.9-1.8 1.4a14.5 14.5 0 0 0 5.3 5.3l1.4-1.8 4.9 2-.6 2.4a2 2 0 0 1-2 1.5A15.5 15.5 0 0 1 5.1 5.8a2 2 0 0 1 1.5-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="booking-label">Đặt Vé Ngay</span></a>
+		<a class="header-booking" href="<?php echo esc_url( home_url( '/dat-ve/' ) ); ?>"><svg class="nav-phone-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 1 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 5v2m0 3v2m0 3v2m0 3v1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="booking-label">Đặt Vé Ngay</span></a>
 		<a class="header-phone" href="tel:1900575725"><span aria-hidden="true">☎</span><span><small>Đặt vé nhanh</small><strong>1900 57 57 25</strong></span></a>
 	</div>
 </header>
