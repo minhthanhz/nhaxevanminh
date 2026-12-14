@@ -161,7 +161,8 @@ body.is-home .booking-section .route-picker-option{font-weight:800}
 .pickup-point-icon{display:grid;width:30px;height:30px;flex:0 0 30px;place-items:center;border-radius:50%;background:#e8f5ed;color:#0b9c48}
 .pickup-point-icon svg{width:16px;height:16px;fill:currentColor;stroke:#fff;stroke-width:1.3}
 .dropoff-point-icon{display:grid;width:30px;height:30px;flex:0 0 30px;place-items:center;border-radius:50%;background:#e8f5ed;color:#0b9c48}
-.dropoff-point-icon svg{width:16px;height:16px;fill:currentColor;stroke:currentColor;stroke-width:1.6}
+.dropoff-point-icon{background:#e8f5ed!important;color:#0b9c48!important}
+.dropoff-point-icon svg{width:16px;height:16px;fill:#0b9c48;stroke:#0b9c48;stroke-width:1.6}
 .route-dropoff-list{margin:0;padding:10px 20px;border:1px solid #dce5ef;border-radius:14px;background:#f7f9fb;list-style:none}
 .route-dropoff-list li{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 14px;border-bottom:1px solid #e7edf3}
 .route-dropoff-list li:last-child{border-bottom:0}
@@ -172,6 +173,33 @@ body.is-home .booking-section .route-picker-option{font-weight:800}
 .route-points-frame{margin:24px 0 40px;padding:22px;border:1px solid #dce5ef;border-radius:20px;background:#fff}
 .route-points-frame>.route-pickup-section,.route-points-frame>.route-dropoff-section{margin:0;padding:0;border:0;border-radius:0;background:transparent}
 .route-points-frame>.route-dropoff-section{margin-top:26px;padding-top:0;border-top:0}
+.route-points-frame>.route-passenger-rules{margin-top:26px;padding-top:24px;border-top:1px solid #e7edf3}
+.route-passenger-rules h2{margin:0 0 20px;color:#172232;font-size:17px;font-weight:800;line-height:1.45}
+.route-passenger-rules h3{margin:20px 0 8px;color:#172232;font-size:15px;font-weight:800;line-height:1.45}
+.route-passenger-rules h3:first-of-type{margin-top:0}
+.route-passenger-rules p{margin:0;color:#3d4b61;font-size:14px;line-height:1.8}
+.route-passenger-rules strong{color:#168b39}
+.route-booking-policy{margin-top:26px;padding-top:24px;border-top:1px solid #e7edf3;color:#3d4b61}
+.route-booking-policy>h2,.route-booking-guide>h2{margin:0 0 16px;color:#172232;font-size:16px;font-weight:800;line-height:1.45}
+.route-booking-policy>h3{margin:16px 0;color:#168b39;font-size:14px;font-weight:800;line-height:1.5}
+.route-booking-policy>p,.route-booking-guide>p{margin:0 0 18px;color:#3d4b61;font-size:14px;line-height:1.9}
+.route-booking-guide{margin-top:34px}
+.route-booking-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.route-booking-guide-grid article{min-width:0;padding:18px;border:1px solid #dce5ef;border-radius:13px;background:#f7f9fb}
+.route-booking-guide-grid article>span{display:grid;width:32px;height:32px;place-items:center;margin-bottom:14px;border-radius:50%;background:#278f3a;color:#fff;font-size:14px;font-weight:800}
+.route-booking-guide-grid h3{margin:0 0 8px;color:#168b39;font-size:14px;font-weight:800;line-height:1.5}
+.route-booking-guide-grid p{margin:0;color:#52647b;font-size:13px;line-height:1.7}
+.route-faq-section{margin-top:26px;padding-top:24px;border-top:1px solid #e7edf3}
+.route-faq-section>h2{margin:0 0 16px;color:#172232;font-size:16px;font-weight:800;line-height:1.45}
+.route-faq-list{display:grid;gap:10px}
+.route-faq-list details{overflow:hidden;border:1px solid #dce5ef;border-radius:11px;background:#fff}
+.route-faq-list summary{display:flex;min-height:58px;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;color:#172232;font-size:14px;font-weight:700;cursor:pointer;list-style:none}
+.route-faq-list summary::-webkit-details-marker{display:none}
+.route-faq-list summary span{flex:0 0 auto;color:#168b39;font-size:22px;font-weight:400;line-height:1}
+.route-faq-list details[open] summary span{font-size:0}
+.route-faq-list details[open] summary span:after{content:"−";font-size:22px}
+.route-faq-list details>p{margin:0;padding:0 16px 16px;color:#52647b;font-size:13px;line-height:1.7}
+.route-faq-list a{color:#168b39;font-weight:700}
 .bus-results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .bus-result-card{min-width:0;padding:16px;border:1px solid #cbd7e7;border-radius:19px;background:#fff;box-shadow:0 2px 4px #172b4010}
 .bus-result-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
@@ -324,6 +352,22 @@ body.route-results-page .site-header{position:relative;top:auto;left:auto;transf
 .route-dropoff-list small{font-size:12px}
 .route-points-frame{margin:18px 0 28px;padding:16px;border-radius:18px}
 .route-points-frame>.route-dropoff-section{margin-top:20px;padding-top:0;border-top:0}
+.route-points-frame>.route-passenger-rules{margin-top:20px;padding-top:18px}
+.route-passenger-rules h2{font-size:16px;margin-bottom:16px}
+.route-passenger-rules h3{font-size:14px;margin-top:16px}
+.route-passenger-rules p{font-size:13px;line-height:1.75}
+.route-booking-policy{margin-top:20px;padding-top:18px}
+.route-booking-policy>h2,.route-booking-guide>h2{font-size:15px}
+.route-booking-policy>h3{font-size:13px}
+.route-booking-policy>p,.route-booking-guide>p{font-size:13px;line-height:1.8}
+.route-booking-guide{margin-top:26px}
+.route-booking-guide-grid{grid-template-columns:1fr;gap:10px}
+.route-booking-guide-grid article{padding:15px}
+.route-booking-guide-grid article>span{width:29px;height:29px;margin-bottom:10px}
+.route-faq-section{margin-top:20px;padding-top:18px}
+.route-faq-section>h2{font-size:15px}
+.route-faq-list summary{min-height:54px;padding:11px 13px;font-size:13px}
+.route-faq-list details>p{padding:0 13px 13px;font-size:12px}
 .route-info-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:22px}
 .route-info-stats>div{min-height:64px;padding:10px 12px}
 .route-info-section h3{margin-top:20px;font-size:14px}
@@ -479,9 +523,9 @@ body.route-results-page .site-header{position:relative;top:auto;left:auto;transf
 .ticket-search-submit{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;padding:0 16px;border:0;border-radius:28px;background:linear-gradient(110deg,#087727,#176b1e);color:#fff;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;box-shadow:0 7px 16px #17462932}
 .ticket-search-submit svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ticket-booking-content{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:14px 0 44px}
-.ticket-breadcrumb{display:flex;align-items:center;gap:10px;min-height:32px;color:#536274;font-size:13px}
-.ticket-breadcrumb a{display:grid;place-items:center;color:#1d2939}
-.ticket-breadcrumb svg{width:16px;height:16px;fill:currentColor}
+.ticket-breadcrumb{display:flex;align-items:center;gap:10px;min-height:32px;color:#15924b;font-size:13px;font-weight:700}
+.ticket-breadcrumb a{display:grid;place-items:center;color:#15924b}
+.ticket-breadcrumb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ticket-booking-content>h1{margin:8px 0 42px;color:#171b20;font-size:22px;font-weight:600}
 .ticket-route-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .ticket-route-panel{overflow:hidden;border:1px solid #d3e7d5;border-radius:18px;background:#fff;box-shadow:0 5px 16px #19334b0c}
@@ -565,6 +609,20 @@ body.is-ticket-booking .ticket-search-submit{width:152px;height:54px;padding:0 1
 .office-zalo-icon{overflow:hidden;padding:3px;border:1px solid #d5e2ee;border-radius:50%;background:#fff}.office-zalo-icon img{display:block;width:100%;height:100%;object-fit:contain}
 body.is-ticket-booking .booking-section .container{width:min(1200px,calc(100% - 48px));max-width:1200px}
 @media(max-width:700px){body.is-ticket-booking .booking-section .container{width:calc(100% - 28px);max-width:none}}
+.office-page-content{width:min(1200px,calc(100% - 48px));margin:0 auto;padding:18px 0 48px}
+.office-page-title{margin:8px 0 34px;color:#171b20;font-size:22px;font-weight:600}
+.office-page-section h2{margin:22px 0 16px;color:#273445;font-size:20px;font-weight:750}
+.office-page-section{padding:0;background:transparent}
+.office-page-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.office-page-tabs button{min-height:42px;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;padding:0 17px;border:1px solid #d9e4dc;border-radius:12px!important;background:#fff;color:#344455;font-size:13px;font-weight:700;cursor:pointer}
+.office-page-tabs button:hover,.office-page-tabs button.is-active{border-color:#15924b;background:#15924b;color:#fff}
+.office-directory-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.office-directory-cards .office-location-card{display:flex;min-width:0;min-height:82px;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid #dce5df;border-radius:15px;background:#fff;box-shadow:0 3px 11px #19334b0a}
+.office-location-card h3{margin:0;color:#23933b;font-size:15px;font-weight:750}
+.office-location-card p{margin:3px 0 0;color:#64748b;font-size:13px;line-height:1.45}
+.office-location-card>a{display:inline-flex;min-width:74px;min-height:38px;flex:0 0 auto;align-items:center;justify-content:center;padding:0 14px;border-radius:10px;background:#2e963b;color:#fff;font-size:13px;font-weight:750;white-space:nowrap}
+.office-location-card>a:hover{background:#1f7b2b}
+@media(max-width:700px){.office-page-content{width:calc(100% - 28px);padding:12px 0 32px}.office-page-title{margin:8px 0 24px;font-size:20px}.office-page-section h2{margin:18px 0 12px;font-size:18px}.office-page-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px}.office-page-tabs button{min-height:38px;flex:0 0 auto;padding:0 13px;font-size:12px}.office-directory-cards{grid-template-columns:1fr;gap:9px}.office-directory-cards .office-location-card{min-height:76px;padding:12px}.office-location-card h3{font-size:14px}.office-location-card p{font-size:12px}.office-location-card>a{min-width:68px;min-height:36px;padding:0 11px;font-size:12px}}
 .office-map-stage{position:relative;display:grid;min-height:500px;place-items:center}
 .office-map-stage>img{display:block;width:min(100%,290px);height:auto;max-height:520px;object-fit:contain}
 .office-map-badge{position:absolute;top:9%;left:50%;min-width:105px;padding:8px 14px;border-radius:8px;background:#00923f;color:#fff;text-align:center;font-size:15px;font-weight:800;box-shadow:0 7px 16px #00923f30;transform:translateX(-50%)}

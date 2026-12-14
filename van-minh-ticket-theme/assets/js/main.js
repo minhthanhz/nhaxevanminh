@@ -442,52 +442,87 @@
   }
   document.querySelectorAll('.office-system-section').forEach(function (section) {
     var tabs = section.querySelectorAll('.office-city-tabs [data-office-city]');
-    var list = section.querySelector('.office-location-list');
+    var list = section.querySelector('.office-location-list, .office-directory-cards');
     var emptyMessage = section.querySelector('.office-list-empty');
+    var cityHeading = section.querySelector('[data-office-city-heading]');
     var mapLabel = section.querySelector('[data-office-map-label]');
     if (!tabs.length || !list) return;
     var offices = {
       'ha-noi': [
         ['Văn Phòng Mỹ Đình', '172 Trần Bình - Phường Cầu Giấy - TP Hà Nội'],
-        ['Văn Phòng Trần Duy Hưng', '170A Trần Duy Hưng - Phường Yên Hòa - TP Hà Nội'],
-        ['Văn Phòng Yên Nghĩa', 'Bến Xe Yên Nghĩa - Phường Quang Trung - TP Hà Nội'],
         ['Văn Phòng Nước Ngầm', 'BX Nước Ngầm - Số 1 Đường Ngọc Hồi - Phường Yên Sở - TP Hà Nội'],
-        ['Văn Phòng Xuân Mai', 'Số 140 - Thôn Xuân Thủy - Xã Xuân Mai - TP Hà Nội']
+        ['Văn Phòng Trần Duy Hưng', '170A Trần Duy Hưng - Phường Yên Hòa - TP Hà Nội'],
+        ['Văn Phòng Xuân Mai', 'Số 140 - Thôn Xuân Thủy - Xã Xuân Mai - TP Hà Nội'],
+        ['Văn Phòng Yên Nghĩa', 'Bến Xe Yên Nghĩa - Phường Quang Trung - TP Hà Nội']
       ],
       'nghe-an': [
         ['Bến Xe Phía Đông', 'QL46 - Khối 3 - Phường Vinh Phú - Tỉnh Nghệ An'],
-        ['Văn Phòng Cầu Giát', 'Xã Quỳnh Lưu - Tỉnh Nghệ An'],
-        ['Văn Phòng Chợ Lò Vôi', 'Xóm Thái Thịnh - Vinh Lộc - Tỉnh Nghệ An'],
-        ['Văn Phòng Diễn Châu', 'Khối 3 - Xã Diễn Châu - Tỉnh Nghệ An'],
-        ['Văn Phòng Hoàng Mai', '303 Nguyễn Tất Thành - Phường Hoàng Mai - Tỉnh Nghệ An'],
-        ['Văn Phòng Mai Trang', 'Chợ Mai Trang - Phạm Nguyễn Du - Phường Cửa Lò - Tỉnh Nghệ An'],
-        ['Văn Phòng Quán Hành', 'Tổ Dân Phố Số 3 - Xã Nghi Lộc - Tỉnh Nghệ An'],
+        ['Đại Lý Cầu Rộ', 'Minh Đức - Kim Bảng - Tỉnh Nghệ An'],
+        ['Đại Lý Chợ Cồn', 'Đối Diện Đền Cả - Dương Nam - Xuân Lâm - Tỉnh Nghệ An'],
+        ['Đại Lý Chợ Hôm', '22 Nguyễn Xí - Phường Cửa Lò - Tỉnh Nghệ An'],
+        ['Đại Lý Chợ Nghi Quang', 'Cổng Chợ Nghi Quang - Xã Trung Lộc - Tỉnh Nghệ An'],
+        ['Đại Lý Chợ Rộc', 'Xóm 3 - Xã Quan Thành - Nghệ An (Chợ Rộc Xã Trung Thành Cũ)'],
+        ['Đại Lý Chợ Sơn', 'Xóm 1 - Xã Đông Lộc - Tỉnh Nghệ An'],
+        ['Đại Lý Cửa Lò', '263 Mai Thúc Loan - Phường Cửa Lò - Tỉnh Nghệ An'],
+        ['Đại Lý Diễn Thọ', 'Xã Tân Phú - Tỉnh Nghệ An'],
+        ['Đại Lý Hưng Hòa', '312 Đường Gom Ven Sông Lam - Xóm Phong Hảo - Phường Trường Vinh - Tỉnh Nghệ An'],
+        ['Đại Lý Hưng Lộc', '421 Lê Viết Thuật - Phường Vinh Lộc - Tỉnh Nghệ An'],
+        ['Đại Lý Mai Trang', 'Chợ Mai Trang - Phường Vinh Lộc - Tỉnh Nghệ An'],
+        ['Đại Lý Nam Đàn', '333 - Quốc Lộ 46 - Khối Mai Hắc Đế - Xã Vạn An - Tỉnh Nghệ An'],
+        ['Đại Lý Nam Giang', 'Ngã 4 Chợ Sáo - Xã Kim Liên - Tỉnh Nghệ An'],
+        ['Đại Lý Nghi Đức', '129 Sư Vạn Hạnh - Phường Vinh Phú - Tỉnh Nghệ An'],
+        ['Đại Lý Nghi Trường', 'Quán Cafe B&T - QL 46 - Xã Nghi Trường - Tỉnh Nghệ An'],
+        ['Đại Lý Ngọc Bích', 'KDT Hải Vân - Xã Diễn Châu - Tỉnh Nghệ An'],
+        ['Đại Lý Nguyễn Sinh Sắc', '4B Nguyễn Sinh Sắc - P. Thành Vinh - Tỉnh Nghệ An'],
+        ['Đại Lý Quán Bánh', '156 Thăng Long - Phường Vinh Hưng - Tỉnh Nghệ An'],
+        ['Đại Lý Quán Hành', 'Xóm 5 - Kim Hòa - Trung Lộc - Tỉnh Nghệ An'],
+        ['Đại Lý Thanh Chương', 'Khối 3A - Xã Đại Đồng - Tỉnh Nghệ An'],
+        ['Đại Lý Trung Đô', '165 Nguyễn Du - Phường Trường Vinh - Tỉnh Nghệ An'],
+        ['Đại Lý Yên Thành', 'Xóm Tân Quang - Xã Yên Thành - Tỉnh Nghệ An'],
         ['Phòng Chờ Trường Chinh', 'Số 239 Trường Chinh - Phường Thành Vinh - Tỉnh Nghệ An'],
+        ['Văn Phòng Cầu Giát', 'Xã Quỳnh Lưu - Tỉnh Nghệ An'],
         ['Văn Phòng Chợ Bông', 'Xã Hợp Minh - Tỉnh Nghệ An'],
+        ['Văn Phòng Chợ Lò Vôi', 'Xóm Thái Thịnh - Vinh Lộc - Tỉnh Nghệ An'],
         ['Văn Phòng Cửa Lò', 'Đường Mai Thúc Loan - Khối 4 - Phường Cửa Lò - Tỉnh Nghệ An'],
+        ['Văn Phòng Diễn Châu', 'Khối 3 - Xã Diễn Châu - Tỉnh Nghệ An'],
         ['Văn Phòng Diễn Kỷ', 'Ngã 3 Cầu Bùng - Xã Đức Châu - Tỉnh Nghệ An'],
+        ['Văn Phòng Hoàng Mai', '303 Nguyễn Tất Thành - Phường Hoàng Mai - Tỉnh Nghệ An'],
         ['Văn Phòng Lý Thường Kiệt', '110 Lý Thường Kiệt - Phường Thành Vinh - Tỉnh Nghệ An'],
+        ['Văn Phòng Mai Trang', 'Chợ Mai Trang - Phạm Nguyễn Du - Phường Cửa Lò - Tỉnh Nghệ An'],
         ['Văn Phòng Nam Cấm', 'Ngã 3 Nam Cấm - Xã Trung Lộc - Tỉnh Nghệ An'],
+        ['Văn Phòng Quán Hành', 'Tổ Dân Phố Số 3 - Xã Nghi Lộc - Tỉnh Nghệ An'],
         ['Văn Phòng Yên Lý', 'Ngã 3 Yên Lý - Xã Hưng Châu - Tỉnh Nghệ An']
+      ],
+      'ha-tinh': [
+        ['Bến Xe Hà Tĩnh', 'Thôn Bắc Thượng - Phường Hà Huy Tập - Tỉnh Hà Tĩnh'],
+        ['Đại Lý Bắc Hồng Lĩnh', '174 Đường Nguyễn Ái Quốc - Phường Bắc Hồng Lĩnh - Tỉnh Hà Tĩnh'],
+        ['Đại Lý Bắc Trang', 'Thôn An Lộc - Xã Mai Phụ - Tỉnh Hà Tĩnh'],
+        ['Đại Lý Hà Huy Tập', '123 Hà Huy Tập - Phường Thành Sen - Tỉnh Hà Tĩnh'],
+        ['Đại Lý Mai Phụ', 'Thôn Hợp Tiến - Xã Mai Phụ - Tỉnh Hà Tĩnh'],
+        ['Đại Lý Nguyễn Du', '393 Nguyễn Du - Phường Thành Sen - Tỉnh Hà Tĩnh'],
+        ['Đại Lý Quang Trung', '512 Quang Trung - Phường Trần Phú - Tỉnh Hà Tĩnh'],
+        ['Đại Lý Thịnh Lộc', 'Thôn Yên Định - Xã Lộc Hà - Tỉnh Hà Tĩnh'],
+        ['Văn Phòng Cẩm Xuyên', '233 Hà Huy Tập - Xã Cẩm Xuyên - Tỉnh Hà Tĩnh'],
+        ['Văn Phòng Can Lộc', 'Khối 9 - Bắc Nghèn - Xã Can Lộc - Tỉnh Hà Tĩnh'],
+        ['Văn Phòng Cương Gián', 'Thôn Bắc Sơn - Xã Cổ Đạm - Tỉnh Hà Tĩnh'],
+        ['Văn Phòng Gia Lách', '15 Đường Xô Viết Nghệ Tĩnh - Bắc Ngã 3 Gia Lách - Xã Nghi Xuân - Tỉnh Hà Tĩnh'],
+        ['Văn Phòng Hồng Lĩnh', '33 Quang Trung - Phường Nam Hồng Lĩnh - Tỉnh Hà Tĩnh'],
+        ['Văn Phòng Kỳ Anh', '487 Lê Đại Hành - Phường Sông Trí - Tỉnh Hà Tĩnh'],
+        ['Văn Phòng Lê Duẩn', '61 Lê Duẩn - Phường Thành Sen - Tỉnh Hà Tĩnh'],
+        ['Văn Phòng Thạch Châu', 'Ngã 4 Thị Tứ Thạch Châu - Xã Mai Phụ - Tỉnh Hà Tĩnh'],
+        ['Văn Phòng Thạch Hà', 'Vòng Xuyên Đường Tránh Thạch Long - Xã Thạch Hà - Tỉnh Hà Tĩnh']
+      ],
+      'quang-tri': [
+        ['Văn Phòng Đồng Hới', '109 Trần Hưng Đạo - Phường Đồng Hới - Tỉnh Quảng Trị']
       ],
       'da-nang': [
         ['Văn Phòng Nam Trân', '120 Nam Trân - Phường Hòa Khánh - TP Đà Nẵng']
-      ],      'quang-binh': [
-        ['Văn Phòng Đồng Hới', '109 Lý Thường Kiệt, P. Đồng Hới, Quảng Bình']
-      ],      'ha-tinh': [
-        ['Bến Xe Hà Tĩnh', 'Thôn Bắc Thượng - Phường Hà Huy Tập - Tỉnh Hà Tĩnh'],
-        ['Văn Phòng Cẩm Xuyên', '233 Hà Huy Tập - Xã Cẩm Xuyên - Tỉnh Hà Tĩnh'],
-        ['Văn Phòng Cương Gián', 'Thôn Bắc Sơn - Xã Cổ Đạm - Tỉnh Hà Tĩnh'],
-        ['Văn Phòng Hồng Lĩnh', '33 Quang Trung - Phường Nam Hồng Lĩnh - Tỉnh Hà Tĩnh'],
-        ['Văn Phòng Lê Duẩn', '61 Lê Duẩn - Phường Thành Sen - Tỉnh Hà Tĩnh'],
-        ['Văn Phòng Thạch Hà', 'Vòng Xuyên Đường Tránh Thạch Long - Xã Thạch Hà - Tỉnh Hà Tĩnh'],
-        ['Văn Phòng Can Lộc', 'Khối 9 - Bắc Nghèn - Xã Can Lộc - Tỉnh Hà Tĩnh'],
-        ['Văn Phòng Gia Lách', 'Ngã 3 Gia Lách - Xã Nghi Xuân - Tỉnh Hà Tĩnh'],
-        ['Văn Phòng Kỳ Anh', '487 Lê Đại Hành - Phường Sông Trí - Tỉnh Hà Tĩnh'],
-        ['Văn Phòng Thạch Châu', 'Ngã 4 Thị Tứ Thạch Châu - Xã Mai Phụ - Tỉnh Hà Tĩnh']
       ]
-    };
-    function selectCity(city) {
+    };    function selectCity(city) {
+      if (cityHeading) {
+        var cityNames = { 'ha-noi': 'Hà Nội', 'nghe-an': 'Nghệ An', 'ha-tinh': 'Hà Tĩnh', 'quang-tri': 'Quảng Trị', 'da-nang': 'Đà Nẵng' };
+        cityHeading.textContent = 'Văn Phòng Văn Minh Tại ' + (cityNames[city] || 'Hà Nội');
+      }
       tabs.forEach(function (tab) {
         var selected = tab.getAttribute('data-office-city') === city;
         tab.classList.toggle('is-active', selected);
@@ -496,6 +531,15 @@
       list.textContent = '';
       var locations = offices[city] || [];
       locations.forEach(function (location) {
+        if (list.classList.contains('office-directory-cards')) {
+          var card = document.createElement('article');
+          card.className = 'office-location-card';
+          card.innerHTML = '<div><h3></h3><p></p></div><a href="tel:1900575725">Liên Hệ</a>';
+          card.querySelector('h3').textContent = location[0];
+          card.querySelector('p').textContent = location[1];
+          list.appendChild(card);
+          return;
+        }
         var row = document.createElement('div');
         row.className = 'office-location-item';
         row.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong></strong><small></small></span>';

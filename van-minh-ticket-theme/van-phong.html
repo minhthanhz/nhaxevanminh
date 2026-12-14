@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Văn Phòng | Xe Văn Minh</title>
+	<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="ticket-booking-page is-ticket-booking is-home">
+<a class="skip-link" href="#main-content">Bỏ qua đến nội dung</a><header class="site-header"><div class="container header-inner">
+	<a class="brand" href="preview.html" aria-label="Nhà xe Văn Minh - Trang chủ"><img class="site-logo" src="assets/images/Logo-Van-Minh.png" alt="Nhà xe Văn Minh"></a>
+	<button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span><b class="screen-reader-text">Mở menu</b></button>
+	<nav class="primary-nav" id="primary-navigation" aria-label="Menu chính"><ul class="nav-list"><li><a href="preview.html">Trang chủ</a></li><li><a href="dat-ve.html">Đặt Vé</a></li><li><a href="van-phong.html" aria-current="page">Văn Phòng</a></li><li><a href="preview.html#contact">Hóa Đơn</a></li><li><a href="preview.html#contact">Liên Hệ</a></li></ul></nav>
+	<a class="header-booking" href="dat-ve.html"><span class="booking-label">Đặt Vé Ngay</span></a>
+	<a class="header-phone" href="tel:0941859966"><span aria-hidden="true">☎</span><span><small>Hotline Đặt Vé</small><strong>0941 859 966</strong></span></a>
+</div></header><main id="main-content" class="ticket-booking-page"><section class="booking-section" id="booking">
+	<div class="container">
+		<div class="booking-card booking-card-reveal">
+			<form class="booking-form" action="#" data-results-base="route-results.html" data-results-mode="preview" method="get">
+				<label class="field"><span class="input-wrap"><svg class="booking-icon pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><select name="from" aria-label="Điểm đi" required><option value="">Chọn điểm đi</option><option>Hà Nội</option><option>Vinh</option><option>Hà Tĩnh</option><option>Đà Nẵng</option></select><span class="select-chevron" aria-hidden="true"></span></span></label>
+				<button class="swap-button" type="button" aria-label="Đổi điểm đi và điểm đến" title="Đổi điểm đi và điểm đến"><svg class="booking-icon swap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3-3m3 3-3 3M20 16H5l3 3m-3-3 3-3"/></svg></button>
+				<label class="field"><span class="input-wrap"><svg class="booking-icon flag-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1c6-4 8 4 14 0v10c-6 4-8-4-14 0"/></svg><select name="to" aria-label="Điểm đến" required><option value="">Chọn điểm đến</option><option>Hà Nội</option><option>Vinh</option><option>Hà Tĩnh</option><option>Đà Nẵng</option></select><span class="select-chevron" aria-hidden="true"></span></span></label>
+				<label class="field"><span class="input-wrap"><svg class="booking-icon calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg><input type="date" name="departure" aria-label="Ngày đi" required></span></label>
+				<button class="booking-search" type="submit"><svg class="booking-icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Tìm chuyến</span></button>
+			</form>
+		</div>
+	</div>
+	</section><div class="office-page-content">
+	<nav class="ticket-breadcrumb" aria-label="Đường dẫn"><a href="preview.html" aria-label="Trang chủ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5.5 9v11h13V9"/><path d="M9 20v-6h6v6"/></svg></a><span aria-hidden="true">/</span><span>Văn Phòng</span></nav>
+	<h1 class="office-page-title">Địa Chỉ Văn Phòng | Xe Văn Minh</h1>
+	<section class="office-system-section office-page-section" aria-label="Danh sách văn phòng Văn Minh">
+		<div class="office-page-tabs office-city-tabs" role="tablist" aria-label="Chọn tỉnh thành">
+			<button class="is-active" type="button" role="tab" aria-selected="true" data-office-city="ha-noi">Hà Nội</button>
+			<button type="button" role="tab" aria-selected="false" data-office-city="nghe-an">Nghệ An</button>
+			<button type="button" role="tab" aria-selected="false" data-office-city="ha-tinh">Hà Tĩnh</button>
+			<button type="button" role="tab" aria-selected="false" data-office-city="quang-tri">Quảng Trị</button>
+			<button type="button" role="tab" aria-selected="false" data-office-city="da-nang">Đà Nẵng</button>
+		</div>
+		<h2 data-office-city-heading>Văn Phòng Văn Minh Tại Hà Nội</h2>
+		<div class="office-directory-cards" aria-live="polite"></div>
+		<p class="office-list-empty" hidden>Thông tin địa chỉ đang được cập nhật. Vui lòng liên hệ tổng đài để được hỗ trợ.</p>
+	</section>
+</div></main><footer class="site-footer" id="contact">
+	<div class="footer-panel container">
+		<div class="footer-grid">
+			<div class="footer-about">
+				<a class="footer-logo-link" href="preview.html#top" aria-label="Nhà xe Văn Minh — Trang chủ"><img class="footer-logo" src="assets/images/Logo-Van-Minh.png" alt="Nhà xe Văn Minh"></a><div class="footer-details"><p class="footer-company-name"><b>NH&#192; XE V&#258;N MINH - &#272;&#7840;I L&#221; ADAM VI&#7878;T</b></p><p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:contact@nhaxevanminh.vn">contact@nhaxevanminh.vn</a></p><p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2Z"/></svg><span>T&#7893;ng &#273;&#224;i &#273;&#7863;t v&#233;: <a href="tel:1900575725">1900 57 57 25</a> - <a href="tel:02438506999">0243 850 6999</a></span></p><p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2Z"/></svg><span>Hotline 24/7: <a href="tel:0888389996">0888 389 996</a> - <a href="tel:0915383663">0915 383 663</a></span></p><p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Th&#7901;i gian l&#224;m vi&#7879;c: 06:00 - 23:59 (Th&#7913; 2 - Ch&#7911; Nh&#7853;t)</span></p></div></div>
+			<div><h2>V&#7873; Ch&#250;ng T&#244;i</h2><ul class="footer-links"><li><a href="preview.html#why-us">Gi&#7899;i thi&#7879;u</a></li><li><a href="preview.html#contact">Li&#234;n h&#7879;</a></li><li><a href="dat-ve.html">Th&#7911; t&#7909;c thanh to&#225;n</a></li><li><a href="preview.html#faq">Ch&#237;nh s&#225;ch &#273;&#7893;i tr&#7843;</a></li><li><a href="preview.html#faq">Ch&#237;nh s&#225;ch &amp; &#272;i&#7873;u kho&#7843;n s&#7917; d&#7909;ng</a></li></ul></div>
+			<div><h2>Tuy&#7871;n Xe N&#7893;i B&#7853;t</h2><ul class="footer-links"><li><a href="preview.html#routes">Xe Gi&#432;&#7901;ng N&#7857;m H&#224; N&#7897;i - Ngh&#7879; An</a></li><li><a href="preview.html#routes">Xe Gi&#432;&#7901;ng N&#7857;m H&#224; N&#7897;i - H&#224; T&#297;nh</a></li><li><a href="preview.html#routes">Xe Gi&#432;&#7901;ng N&#7857;m H&#224; N&#7897;i - K&#7923; Anh</a></li><li><a href="preview.html#routes">Xe Gi&#432;&#7901;ng N&#7857;m H&#224; N&#7897;i - Qu&#7843;ng B&#236;nh</a></li><li><a href="preview.html#routes">Xe Gi&#432;&#7901;ng N&#7857;m H&#224; N&#7897;i - &#272;&#224; N&#7861;ng</a></li></ul></div>
+		</div>
+		<div class="footer-bottom"><span>Copyright &copy; 2026 Nh&#224; Xe V&#259;n Minh &ndash; All Rights Reserved. Designed by Adam Vi&#7879;t Group</span></div>
+	</div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

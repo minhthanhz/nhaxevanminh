@@ -139,11 +139,275 @@
   var displayDate=dateParts.length===3?dateParts[2]+'/'+dateParts[1]+'/'+dateParts[0]:'';
   document.querySelector('.results-date-label').textContent=displayDate;
   document.querySelectorAll('.route-info-date').forEach(function(node){node.textContent=displayDate;});
-  var routePointsFrame=to==='Nghệ An'?document.createElement('div'):null; if(routePointsFrame){routePointsFrame.className='route-points-frame';document.querySelector('.route-info-section').after(routePointsFrame);}
+  if(from==='Hà Nội'&&to==='Hà Tĩnh'){
+    var haTinhBusData={
+      'Limousine 21 Phòng VIP':{price:'Từ 510.000đ',meta:'27 chuyến · 07:45–23:25'},
+      'Giường Nằm 38 Chỗ':{price:'Từ 340.000đ',meta:'7 chuyến · 08:20–22:11'},
+      'Giường Nằm 32 Chỗ':{price:'Từ 370.000đ',meta:'4 chuyến · 09:00–19:10'},
+      'Giường Nằm 34 Chỗ':{price:'Từ 350.000đ',meta:'5 chuyến · 13:40–23:14'}
+    };
+    var haTinhBusOrder=['Limousine 21 Phòng VIP','Giường Nằm 38 Chỗ','Giường Nằm 32 Chỗ','Giường Nằm 34 Chỗ'];
+    var busGrid=document.querySelector('.bus-results-grid');
+    var busCards=Array.from(busGrid.querySelectorAll('.bus-result-card'));
+    haTinhBusOrder.forEach(function(name){
+      var card=busCards.find(function(item){return item.querySelector('h2').textContent.trim()===name;});
+      if(!card)return;
+      card.querySelector('.bus-result-price strong').textContent=haTinhBusData[name].price;
+      card.querySelector('.bus-result-meta span').textContent=haTinhBusData[name].meta;
+      busGrid.appendChild(card);
+    });
+    var routeInfo=document.querySelector('.route-info-section');
+    var routeStats=routeInfo.querySelectorAll('.route-info-stats strong');
+    routeStats[0].textContent='350 Km';
+    routeStats[1].textContent='7 Tiếng';
+    routeStats[2].textContent='07:45';
+    routeStats[3].textContent='23:25';
+    var infoParagraphs=routeInfo.querySelectorAll(':scope > p');
+    infoParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>43 chuyến</strong> từ Hà Nội đi Hà Tĩnh. Chuyến đầu tiên khởi hành lúc <strong>07:45</strong> và chuyến cuối cùng khởi hành lúc <strong>23:25</strong>.';
+    infoParagraphs[2].innerHTML='Tuyến Hà Nội – Hà Tĩnh có quãng đường khoảng <strong>350 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>7 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    routeInfo.querySelector('.route-info-table tbody tr:last-child td').textContent='43 chuyến';
+    var vehicleCounts={'Limousine 21 Phòng VIP':'27','Giường Nằm 38 Chỗ':'7','Giường Nằm 32 Chỗ':'4','Giường Nằm 34 Chỗ':'5'};
+    routeInfo.querySelectorAll('.route-info-vehicle-list li').forEach(function(item){var name=item.querySelector('strong').textContent.trim();item.innerHTML='<strong>'+name+'</strong> (1 tuyến - '+vehicleCounts[name]+' chuyến/ngày)';});
+  }
+  if(from==='Hà Nội'&&to==='Kỳ Anh'){
+    var kyAnhBusData={
+      'Limousine 21 Phòng VIP':{price:'Từ 560.000đ',meta:'7 chuyến · 08:50–23:20'},
+      'Giường Nằm 38 Chỗ':{price:'Từ 390.000đ',meta:'2 chuyến · 09:45–22:10'}
+    };
+    var kyAnhBusOrder=['Limousine 21 Phòng VIP','Giường Nằm 38 Chỗ'];
+    var kyAnhBusGrid=document.querySelector('.bus-results-grid');
+    var kyAnhCards=Array.from(kyAnhBusGrid.querySelectorAll('.bus-result-card'));
+    kyAnhBusOrder.forEach(function(name){
+      var card=kyAnhCards.find(function(item){return item.querySelector('h2').textContent.trim()===name;});
+      if(!card)return;
+      card.hidden=false;
+      card.querySelector('.bus-result-price strong').textContent=kyAnhBusData[name].price;
+      card.querySelector('.bus-result-meta span').textContent=kyAnhBusData[name].meta;
+      kyAnhBusGrid.appendChild(card);
+    });
+    kyAnhCards.forEach(function(card){if(!kyAnhBusOrder.includes(card.querySelector('h2').textContent.trim()))card.hidden=true;});
+    var kyAnhRouteInfo=document.querySelector('.route-info-section');
+    var kyAnhStats=kyAnhRouteInfo.querySelectorAll('.route-info-stats strong');
+    kyAnhStats[0].textContent='410 Km';kyAnhStats[1].textContent='8,5 Tiếng';kyAnhStats[2].textContent='08:50';kyAnhStats[3].textContent='23:20';
+    var kyAnhParagraphs=kyAnhRouteInfo.querySelectorAll(':scope > p');
+    kyAnhParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>9 chuyến</strong> từ Hà Nội đi Kỳ Anh. Chuyến đầu tiên khởi hành lúc <strong>08:50</strong> và chuyến cuối cùng khởi hành lúc <strong>23:20</strong>.';
+    kyAnhParagraphs[2].innerHTML='Tuyến Hà Nội – Kỳ Anh có quãng đường khoảng <strong>410 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>8,5 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    kyAnhParagraphs[3].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, giá vé xe Văn Minh tuyến Hà Nội – Kỳ Anh dao động từ <strong>390.000đ</strong> đến <strong>560.000đ</strong>. Giá cụ thể phụ thuộc vào chuyến và dòng xe hành khách lựa chọn tại thời điểm đặt vé.';
+    var kyAnhRows=kyAnhRouteInfo.querySelectorAll('.route-info-table tbody tr');
+    kyAnhRows[2].lastElementChild.textContent='390.000đ – 560.000đ';
+    kyAnhRows[3].lastElementChild.textContent='9 chuyến';
+    var kyAnhVehicleList=kyAnhRouteInfo.querySelector('.route-info-vehicle-list');
+    kyAnhVehicleList.innerHTML='<li><strong>Limousine 21 Phòng VIP</strong> (1 tuyến - 7 chuyến/ngày)</li><li><strong>Giường Nằm 38 Chỗ</strong> (1 tuyến - 2 chuyến/ngày)</li>';
+  }
+  if(from==='Kỳ Anh'&&to==='Đà Nẵng'){
+    var kyAnhDaNangGrid=document.querySelector('.bus-results-grid');
+    var kyAnhDaNangCards=Array.from(kyAnhDaNangGrid.querySelectorAll('.bus-result-card'));
+    var kyAnhDaNangLimo=kyAnhDaNangCards.find(function(card){return card.querySelector('h2').textContent.trim()==='Limousine 21 Phòng VIP';});
+    kyAnhDaNangCards.forEach(function(card){card.hidden=card!==kyAnhDaNangLimo;});
+    if(kyAnhDaNangLimo){kyAnhDaNangLimo.hidden=false;kyAnhDaNangLimo.querySelector('.bus-result-price strong').textContent='Từ 650.000đ';kyAnhDaNangLimo.querySelector('.bus-result-meta span').textContent='6 chuyến · 00:35–23:15';kyAnhDaNangGrid.appendChild(kyAnhDaNangLimo);}
+    var kyAnhDaNangInfo=document.querySelector('.route-info-section');
+    var kyAnhDaNangStats=kyAnhDaNangInfo.querySelectorAll('.route-info-stats strong');
+    kyAnhDaNangStats[0].textContent='350 Km';kyAnhDaNangStats[1].textContent='7 Tiếng';kyAnhDaNangStats[2].textContent='00:35';kyAnhDaNangStats[3].textContent='23:15';
+    var kyAnhDaNangParagraphs=kyAnhDaNangInfo.querySelectorAll(':scope > p');
+    kyAnhDaNangParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>6 chuyến</strong> từ Kỳ Anh đi Đà Nẵng. Chuyến đầu tiên khởi hành lúc <strong>00:35</strong> và chuyến cuối cùng khởi hành lúc <strong>23:15</strong>.';
+    kyAnhDaNangParagraphs[2].innerHTML='Tuyến Kỳ Anh – Đà Nẵng có quãng đường khoảng <strong>350 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>7 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    kyAnhDaNangParagraphs[3].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, giá vé xe Văn Minh tuyến Kỳ Anh – Đà Nẵng là <strong>650.000đ</strong>. Giá cụ thể phụ thuộc vào chuyến và dòng xe hành khách lựa chọn tại thời điểm đặt vé.';
+    var kyAnhDaNangRows=kyAnhDaNangInfo.querySelectorAll('.route-info-table tbody tr');
+    kyAnhDaNangRows[2].lastElementChild.textContent='650.000đ – 650.000đ';kyAnhDaNangRows[3].lastElementChild.textContent='6 chuyến';
+    kyAnhDaNangInfo.querySelector('.route-info-vehicle-list').innerHTML='<li><strong>Limousine 21 Phòng VIP</strong> (1 tuyến - 6 chuyến/ngày)</li>';
+  }
+  if(from==='Kỳ Anh'&&to==='Hà Nội'){
+    var kyAnhHanoiGrid=document.querySelector('.bus-results-grid');
+    var kyAnhHanoiCards=Array.from(kyAnhHanoiGrid.querySelectorAll('.bus-result-card'));
+    var kyAnhHanoiData={'Limousine 21 Phòng VIP':{price:'Từ 560.000đ',meta:'8 chuyến · 03:40–22:20'},'Giường Nằm 38 Chỗ':{price:'Từ 390.000đ',meta:'1 chuyến · 20:00'}};
+    var kyAnhHanoiOrder=['Limousine 21 Phòng VIP','Giường Nằm 38 Chỗ'];
+    kyAnhHanoiOrder.forEach(function(name){var card=kyAnhHanoiCards.find(function(item){return item.querySelector('h2').textContent.trim()===name;});if(!card)return;card.hidden=false;card.querySelector('.bus-result-price strong').textContent=kyAnhHanoiData[name].price;card.querySelector('.bus-result-meta span').textContent=kyAnhHanoiData[name].meta;kyAnhHanoiGrid.appendChild(card);});
+    kyAnhHanoiCards.forEach(function(card){if(!kyAnhHanoiOrder.includes(card.querySelector('h2').textContent.trim()))card.hidden=true;});
+    var kyAnhHanoiInfo=document.querySelector('.route-info-section');
+    var kyAnhHanoiStats=kyAnhHanoiInfo.querySelectorAll('.route-info-stats strong');
+    kyAnhHanoiStats[0].textContent='410 Km';kyAnhHanoiStats[1].textContent='8,5 Tiếng';kyAnhHanoiStats[2].textContent='03:40';kyAnhHanoiStats[3].textContent='22:20';
+    var kyAnhHanoiParagraphs=kyAnhHanoiInfo.querySelectorAll(':scope > p');
+    kyAnhHanoiParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>9 chuyến</strong> từ Kỳ Anh đi Hà Nội. Chuyến đầu tiên khởi hành lúc <strong>03:40</strong> và chuyến cuối cùng khởi hành lúc <strong>22:20</strong>.';
+    kyAnhHanoiParagraphs[2].innerHTML='Tuyến Kỳ Anh – Hà Nội có quãng đường khoảng <strong>410 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>8,5 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    kyAnhHanoiParagraphs[3].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, giá vé xe Văn Minh tuyến Kỳ Anh – Hà Nội dao động từ <strong>390.000đ</strong> đến <strong>560.000đ</strong>. Giá cụ thể phụ thuộc vào chuyến và dòng xe hành khách lựa chọn tại thời điểm đặt vé.';
+    var kyAnhHanoiRows=kyAnhHanoiInfo.querySelectorAll('.route-info-table tbody tr');
+    kyAnhHanoiRows[2].lastElementChild.textContent='390.000đ – 560.000đ';kyAnhHanoiRows[3].lastElementChild.textContent='9 chuyến';
+    kyAnhHanoiInfo.querySelector('.route-info-vehicle-list').innerHTML='<li><strong>Limousine 21 Phòng VIP</strong> (1 tuyến - 8 chuyến/ngày)</li><li><strong>Giường Nằm 38 Chỗ</strong> (1 tuyến - 1 chuyến/ngày)</li>';
+  }
+  if(from==='Hà Nội'&&to==='Quảng Bình'){
+    var quangBinhGrid=document.querySelector('.bus-results-grid');
+    var quangBinhCards=Array.from(quangBinhGrid.querySelectorAll('.bus-result-card'));
+    var quangBinhLimousine=quangBinhCards.find(function(card){return card.querySelector('h2').textContent.trim()==='Limousine 21 Phòng VIP';});
+    quangBinhCards.forEach(function(card){card.hidden=card!==quangBinhLimousine;});
+    if(quangBinhLimousine){quangBinhLimousine.hidden=false;quangBinhLimousine.querySelector('.bus-result-price strong').textContent='Từ 590.000đ';quangBinhLimousine.querySelector('.bus-result-meta span').textContent='5 chuyến · 08:50–23:20';quangBinhGrid.appendChild(quangBinhLimousine);}
+    var quangBinhInfo=document.querySelector('.route-info-section');
+    var quangBinhStats=quangBinhInfo.querySelectorAll('.route-info-stats strong');
+    quangBinhStats[0].textContent='500 Km';quangBinhStats[1].textContent='10 Tiếng';quangBinhStats[2].textContent='08:50';quangBinhStats[3].textContent='23:20';
+    var quangBinhParagraphs=quangBinhInfo.querySelectorAll(':scope > p');
+    quangBinhParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>5 chuyến</strong> từ Hà Nội đi Quảng Bình. Chuyến đầu tiên khởi hành lúc <strong>08:50</strong> và chuyến cuối cùng khởi hành lúc <strong>23:20</strong>.';
+    quangBinhParagraphs[2].innerHTML='Tuyến Hà Nội – Quảng Bình có quãng đường khoảng <strong>500 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>10 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    quangBinhParagraphs[3].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, giá vé xe Văn Minh tuyến Hà Nội – Quảng Bình dao động từ <strong>590.000đ</strong> đến <strong>590.000đ</strong>. Giá cụ thể phụ thuộc vào chuyến và dòng xe hành khách lựa chọn tại thời điểm đặt vé.';
+    var quangBinhRows=quangBinhInfo.querySelectorAll('.route-info-table tbody tr');
+    quangBinhRows[2].lastElementChild.textContent='590.000đ – 590.000đ';
+    quangBinhRows[3].lastElementChild.textContent='5 chuyến';
+    quangBinhInfo.querySelector('.route-info-vehicle-list').innerHTML='<li><strong>Limousine 21 Phòng VIP</strong> (1 tuyến - 5 chuyến/ngày)</li>';
+  }
+  if(from==='Hà Nội'&&to==='Đà Nẵng'){
+    var daNangGrid=document.querySelector('.bus-results-grid');
+    var daNangCards=Array.from(daNangGrid.querySelectorAll('.bus-result-card'));
+    var daNangLimousine=daNangCards.find(function(card){return card.querySelector('h2').textContent.trim()==='Limousine 21 Phòng VIP';});
+    daNangCards.forEach(function(card){card.hidden=card!==daNangLimousine;});
+    if(daNangLimousine){daNangLimousine.hidden=false;daNangLimousine.querySelector('.bus-result-price strong').textContent='Từ 800.000đ';daNangLimousine.querySelector('.bus-result-meta span').textContent='5 chuyến · 09:30–22:00';daNangGrid.appendChild(daNangLimousine);}
+    var daNangInfo=document.querySelector('.route-info-section');
+    var daNangStats=daNangInfo.querySelectorAll('.route-info-stats strong');
+    daNangStats[0].textContent='750 Km';daNangStats[1].textContent='13 Tiếng';daNangStats[2].textContent='09:30';daNangStats[3].textContent='22:00';
+    var daNangParagraphs=daNangInfo.querySelectorAll(':scope > p');
+    daNangParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>5 chuyến</strong> từ Hà Nội đi Đà Nẵng. Chuyến đầu tiên khởi hành lúc <strong>09:30</strong> và chuyến cuối cùng khởi hành lúc <strong>22:00</strong>.';
+    daNangParagraphs[2].innerHTML='Tuyến Hà Nội – Đà Nẵng có quãng đường khoảng <strong>750 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>13 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    daNangParagraphs[3].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, giá vé xe Văn Minh tuyến Hà Nội – Đà Nẵng dao động từ <strong>800.000đ</strong> đến <strong>800.000đ</strong>. Giá cụ thể phụ thuộc vào chuyến và dòng xe hành khách lựa chọn tại thời điểm đặt vé.';
+    var daNangRows=daNangInfo.querySelectorAll('.route-info-table tbody tr');
+    daNangRows[2].lastElementChild.textContent='800.000đ – 800.000đ';daNangRows[3].lastElementChild.textContent='5 chuyến';
+    daNangInfo.querySelector('.route-info-vehicle-list').innerHTML='<li><strong>Limousine 21 Phòng VIP</strong> (1 tuyến - 5 chuyến/ngày)</li>';
+  }
+  if(from==='Hà Tĩnh'&&to==='Hà Nội'){
+    var haTinhHanoiData={'Limousine 21 Phòng VIP':{price:'Từ 510.000đ',meta:'16 chuyến · 01:45–23:20'},'Giường Nằm 32 Chỗ':{price:'Từ 370.000đ',meta:'4 chuyến · 08:30–23:10'},'Giường Nằm 38 Chỗ':{price:'Từ 340.000đ',meta:'8 chuyến · 08:35–22:15'},'Giường Nằm 34 Chỗ':{price:'Từ 350.000đ',meta:'6 chuyến · 12:00–23:15'}};
+    var haTinhHanoiOrder=['Limousine 21 Phòng VIP','Giường Nằm 32 Chỗ','Giường Nằm 38 Chỗ','Giường Nằm 34 Chỗ'];
+    var haTinhHanoiGrid=document.querySelector('.bus-results-grid');
+    var haTinhHanoiCards=Array.from(haTinhHanoiGrid.querySelectorAll('.bus-result-card'));
+    haTinhHanoiOrder.forEach(function(name){var card=haTinhHanoiCards.find(function(item){return item.querySelector('h2').textContent.trim()===name;});if(!card)return;card.hidden=false;card.querySelector('.bus-result-price strong').textContent=haTinhHanoiData[name].price;card.querySelector('.bus-result-meta span').textContent=haTinhHanoiData[name].meta;haTinhHanoiGrid.appendChild(card);});
+    haTinhHanoiCards.forEach(function(card){if(!haTinhHanoiOrder.includes(card.querySelector('h2').textContent.trim()))card.hidden=true;});
+    var haTinhHanoiInfo=document.querySelector('.route-info-section');
+    var haTinhHanoiStats=haTinhHanoiInfo.querySelectorAll('.route-info-stats strong');
+    haTinhHanoiStats[0].textContent='350 Km';haTinhHanoiStats[1].textContent='7 Tiếng';haTinhHanoiStats[2].textContent='01:45';haTinhHanoiStats[3].textContent='23:20';
+    var haTinhHanoiParagraphs=haTinhHanoiInfo.querySelectorAll(':scope > p');
+    haTinhHanoiParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>34 chuyến</strong> từ Hà Tĩnh đi Hà Nội. Chuyến đầu tiên khởi hành lúc <strong>01:45</strong> và chuyến cuối cùng khởi hành lúc <strong>23:20</strong>.';
+    haTinhHanoiParagraphs[2].innerHTML='Tuyến Hà Tĩnh – Hà Nội có quãng đường khoảng <strong>350 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>7 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    haTinhHanoiParagraphs[3].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, giá vé xe Văn Minh tuyến Hà Tĩnh – Hà Nội dao động từ <strong>340.000đ</strong> đến <strong>510.000đ</strong>. Giá cụ thể phụ thuộc vào chuyến và dòng xe hành khách lựa chọn tại thời điểm đặt vé.';
+    var haTinhHanoiRows=haTinhHanoiInfo.querySelectorAll('.route-info-table tbody tr');
+    haTinhHanoiRows[2].lastElementChild.textContent='340.000đ – 510.000đ';haTinhHanoiRows[3].lastElementChild.textContent='34 chuyến';
+    haTinhHanoiInfo.querySelector('.route-info-vehicle-list').innerHTML='<li><strong>Limousine 21 Phòng VIP</strong> (1 tuyến - 16 chuyến/ngày)</li><li><strong>Giường Nằm 32 Chỗ</strong> (1 tuyến - 4 chuyến/ngày)</li><li><strong>Giường Nằm 38 Chỗ</strong> (1 tuyến - 8 chuyến/ngày)</li><li><strong>Giường Nằm 34 Chỗ</strong> (1 tuyến - 6 chuyến/ngày)</li>';
+  }
+  if(from==='Hà Tĩnh'&&to==='Nghệ An'){
+    var haTinhNgheAnData={'Giường Nằm 38 Chỗ':{price:'Từ 200.000đ',meta:'7 chuyến · 06:45–22:15'},'Giường Nằm 34 Chỗ':{price:'Từ 350.000đ',meta:'5 chuyến · 06:50–23:15'},'Giường Nằm 32 Chỗ':{price:'Từ 370.000đ',meta:'2 chuyến · 08:30–21:20'}};
+    var haTinhNgheAnOrder=['Giường Nằm 38 Chỗ','Giường Nằm 34 Chỗ','Giường Nằm 32 Chỗ'];
+    var haTinhNgheAnGrid=document.querySelector('.bus-results-grid');
+    var haTinhNgheAnCards=Array.from(haTinhNgheAnGrid.querySelectorAll('.bus-result-card'));
+    haTinhNgheAnOrder.forEach(function(name){var card=haTinhNgheAnCards.find(function(item){return item.querySelector('h2').textContent.trim()===name;});if(!card)return;card.hidden=false;card.querySelector('.bus-result-price strong').textContent=haTinhNgheAnData[name].price;card.querySelector('.bus-result-meta span').textContent=haTinhNgheAnData[name].meta;haTinhNgheAnGrid.appendChild(card);});
+    haTinhNgheAnCards.forEach(function(card){if(!haTinhNgheAnOrder.includes(card.querySelector('h2').textContent.trim()))card.hidden=true;});
+    var haTinhNgheAnInfo=document.querySelector('.route-info-section');
+    var haTinhNgheAnStats=haTinhNgheAnInfo.querySelectorAll('.route-info-stats strong');
+    haTinhNgheAnStats[0].textContent='60 Km';haTinhNgheAnStats[1].textContent='1,5 Tiếng';haTinhNgheAnStats[2].textContent='06:45';haTinhNgheAnStats[3].textContent='23:15';
+    var haTinhNgheAnParagraphs=haTinhNgheAnInfo.querySelectorAll(':scope > p');
+    haTinhNgheAnParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>14 chuyến</strong> từ Hà Tĩnh đi Nghệ An. Chuyến đầu tiên khởi hành lúc <strong>06:45</strong> và chuyến cuối cùng khởi hành lúc <strong>23:15</strong>.';
+    haTinhNgheAnParagraphs[2].innerHTML='Tuyến Hà Tĩnh – Nghệ An có quãng đường khoảng <strong>60 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>1,5 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    haTinhNgheAnParagraphs[3].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, giá vé xe Văn Minh tuyến Hà Tĩnh – Nghệ An dao động từ <strong>200.000đ</strong> đến <strong>370.000đ</strong>. Giá cụ thể phụ thuộc vào chuyến và dòng xe hành khách lựa chọn tại thời điểm đặt vé.';
+    var haTinhNgheAnRows=haTinhNgheAnInfo.querySelectorAll('.route-info-table tbody tr');
+    haTinhNgheAnRows[2].lastElementChild.textContent='200.000đ – 370.000đ';haTinhNgheAnRows[3].lastElementChild.textContent='14 chuyến';
+    haTinhNgheAnInfo.querySelector('.route-info-vehicle-list').innerHTML='<li><strong>Giường Nằm 38 Chỗ</strong> (1 tuyến - 7 chuyến/ngày)</li><li><strong>Giường Nằm 34 Chỗ</strong> (1 tuyến - 5 chuyến/ngày)</li><li><strong>Giường Nằm 32 Chỗ</strong> (1 tuyến - 2 chuyến/ngày)</li>';
+  }
+  if(from==='Hà Tĩnh'&&to==='Quảng Bình'){
+    var haTinhQuangBinhGrid=document.querySelector('.bus-results-grid');
+    var haTinhQuangBinhCards=Array.from(haTinhQuangBinhGrid.querySelectorAll('.bus-result-card'));
+    var haTinhQuangBinhLimo=haTinhQuangBinhCards.find(function(card){return card.querySelector('h2').textContent.trim()==='Limousine 21 Phòng VIP';});
+    haTinhQuangBinhCards.forEach(function(card){card.hidden=card!==haTinhQuangBinhLimo;});
+    if(haTinhQuangBinhLimo){haTinhQuangBinhLimo.hidden=false;haTinhQuangBinhLimo.querySelector('.bus-result-price strong').textContent='Từ 360.000đ';haTinhQuangBinhLimo.querySelector('.bus-result-meta span').textContent='4 chuyến · 03:35–15:30';haTinhQuangBinhGrid.appendChild(haTinhQuangBinhLimo);}
+    var haTinhQuangBinhInfo=document.querySelector('.route-info-section');
+    var haTinhQuangBinhStats=haTinhQuangBinhInfo.querySelectorAll('.route-info-stats strong');
+    haTinhQuangBinhStats[0].textContent='160 Km';haTinhQuangBinhStats[1].textContent='4 Tiếng';haTinhQuangBinhStats[2].textContent='03:35';haTinhQuangBinhStats[3].textContent='15:30';
+    var haTinhQuangBinhParagraphs=haTinhQuangBinhInfo.querySelectorAll(':scope > p');
+    haTinhQuangBinhParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>4 chuyến</strong> từ Hà Tĩnh đi Quảng Bình. Chuyến đầu tiên khởi hành lúc <strong>03:35</strong> và chuyến cuối cùng khởi hành lúc <strong>15:30</strong>.';
+    haTinhQuangBinhParagraphs[2].innerHTML='Tuyến Hà Tĩnh – Quảng Bình có quãng đường khoảng <strong>160 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>4 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    haTinhQuangBinhParagraphs[3].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, giá vé xe Văn Minh tuyến Hà Tĩnh – Quảng Bình là <strong>360.000đ</strong>. Giá cụ thể phụ thuộc vào chuyến và dòng xe hành khách lựa chọn tại thời điểm đặt vé.';
+    var haTinhQuangBinhRows=haTinhQuangBinhInfo.querySelectorAll('.route-info-table tbody tr');
+    haTinhQuangBinhRows[2].lastElementChild.textContent='360.000đ – 360.000đ';haTinhQuangBinhRows[3].lastElementChild.textContent='4 chuyến';
+    haTinhQuangBinhInfo.querySelector('.route-info-vehicle-list').innerHTML='<li><strong>Limousine 21 Phòng VIP</strong> (1 tuyến - 4 chuyến/ngày)</li>';
+  }
+  if(from==='Hà Tĩnh'&&to==='Đà Nẵng'){
+    var haTinhDaNangGrid=document.querySelector('.bus-results-grid');
+    var haTinhDaNangCards=Array.from(haTinhDaNangGrid.querySelectorAll('.bus-result-card'));
+    var haTinhDaNangLimo=haTinhDaNangCards.find(function(card){return card.querySelector('h2').textContent.trim()==='Limousine 21 Phòng VIP';});
+    haTinhDaNangCards.forEach(function(card){card.hidden=card!==haTinhDaNangLimo;});
+    if(haTinhDaNangLimo){haTinhDaNangLimo.hidden=false;haTinhDaNangLimo.querySelector('.bus-result-price strong').textContent='Từ 650.000đ';haTinhDaNangLimo.querySelector('.bus-result-meta span').textContent='9 chuyến · 00:15–23:40';haTinhDaNangGrid.appendChild(haTinhDaNangLimo);}
+    var haTinhDaNangInfo=document.querySelector('.route-info-section');
+    var haTinhDaNangStats=haTinhDaNangInfo.querySelectorAll('.route-info-stats strong');
+    haTinhDaNangStats[0].textContent='400 Km';haTinhDaNangStats[1].textContent='8 Tiếng';haTinhDaNangStats[2].textContent='00:15';haTinhDaNangStats[3].textContent='23:40';
+    var haTinhDaNangParagraphs=haTinhDaNangInfo.querySelectorAll(':scope > p');
+    haTinhDaNangParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>9 chuyến</strong> từ Hà Tĩnh đi Đà Nẵng. Chuyến đầu tiên khởi hành lúc <strong>00:15</strong> và chuyến cuối cùng khởi hành lúc <strong>23:40</strong>.';
+    haTinhDaNangParagraphs[2].innerHTML='Tuyến Hà Tĩnh – Đà Nẵng có quãng đường khoảng <strong>400 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>8 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    haTinhDaNangParagraphs[3].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, giá vé xe Văn Minh tuyến Hà Tĩnh – Đà Nẵng là <strong>650.000đ</strong>. Giá cụ thể phụ thuộc vào chuyến và dòng xe hành khách lựa chọn tại thời điểm đặt vé.';
+    var haTinhDaNangRows=haTinhDaNangInfo.querySelectorAll('.route-info-table tbody tr');
+    haTinhDaNangRows[2].lastElementChild.textContent='650.000đ – 650.000đ';haTinhDaNangRows[3].lastElementChild.textContent='9 chuyến';
+    haTinhDaNangInfo.querySelector('.route-info-vehicle-list').innerHTML='<li><strong>Limousine 21 Phòng VIP</strong> (1 tuyến - 9 chuyến/ngày)</li>';
+  }
+  if(from==='Nghệ An'&&to==='Hà Tĩnh'){
+    var ngheAnHaTinhData={'Giường Nằm 38 Chỗ':{price:'Từ 200.000đ',meta:'10 chuyến · 07:30–23:19'},'Giường Nằm 34 Chỗ':{price:'Từ 350.000đ',meta:'7 chuyến · 07:35–23:14'},'Giường Nằm 32 Chỗ':{price:'Từ 370.000đ',meta:'4 chuyến · 09:00–19:10'}};
+    var ngheAnHaTinhOrder=['Giường Nằm 38 Chỗ','Giường Nằm 34 Chỗ','Giường Nằm 32 Chỗ'];
+    var ngheAnHaTinhGrid=document.querySelector('.bus-results-grid');
+    var ngheAnHaTinhCards=Array.from(ngheAnHaTinhGrid.querySelectorAll('.bus-result-card'));
+    ngheAnHaTinhOrder.forEach(function(name){var card=ngheAnHaTinhCards.find(function(item){return item.querySelector('h2').textContent.trim()===name;});if(!card)return;card.hidden=false;card.querySelector('.bus-result-price strong').textContent=ngheAnHaTinhData[name].price;card.querySelector('.bus-result-meta span').textContent=ngheAnHaTinhData[name].meta;ngheAnHaTinhGrid.appendChild(card);});
+    ngheAnHaTinhCards.forEach(function(card){if(!ngheAnHaTinhOrder.includes(card.querySelector('h2').textContent.trim()))card.hidden=true;});
+    var ngheAnHaTinhInfo=document.querySelector('.route-info-section');
+    var ngheAnHaTinhStats=ngheAnHaTinhInfo.querySelectorAll('.route-info-stats strong');
+    ngheAnHaTinhStats[0].textContent='60 Km';ngheAnHaTinhStats[1].textContent='1,5 Tiếng';ngheAnHaTinhStats[2].textContent='07:30';ngheAnHaTinhStats[3].textContent='23:19';
+    var ngheAnHaTinhParagraphs=ngheAnHaTinhInfo.querySelectorAll(':scope > p');
+    ngheAnHaTinhParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>21 chuyến</strong> từ Nghệ An đi Hà Tĩnh. Chuyến đầu tiên khởi hành lúc <strong>07:30</strong> và chuyến cuối cùng khởi hành lúc <strong>23:19</strong>.';
+    ngheAnHaTinhParagraphs[2].innerHTML='Tuyến Nghệ An – Hà Tĩnh có quãng đường khoảng <strong>60 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>1,5 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    ngheAnHaTinhParagraphs[3].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, giá vé xe Văn Minh tuyến Nghệ An – Hà Tĩnh dao động từ <strong>200.000đ</strong> đến <strong>370.000đ</strong>. Giá cụ thể phụ thuộc vào chuyến và dòng xe hành khách lựa chọn tại thời điểm đặt vé.';
+    var ngheAnHaTinhRows=ngheAnHaTinhInfo.querySelectorAll('.route-info-table tbody tr');
+    ngheAnHaTinhRows[2].lastElementChild.textContent='200.000đ – 370.000đ';ngheAnHaTinhRows[3].lastElementChild.textContent='21 chuyến';
+    ngheAnHaTinhInfo.querySelector('.route-info-vehicle-list').innerHTML='<li><strong>Giường Nằm 38 Chỗ</strong> (1 tuyến - 10 chuyến/ngày)</li><li><strong>Giường Nằm 34 Chỗ</strong> (1 tuyến - 7 chuyến/ngày)</li><li><strong>Giường Nằm 32 Chỗ</strong> (1 tuyến - 4 chuyến/ngày)</li>';
+  }
+  if(from==='Nghệ An'&&to==='Quảng Bình'){
+    var ngheAnQuangBinhGrid=document.querySelector('.bus-results-grid');
+    var ngheAnQuangBinhCards=Array.from(ngheAnQuangBinhGrid.querySelectorAll('.bus-result-card'));
+    var ngheAnQuangBinhLimo=ngheAnQuangBinhCards.find(function(card){return card.querySelector('h2').textContent.trim()==='Limousine 21 Phòng VIP';});
+    ngheAnQuangBinhCards.forEach(function(card){card.hidden=card!==ngheAnQuangBinhLimo;});
+    if(ngheAnQuangBinhLimo){ngheAnQuangBinhLimo.hidden=false;ngheAnQuangBinhLimo.querySelector('.bus-result-price strong').textContent='Từ 360.000đ';ngheAnQuangBinhLimo.querySelector('.bus-result-meta span').textContent='4 chuyến · 02:45–14:05';ngheAnQuangBinhGrid.appendChild(ngheAnQuangBinhLimo);}
+    var ngheAnQuangBinhInfo=document.querySelector('.route-info-section');
+    var ngheAnQuangBinhStats=ngheAnQuangBinhInfo.querySelectorAll('.route-info-stats strong');
+    ngheAnQuangBinhStats[0].textContent='210 Km';ngheAnQuangBinhStats[1].textContent='5 Tiếng';ngheAnQuangBinhStats[2].textContent='02:45';ngheAnQuangBinhStats[3].textContent='14:05';
+    var ngheAnQuangBinhParagraphs=ngheAnQuangBinhInfo.querySelectorAll(':scope > p');
+    ngheAnQuangBinhParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>4 chuyến</strong> từ Nghệ An đi Quảng Bình. Chuyến đầu tiên khởi hành lúc <strong>02:45</strong> và chuyến cuối cùng khởi hành lúc <strong>14:05</strong>.';
+    ngheAnQuangBinhParagraphs[2].innerHTML='Tuyến Nghệ An – Quảng Bình có quãng đường khoảng <strong>210 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>5 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    ngheAnQuangBinhParagraphs[3].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, giá vé xe Văn Minh tuyến Nghệ An – Quảng Bình là <strong>360.000đ</strong>. Giá cụ thể phụ thuộc vào chuyến và dòng xe hành khách lựa chọn tại thời điểm đặt vé.';
+    var ngheAnQuangBinhRows=ngheAnQuangBinhInfo.querySelectorAll('.route-info-table tbody tr');
+    ngheAnQuangBinhRows[2].lastElementChild.textContent='360.000đ – 360.000đ';ngheAnQuangBinhRows[3].lastElementChild.textContent='4 chuyến';
+    ngheAnQuangBinhInfo.querySelector('.route-info-vehicle-list').innerHTML='<li><strong>Limousine 21 Phòng VIP</strong> (1 tuyến - 4 chuyến/ngày)</li>';
+  }
+  if(from==='Nghệ An'&&to==='Đà Nẵng'){
+    var ngheAnDaNangGrid=document.querySelector('.bus-results-grid');
+    var ngheAnDaNangCards=Array.from(ngheAnDaNangGrid.querySelectorAll('.bus-result-card'));
+    var ngheAnDaNangLimo=ngheAnDaNangCards.find(function(card){return card.querySelector('h2').textContent.trim()==='Limousine 21 Phòng VIP';});
+    ngheAnDaNangCards.forEach(function(card){card.hidden=card!==ngheAnDaNangLimo;});
+    if(ngheAnDaNangLimo){ngheAnDaNangLimo.hidden=false;ngheAnDaNangLimo.querySelector('.bus-result-price strong').textContent='Từ 650.000đ';ngheAnDaNangLimo.querySelector('.bus-result-meta span').textContent='8 chuyến · 01:20–23:20';ngheAnDaNangGrid.appendChild(ngheAnDaNangLimo);}
+    var ngheAnDaNangInfo=document.querySelector('.route-info-section');
+    var ngheAnDaNangStats=ngheAnDaNangInfo.querySelectorAll('.route-info-stats strong');
+    ngheAnDaNangStats[0].textContent='450 Km';ngheAnDaNangStats[1].textContent='9 Tiếng';ngheAnDaNangStats[2].textContent='01:20';ngheAnDaNangStats[3].textContent='23:20';
+    var ngheAnDaNangParagraphs=ngheAnDaNangInfo.querySelectorAll(':scope > p');
+    ngheAnDaNangParagraphs[1].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, Văn Minh có <strong>8 chuyến</strong> từ Nghệ An đi Đà Nẵng. Chuyến đầu tiên khởi hành lúc <strong>01:20</strong> và chuyến cuối cùng khởi hành lúc <strong>23:20</strong>.';
+    ngheAnDaNangParagraphs[2].innerHTML='Tuyến Nghệ An – Đà Nẵng có quãng đường khoảng <strong>450 Km</strong>, thời gian di chuyển dự kiến khoảng <strong>9 Tiếng</strong>. Thời gian thực tế có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông trên hành trình.';
+    ngheAnDaNangParagraphs[3].innerHTML='Trong <strong>ngày '+displayDate+'</strong>, giá vé xe Văn Minh tuyến Nghệ An – Đà Nẵng là <strong>650.000đ</strong>. Giá cụ thể phụ thuộc vào chuyến và dòng xe hành khách lựa chọn tại thời điểm đặt vé.';
+    var ngheAnDaNangRows=ngheAnDaNangInfo.querySelectorAll('.route-info-table tbody tr');
+    ngheAnDaNangRows[2].lastElementChild.textContent='650.000đ – 650.000đ';ngheAnDaNangRows[3].lastElementChild.textContent='8 chuyến';
+    ngheAnDaNangInfo.querySelector('.route-info-vehicle-list').innerHTML='<li><strong>Limousine 21 Phòng VIP</strong> (1 tuyến - 8 chuyến/ngày)</li>';
+  }
+  var isNgheAnToHanoi=from==='Nghệ An'&&to==='Hà Nội';
+  var isHaTinhToHanoi=from==='Hà Tĩnh'&&to==='Hà Nội';
+  var isHaTinhToNgheAn=from==='Hà Tĩnh'&&to==='Nghệ An';
+  var isHaTinhToQuangBinh=from==='Hà Tĩnh'&&to==='Quảng Bình';
+  var isHaTinhToDaNang=from==='Hà Tĩnh'&&to==='Đà Nẵng';
+  var isKyAnhToHanoi=from==='Kỳ Anh'&&to==='Hà Nội';
+  var isKyAnhToDaNang=from==='Kỳ Anh'&&to==='Đà Nẵng';
+  var routePointsFrame=(to==='Nghệ An'||to==='Hà Tĩnh'||to==='Kỳ Anh'||to==='Quảng Bình'||to==='Đà Nẵng'||isNgheAnToHanoi||isHaTinhToHanoi||isKyAnhToHanoi||isKyAnhToDaNang)?document.createElement('div'):null; if(routePointsFrame){routePointsFrame.className='route-points-frame';document.querySelector('.route-info-section').after(routePointsFrame);}
   if(from==='Hà Nội'){
     var pickupPoints=[
       ['Bến Xe Nước Ngầm','Yên Sở, Hà Nội'],['Bến Xe Yên Nghĩa','QL6, Hà Đông, Hà Nội'],['KCN Phú Nghĩa','Phú Nghĩa, Hà Nội'],['Miếu Môn','Hà Nội'],['Văn Phòng Xuân Mai','Số 140 - Thôn Xuân Thủy - Xã Xuân Mai - Hà Nội'],['138 Phạm Văn Đồng','P. Đông Ngạc, Hà Nội'],['159 Lê Thanh Nghị','Đối diện BV Bạch Mai, Hà Nội'],['Tiêm Chủng VNVC','180 Trường Chinh, Hà Nội'],['231 Lê Duẩn','Hai Bà Trưng, Hà Nội'],['241 Xuân Thủy','Khu vực Cổ Nhuế, Hà Nội'],['265 Cầu Giấy','Giảng Võ, Hà Nội'],['275 Nguyễn Trãi','Thanh Xuân, Hà Nội'],['326 Phạm Văn Đồng','Đ. Phạm Văn Đồng, Đông Ngạc, Hà Nội'],['493 Nguyễn Trãi','Thanh Liệt, Hà Nội'],['63 Vạn Phúc - Hà Đông','Ngọc Hà, Hà Nội'],['Bệnh Viện Nhi Mới - Hà Đông','Cầu Vượt Yên Nghĩa, P. Nguyễn Trác, Dương Nội, Hà Nội'],['Bệnh viện Nhi TW','80 Chùa Láng, Hà Nội'],['Bệnh Viện Quân Đội 103','Số 160 Phùng Hưng, Hà Nội'],['Cổng 02 Bệnh Viện K3 Tân Triều','30 Đ. Cầu Bươu, Thanh Liệt, Hà Nội'],['Cổng Bệnh Viện GTVT','169 Huỳnh Thúc Kháng, Láng, Hà Nội'],['Cổng Đại Học GTVT','3 Cầu Giấy, Láng, Hà Nội'],['Cổng Đại Học Mỏ Địa Chất','18 P. Viên, Đông Ngạc, Hà Nội'],['Cổng Học Viện Cảnh Sát','Khu vực Cổ Nhuế, Hà Nội'],['Cổng KĐT Him Lam','Vạn Phúc - Hà Đông, Hà Nội'],['Cổng Số 1 Bệnh Viện Việt Đức','Số 40 Phố Tràng Thi, Hà Nội'],['Cổng Số 1 Bệnh Viện Phương Đông','Khu vực Cổ Nhuế, Hà Nội'],['Cổng Số 1A Bệnh Viện 108','1B Trần Hưng Đạo, Hai Bà Trưng, Hà Nội'],['Đại Học Phenikaa','P. Nguyễn Trác, Dương Nội, Hà Nội'],['Ga Nội Địa - Cửa Đến E5 - Ga T1 - SBND','Hà Nội'],['Ga Quốc Tế - Cột Số 1 - Tầng 1 - SBND','Hà Nội'],['HH2A Linh Đàm','Hoàng Liệt, Hà Nội'],['HH2E Chung Cư Xuân Mai Complex - Hà Đông','Yên Nghĩa, Hà Nội'],['Mê Linh Plaza','Km8 Đ. Võ Văn Kiệt, Quang Minh, Hà Nội'],['R6 Royal City','72 Nguyễn Trãi, Hà Nội'],['Rạp Xiếc TW','67-69 P. Trần Nhân Tông, Hai Bà Trưng, Hà Nội'],['Thôn Bầu - Đông Anh','Thiên Lộc, Hà Nội'],['Tòa HPC - KĐT Văn Khê - Hà Đông','La Khê, Hà Nội'],['Văn Phòng Trần Bình','172 Trần Bình, Cầu Giấy, Hà Nội'],['Văn Phòng Xã Đàn','189 Xã Đàn, Đống Đa, Hà Nội'],['Văn Phòng Gia Lâm','72 Ngô Gia Khảm, Hà Nội'],['118 Khuất Duy Tiến','Mỹ Đình, Hà Nội'],['Khách Sạn Nội Bài Airport','8 Võ Văn Kiệt, Hà Nội'],['Bệnh Viện Đại Học Y','1 Tôn Thất Tùng, Kim Liên, Hà Nội'],['Số 3 Đường Yên Xá','Hà Đông, Hà Nội'],['Vườn Hoa - Hà Đông','16 Đ. Quang Trung, Hà Đông, Hà Nội'],['Nút Giao Vạn Điểm - Đỗ Xá','Phú Xuyên, Hà Nội'],['Học Viện An Ninh','125 Trần Phú, Hà Đông, Hà Nội'],
     ];
+    if(to==='Hà Tĩnh'||to==='Quảng Bình'||to==='Đà Nẵng'){
+      pickupPoints=[
+        ['Bến Xe Nước Ngầm','Yên Sở, Hà Nội'],['Bến Xe Yên Nghĩa','QL6, Hà Đông, Hà Nội'],['KCN Phú Nghĩa','Phú Nghĩa, Hà Nội'],['Văn Phòng Xuân Mai','Số 140 - Thôn Xuân Thủy - Xã Xuân Mai - Hà Nội'],['Miếu Môn','Hà Nội'],['Nút Giao Vạn Điểm - Đỗ Xá','Phú Xuyên - Hà Nội'],['HH2E Chung Cư Xuân Mai Complex - Hà Đông','Yên Nghĩa - Hà Nội'],['Bệnh Viện Nhi Mới - Hà Đông','Cầu Vượt Yên Nghĩa, P. Nguyễn Trác, Dương Nội, Hà Nội'],['Đại Học Phenikaa','P. Nguyễn Trác, Dương Nội, Hà Nội'],['Tòa HPC - KĐT Văn Khê - Hà Đông','La Khê - Hà Nội'],['Cổng KĐT Him Lam','Vạn Phúc - Hà Đông - Hà Nội'],['63 Vạn Phúc - Hà Đông','Ngọc Hà, Hà Nội'],['Học Viện An Ninh','125 Trần Phú, Hà Đông - Hà Nội'],['Vườn Hoa - Hà Đông','16 Đ. Quang Trung, Hà Đông - Hà Nội'],['Bệnh Viện Quân Đội 103','Số 160 Phùng Hưng - Hà Nội'],['Cổng 02 Bệnh Viện K3 Tân Triều','30 Đ. Cầu Bươu, Thanh Liệt - Hà Nội'],['Cổng Số 1A Bệnh Viện 108','1B Trần Hưng Đạo, phường Hai Bà Trưng, Hà Nội'],['Cổng Số 1 Bệnh Viện Việt Đức','Số 40 Phố Tràng Thi - Hà Nội'],['Rạp Xiếc TW','67-69 P. Trần Nhân Tông, Hai Bà Trưng, Hà Nội'],['Văn Phòng Xã Đàn','189 Xã Đàn, Đống Đa - Hà Nội'],['159 Lê Thanh Nghị','Đối Diện BV Bạch Mai - Hà Nội'],['Tiêm Chủng VNVC','180 Trường Chinh - Hà Nội'],['Văn Phòng Trần Bình','172 Trần Bình, Cầu Giấy - Hà Nội'],['493 Nguyễn Trãi','Thanh Liệt, Hà Nội'],['275 Nguyễn Trãi','Thanh Xuân, Hà Nội'],['Cổng Số 1 Bệnh Viện Phương Đông','Khu Vực Cổ Nhuế - Hà Nội'],['Cổng Đại Học Mỏ Địa Chất','18 P. Viên, Đông Ngạc - Hà Nội'],['138 Phạm Văn Đồng','P. Đông Ngạc, Hà Nội'],['326 Phạm Văn Đồng','Đ. Phạm Văn Đồng, Đông Ngạc, Hà Nội'],['241 Xuân Thủy','Khu Vực Cổ Nhuế - Hà Nội'],['265 Cầu Giấy','Giảng Võ, Hà Nội'],['Cổng Đại Học GTVT','3 Cầu Giấy, Láng, Hà Nội'],['Cổng Bệnh Viện GTVT','169 Huỳnh Thúc Kháng, Láng, Hà Nội'],['Bệnh Viện Nhi TW','80 Chùa Láng - Hà Nội'],['231 Lê Duẩn','Hai Bà Trưng - Hà Nội'],['Ga Nội Địa - Cửa Đến E5 - Ga T1 - SBNB','Hà Nội'],['Ga Quốc Tế - Cột Số 1 - Tầng 1 - SBNB','Hà Nội'],['Mê Linh Plaza','Km8 Đ. Võ Văn Kiệt, Quang Minh, Hà Nội'],['Thôn Bầu - Đông Anh','Thiên Lộc - Hà Nội'],['R6 Royal City','72 Nguyễn Trãi - Hà Nội'],['HH2A Linh Đàm','Hoàng Liệt - Hà Nội'],['Văn Phòng Gia Lâm','72 Ngô Gia Khảm - Hà Nội'],['118 Khuất Duy Tiến','Mỹ Đình - Hà Nội'],['Bệnh Viện Đại Học Y','1 Tôn Thất Tùng, Kim Liên - Hà Nội'],['Số 3 Đường Yên Xá','Hà Đông - Hà Nội'],['Khách Sạn Nội Bài Airport','8 Võ Văn Kiệt - Hà Nội']
+      ];
+    }
     var pickupSection=document.createElement('section');
     pickupSection.className='route-pickup-section';
     pickupSection.setAttribute('aria-labelledby','route-pickup-title');
@@ -172,18 +436,139 @@
     pickupSection.append(pickupTitle,pickupIntro,pickupList);
     if(routePointsFrame){routePointsFrame.append(pickupSection);}else{document.querySelector('.route-info-section').after(pickupSection);}
   }
-  if(to==='Nghệ An'){
+  if(from==='Nghệ An'&&to==='Hà Tĩnh'){
+    var ngheAnPickupPoints=[['ĐL Cao Tốc Quỳnh Lưu - NA','Nghệ An'],['VP Yên Lý - NA','Ngã 3 Yên Lý - Xã Hùng Châu - Nghệ An'],['ĐL Cầu Lồi - NA','Nghệ An'],['VP Diễn Kỳ - NA','Ngã 3 Cầu Bùng - Xã Đức Châu - Nghệ An'],['Văn Phòng Diễn Châu','Khối 3 - Xã Diễn Châu - Nghệ An'],['CF Tuấn Hương Chợ Sy Nam - NA','Nghệ An'],['VP Nam Cấm - NA','Ngã 3 Nam Cấm - Xã Trung Lộc - Nghệ An'],['VP Quán Hành - NA','Tổ dân phố số 3 - Xã Nghi Lộc - Nghệ An'],['VP Quán Bánh - NA','156 Thăng Long - Phường Vinh Hưng - Nghệ An'],['Bến Xe Phía Đông','QL46 - Khối 3 - Phường Vinh Phú - Nghệ An'],['VP Chợ Lò Vôi - NA','Xóm Thái Thịnh - Vinh Lộc - Nghệ An'],['VP Mai Trang - NA','Chợ Mai Trang - Phạm Nguyễn Du - Phường Cửa Lò - Nghệ An'],['VP Hoàng Mai - NA','303 Nguyễn Tất Thành - Phường Hoàng Mai - Nghệ An'],['ĐL Ngã 4 Văn Bảng - NA','Nghệ An'],['ĐL Quỳnh Hậu - NA','Nghệ An'],['VP Cầu Giát - NA','Xã Quỳnh Lưu - Nghệ An']].filter(function(point){return !(point[0]+' '+point[1]).includes('Hà Nội');});
+    var ngheAnHaTinhPickup=document.createElement('section');ngheAnHaTinhPickup.className='route-pickup-section';ngheAnHaTinhPickup.setAttribute('aria-labelledby','route-pickup-title');ngheAnHaTinhPickup.innerHTML='<h2 id="route-pickup-title">Các Điểm Đón Khách</h2><p>Hành khách có thể lựa chọn điểm đón phù hợp khi đi từ Nghệ An đến Hà Tĩnh.</p>';
+    var ngheAnHaTinhPickupList=document.createElement('ul');ngheAnHaTinhPickupList.className='route-pickup-list';
+    ngheAnPickupPoints.forEach(function(point){var item=document.createElement('li');var icon=document.createElement('span');icon.className='pickup-point-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';var text=document.createElement('span');var name=document.createElement('strong');name.textContent=point[0];var address=document.createElement('small');address.textContent=point[1];text.append(name,address);item.append(icon,text);ngheAnHaTinhPickupList.append(item);});
+    ngheAnHaTinhPickup.append(ngheAnHaTinhPickupList);routePointsFrame.append(ngheAnHaTinhPickup);
+  }
+  if(isHaTinhToNgheAn||isHaTinhToQuangBinh||isHaTinhToDaNang){
+    var haTinhNgheAnPickupPoints=[['Trung chuyển tận nơi',''],['VP Xuân Hội - HT','Hà Tĩnh'],['Ngã Tư Xuân Thành - HT','Hà Tĩnh'],['KDC Cổ Đạm - HT','Siêu Thị GO99 - Hà Tĩnh'],['UBND Xã Xuân Liên','Hà Tĩnh'],['VP Cương Gián - HT','Thôn Bắc Sơn - Xã Cổ Đạm - Hà Tĩnh'],['Ngã Ba Chùa Bình Vôi','Hà Tĩnh'],['ĐL UBND Xã Thịnh Lộc - HT','Hà Tĩnh'],['ĐL Đại Lý Thịnh Lộc - Hoàng Nhung Mart','Hà Tĩnh'],['ĐL Đại Lý Bắc Trang Mai Phụ - HT','Hà Tĩnh'],['Ngã Tư Xuân Hải - HT','Hà Tĩnh'],['Vòng Xuyến Thạch Bằng - HT','Hà Tĩnh'],['VP Thạch Châu - HT','Ngã 4 Thị tứ Thạch Châu - Xã Mai Phụ - Hà Tĩnh'],['Ngã Ba Thạch Bắc','Hà Tĩnh'],['Cây Xăng Mai Phụ','Hà Tĩnh'],['Xanh Đỏ Thạch Long - HT','Hà Tĩnh'],['BX Hà Tĩnh - HT','Hà Tĩnh'],['VP Gia Lách - HT','15 Đường Xô Viết Nghệ Tĩnh - Bắc Ngã 3 Gia Lách - Hà Tĩnh'],['Đèn Cùi - HT','Hà Tĩnh'],['ĐL Đại Lý Bắc Hồng Lĩnh - HT','Hà Tĩnh'],['VP Hồng Lĩnh','33 Quang Trung - Phường Nam Hồng Lĩnh - Hà Tĩnh'],['ĐL Hà Vàng','Hà Tĩnh'],['VP Can Lộc - HT','Khối 9 - Bắc Nghèn - Xã Can Lộc - Hà Tĩnh'],['Xăng Dầu Thạch Liên','Hà Tĩnh'],['VP Thạch Hà - HT','Vòng Xuyến Đường Tránh Thạch Long - Hà Tĩnh'],['VP Cẩm Xuyên - HT','233 Hà Huy Tập - Hà Tĩnh'],['Cẩm Trung - HT','Hà Tĩnh'],['ĐL Nam Nghèn - HT','Số 199 - Xô Viết Nghệ Tĩnh - Hà Tĩnh'],['Cây Dầu 75 - Đăng Kiểm Hà Tĩnh','Hà Tĩnh'],['Điện Máy Ngọc Ánh - HT','Cẩm Bình - Hà Tĩnh'],['Ngã Ba Cẩm Thịnh','Hà Tĩnh'],['Ngã Ba Cẩm Sơn','Hà Tĩnh']];
+    var haTinhNgheAnPickup=document.createElement('section');haTinhNgheAnPickup.className='route-pickup-section';haTinhNgheAnPickup.setAttribute('aria-labelledby','route-pickup-title');haTinhNgheAnPickup.innerHTML='<h2 id="route-pickup-title">Các Điểm Đón Khách</h2><p>Hành khách có thể lựa chọn điểm đón phù hợp khi đi từ Hà Tĩnh đến '+to+'.</p>';
+    var haTinhNgheAnPickupList=document.createElement('ul');haTinhNgheAnPickupList.className='route-pickup-list';
+    haTinhNgheAnPickupPoints.forEach(function(point){var item=document.createElement('li');var icon=document.createElement('span');icon.className='pickup-point-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';var text=document.createElement('span');var name=document.createElement('strong');name.textContent=point[0];text.append(name);if(point[1]){var address=document.createElement('small');address.textContent=point[1];text.append(address);}item.append(icon,text);haTinhNgheAnPickupList.append(item);});
+    haTinhNgheAnPickup.append(haTinhNgheAnPickupList);routePointsFrame.append(haTinhNgheAnPickup);
+  }
+  if(isKyAnhToDaNang){
+    var kyAnhDaNangPickupPoints=[['Ngã Ba Thị Trấn Voi - KA','Hà Tĩnh'],['Ngã Ba Kỳ Đồng - KA','Hà Tĩnh'],['Ngã Ba Kỳ Khang - KA','Hà Tĩnh'],['Ngã 3 Đường Tránh Kỳ Văn - KA','Hà Tĩnh'],['BIDV Cầu Mụ Lược - KA','Hà Tĩnh'],['BX Kỳ Anh - KA','Hà Tĩnh'],['VP Kỳ Anh - KA','487 Lê Đại Hành - Phường Sông Trí - Hà Tĩnh'],['Ngã Tư Nguyễn Thị Bích Châu - Kỳ Trinh','Hà Tĩnh'],['Ngã Ba Cảng Vũng Áng - KA','Hà Tĩnh'],['Ngã Tư Kỳ Thịnh - KA','Hà Tĩnh'],['Bưu Điện Kỳ Long - KA','Hà Tĩnh'],['ĐL Formosa - KA','Hà Tĩnh'],['Ngã 3 Kỳ Phương - KA','Kỳ Anh'],['ĐL Ngã Ba Voi - KA','Kỳ Anh'],['ĐL Đối Diện KS Thành Phát - KA','807 Lý Thái Tổ - Vũng Áng - Kỳ Anh']];
+    var kyAnhDaNangPickup=document.createElement('section');kyAnhDaNangPickup.className='route-pickup-section';kyAnhDaNangPickup.setAttribute('aria-labelledby','route-pickup-title');kyAnhDaNangPickup.innerHTML='<h2 id="route-pickup-title">Các Điểm Đón Khách</h2><p>Hành khách có thể lựa chọn điểm đón phù hợp khi đi từ Kỳ Anh đến Đà Nẵng.</p>';
+    var kyAnhDaNangPickupList=document.createElement('ul');kyAnhDaNangPickupList.className='route-pickup-list';
+    kyAnhDaNangPickupPoints.forEach(function(point){var item=document.createElement('li');var icon=document.createElement('span');icon.className='pickup-point-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';var text=document.createElement('span');var name=document.createElement('strong');name.textContent=point[0];var address=document.createElement('small');address.textContent=point[1];text.append(name,address);item.append(icon,text);kyAnhDaNangPickupList.append(item);});
+    kyAnhDaNangPickup.append(kyAnhDaNangPickupList);routePointsFrame.append(kyAnhDaNangPickup);
+  }
+  if(from==='Nghệ An'&&to==='Quảng Bình'){
+    var ngheAnQuangBinhPickupPoints=[['Trung chuyển tận nơi',''],['ĐL Hương Đạt - ĐC','Nghệ An'],['VP Quán Hành - NA','Tổ dân phố số 3 - Xã Nghi Lộc - Nghệ An'],['Bến Xe Phía Đông','QL46, Vinh Phú, Nghệ An'],['Điểm Lên Cao Tốc Diễn Châu','Diễn Châu - Nghệ An']].filter(function(point){return !(point[0]+' '+point[1]).includes('Hà Nội');});
+    var ngheAnQuangBinhPickup=document.createElement('section');ngheAnQuangBinhPickup.className='route-pickup-section';ngheAnQuangBinhPickup.setAttribute('aria-labelledby','route-pickup-title');ngheAnQuangBinhPickup.innerHTML='<h2 id="route-pickup-title">Các Điểm Đón Khách</h2><p>Hành khách có thể lựa chọn điểm đón phù hợp khi đi từ Nghệ An đến Quảng Bình.</p>';
+    var ngheAnQuangBinhPickupList=document.createElement('ul');ngheAnQuangBinhPickupList.className='route-pickup-list';
+    ngheAnQuangBinhPickupPoints.forEach(function(point){var item=document.createElement('li');var icon=document.createElement('span');icon.className='pickup-point-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';var text=document.createElement('span');var name=document.createElement('strong');name.textContent=point[0];text.append(name);if(point[1]){var address=document.createElement('small');address.textContent=point[1];text.append(address);}item.append(icon,text);ngheAnQuangBinhPickupList.append(item);});
+    ngheAnQuangBinhPickup.append(ngheAnQuangBinhPickupList);routePointsFrame.append(ngheAnQuangBinhPickup);
+  }
+  if(from==='Nghệ An'&&to==='Đà Nẵng'){
+    var ngheAnDaNangPickupPoints=[['Trung chuyển tận nơi',''],['VP Quán Hành - NA','Tổ dân phố số 3 - Xã Nghi Lộc - Nghệ An'],['BX Phía Đông - NA','Hà Tĩnh'],['ĐL Hương Đạt - ĐC','Nghệ An'],['Điểm Lên Cao Tốc Diễn Châu','Diễn Châu - Nghệ An']].filter(function(point){return !(point[0]+' '+point[1]).includes('Hà Nội');});
+    var ngheAnDaNangPickup=document.createElement('section');ngheAnDaNangPickup.className='route-pickup-section';ngheAnDaNangPickup.setAttribute('aria-labelledby','route-pickup-title');ngheAnDaNangPickup.innerHTML='<h2 id="route-pickup-title">Các Điểm Đón Khách</h2><p>Hành khách có thể lựa chọn điểm đón phù hợp khi đi từ Nghệ An đi Đà Nẵng.</p>';
+    var ngheAnDaNangPickupList=document.createElement('ul');ngheAnDaNangPickupList.className='route-pickup-list';
+    ngheAnDaNangPickupPoints.forEach(function(point){var item=document.createElement('li');var icon=document.createElement('span');icon.className='pickup-point-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';var text=document.createElement('span');var name=document.createElement('strong');name.textContent=point[0];text.append(name);if(point[1]){var address=document.createElement('small');address.textContent=point[1];text.append(address);}item.append(icon,text);ngheAnDaNangPickupList.append(item);});
+    ngheAnDaNangPickup.append(ngheAnDaNangPickupList);routePointsFrame.append(ngheAnDaNangPickup);
+  }
+  if(to==='Nghệ An'||to==='Hà Tĩnh'||to==='Kỳ Anh'||to==='Quảng Bình'||to==='Đà Nẵng'||isNgheAnToHanoi||isHaTinhToHanoi||isKyAnhToHanoi||isKyAnhToDaNang){
     var dropoffPoints=[['Trung chuyển tận nơi',''],['VP Hoàng Mai - NA','303 Nguyễn Tất Thành - Phường Hoàng Mai - Nghệ An'],['ĐL Ngã 4 Văn Bảng - NA','Nghệ An'],['ĐL Quỳnh Hậu - NA','Nghệ An'],['VP Cầu Giát - NA','Xã Quỳnh Lưu - Nghệ An'],['VP Yên Lý - NA','Ngã 3 Yên Lý - Xã Hùng Châu - Nghệ An'],['ĐL Cầu Lồi - NA','Nghệ An'],['VP Diễn Kỳ - NA','Ngã 3 Cầu Bùng - Xã Đức Châu - Nghệ An'],['CF Tuấn Hương Chợ Sy Nam - NA','Nghệ An'],['Nam Cấm - TC CL','Nghệ An'],['VP Nam Cấm - NA','Ngã 3 Nam Cấm - Xã Trung Lộc - Nghệ An'],['VP Quán Hành - NA','Tổ dân phố số 3 - Xã Nghi Lộc - Nghệ An'],['VP Quán Bánh - NA','156 Thăng Long - Phường Vinh Hưng - Nghệ An'],['ĐL Cây Xăng Hưng Đạo (Chợ Lò) - NA','Nghệ An'],['Cổng Chào Đền Rào - THC','Nghệ An'],['Cầu Miệu - THC','Nghệ An'],['Đại Lý Nam Giang - NĐ','Chợ Sáo - Nghệ An'],['ĐL Tạp Hóa Thanh Minh - Kim Liên - NĐ','Nghệ An'],['Cổng Chào Quê Nội Bác Hồ - NĐ','Nghệ An'],['Chợ Vạc - NĐ','Nghệ An'],['Trường THPT Mai Hắc Đế - NĐ','Nghệ An'],['Điểm Lên Xuân Hòa - Nam Anh - NĐ','Nghệ An'],['Ảnh Viện Áo Cưới Diện Thủy','Nghệ An'],['Đại Lý Nam Đàn','Chợ Sen - Nghệ An'],['Cây Xăng Nam Thái - NĐ','Nghệ An'],['Chợ Cầu Gang - THC','Nghệ An'],['Đại Lý Chợ Cồn - THC','Nghệ An'],['Chợ Gia - THC','Nghệ An'],['Cây Xăng Cầu Rộ - THC','Nghệ An'],['Chợ Da, CH VLXD Trường Bình - THC','Nghệ An'],['Ngã Ba Thanh Ngọc - THC','Nghệ An'],['Đại Lý Thị Trấn Dùng - THC','Nghệ An'],['Cây Xăng Thanh Đồng - THC','Nghệ An'],['Cổng Làng Đinh Chu - THC','Nghệ An'],['CF Phổ - THC','Nghệ An'],['Cây Xăng Rang - THC','Nghệ An'],['19/5 Đ. Mòn - NA','Nghệ An'],['Chợ Sy Nam - ĐC','Nghệ An'],['ĐL Cao Tốc Quỳnh Lưu - NA','Nghệ An'],['VP Nghĩa Đàn (mới)','Nghệ An'],['VP Mai Trang - NA','Chợ Mai Trang - Phạm Nguyễn Du - Phường Cửa Lò - Nghệ An'],['VP Chợ Lò Vôi - NA','Xóm Thái Thịnh - Vinh Lộc - Nghệ An'],['Đồng Hiếu - Nghĩa Đàn - NA','Nghệ An'],['Đoàn Điều Dưỡng BQP 40 - Cửa Lò','Nghệ An'],['Văn Phòng Cửa Lò','Đường Mai Thúc Loan - Khối 4 - Phường Cửa Lò - Nghệ An'],['ĐL Hương Đạt - ĐC','Nghệ An'],['Bể Bơi Thành Vinh - THC','Nghệ An'],['Bưu Điện Chợ Giăng - THC','Nghệ An'],['Cây Xăng Thanh Lĩnh - THC','Nghệ An'],['Cây Xăng Thanh Niên - THC','Nghệ An'],['Chợ 32 Thanh Mỹ - THC','Tam Động, Nghệ An'],['Chợ Chiều Am - Thanh Liêm - THC','Nghệ An'],['Chợ Gia Hội - THC','Nghệ An'],['Cổng Chào Thanh Mỹ - THC','Nghệ An'],['Cổng Chào Thanh Niên Cũ (Tam Đồng Mới) - THC','Nghệ An'],['Cổng K1 Trại Giam Số 6 - THC','Nghệ An'],['Cổng K2 Trại Giam Số 6 - THC','Nghệ An'],['Cổng Nhà Thờ Họ Lê Ngọc - THC','Nghệ An'],['Cổng Trường THPT Cát Ngạn - THC','Nghệ An'],['Đê Cụt Thanh Tiên - THC','Nghệ An'],['Hương Trầm Liên Đức - THC','Nghệ An'],['Ngã 3 Hạnh Lâm - THC','Nghệ An'],['Ngã 3 Thanh Hà - HB','Thanh Hà - Nghệ An'],['Nhà Thuốc Trâm Anh - THC','Nghệ An'],['Thanh Tiên - THC','Nghệ An'],['Trường Mầm Non Thanh Lĩnh - THC','Nghệ An'],['Trường TH Hạnh Lâm - THC','Nghệ An'],['Vòng Xuyến Cầu Dùng - THC','Nghệ An'],['Vòng Xuyến Cột Cờ - THC','Nghệ An'],['Xưởng Tôn Anh Khoa - THC','Nghệ An'],['NH Đồng Quế - TH','Nghệ An'],['ĐL Tuấn - NA','Nghệ An'],['Điểm Lên Cao Tốc Diễn Châu','Diễn Châu - Nghệ An']];
+    if(to==='Hà Tĩnh'){
+      dropoffPoints=[
+        ['Trung chuyển tận nơi',''],['ĐL Nghi Sơn (NH Tường Vy) - TH','Nghệ An'],['VP Xuân Hội - HT','Hà Tĩnh'],['Ngã Tư Xuân Thành - HT','Hà Tĩnh'],['KDC Cổ Đạm - HT','Siêu Thị GO99 - Hà Tĩnh'],['UBND Xã Xuân Liên','Hà Tĩnh'],['VP Cương Gián - HT','Thôn Bắc Sơn - Xã Cổ Đạm - Hà Tĩnh'],['Ngã Ba Chùa Bình Vôi','Hà Tĩnh'],['ĐL UBND Xã Thịnh Lộc - HT','Hà Tĩnh'],['ĐL Đại Lý Thịnh Lộc - Hoàng Nhung Mart','Hà Tĩnh'],['ĐL Đại Lý Bắc Trang Mai Phụ - HT','Hà Tĩnh'],['Ngã Tư Xuân Hải - HT','Hà Tĩnh'],['Vòng Xuyến Thạch Bằng - HT','Hà Tĩnh'],['VP Thạch Châu - HT','Ngã 4 Thị tứ Thạch Châu - Xã Mai Phụ - Hà Tĩnh'],['Ngã Ba Thạch Bắc','Hà Tĩnh'],['Cây Xăng Mai Phụ','Hà Tĩnh'],['Xanh Đỏ Thạch Long - HT','Hà Tĩnh'],['BX Hà Tĩnh - HT','Hà Tĩnh'],['VP Gia Lách - HT','15 Đường Xô Viết Nghệ Tĩnh - Bắc Ngã 3 Gia Lách - Hà Tĩnh'],['Đèn Cùi - HT','Hà Tĩnh'],['ĐL Đại Lý Bắc Hồng Lĩnh - HT','Hà Tĩnh'],['VP Hồng Lĩnh','33 Quang Trung - Phường Nam Hồng Lĩnh - Hà Tĩnh'],['ĐL Hà Vàng','Hà Tĩnh'],['VP Can Lộc - HT','Khối 9 - Bắc Nghèn - Xã Can Lộc - Hà Tĩnh'],['Xăng Dầu Thạch Liên','Hà Tĩnh'],['VP Thạch Hà - HT','Vòng Xuyến Đường Tránh Thạch Long - Hà Tĩnh'],['VP Cẩm Xuyên - HT','233 Hà Huy Tập - Hà Tĩnh'],['Cẩm Trung - HT','Hà Tĩnh'],['ĐL Nam Nghèn - HT','Số 199 - Xô Viết Nghệ Tĩnh - Hà Tĩnh'],['Cây Dầu 75 - Đăng Kiểm Hà Tĩnh','Hà Tĩnh'],['Điện Máy Ngọc Ánh - HT','Cẩm Bình - Hà Tĩnh'],['Ngã Ba Cẩm Thịnh','Hà Tĩnh'],['Ngã Ba Cẩm Sơn','Hà Tĩnh']
+      ];
+    }
+    if(to==='Kỳ Anh'){
+      dropoffPoints=[
+        ['Ngã Ba Thị Trấn Voi - KA','Hà Tĩnh'],['Ngã Ba Kỳ Đồng - KA','Hà Tĩnh'],['Ngã Ba Kỳ Khang - KA','Hà Tĩnh'],['Ngã 3 Đường Tránh Kỳ Văn - KA','Hà Tĩnh'],['BIDV Cầu Mụ Lược - KA','Hà Tĩnh'],['BX Kỳ Anh - KA','Hà Tĩnh'],['VP Kỳ Anh - KA','487 Lê Đại Hành - Phường Sông Trí - Hà Tĩnh'],['Ngã Tư Nguyễn Thị Bích Châu - Kỳ Trinh','Hà Tĩnh'],['Ngã Ba Cảng Vũng Áng - KA','Hà Tĩnh'],['Ngã Tư Kỳ Thịnh - KA','Hà Tĩnh'],['Bưu Điện Kỳ Long - KA','Hà Tĩnh'],['ĐL Formosa - KA','Hà Tĩnh'],['Ngã 3 Kỳ Phương - KA','Kỳ Anh'],['ĐL Ngã Ba Voi - KA','Kỳ Anh'],['ĐL Đối Diện KS Thành Phát - KA','807 Lý Thái Tổ - Vũng Áng - Kỳ Anh']
+      ];
+    }
+    if(to==='Quảng Bình'){
+      dropoffPoints=[
+        ['Giáo Xứ Xuân Hòa - QB','Quảng Bình'],['Ngã 3 Nhiệt Điện - QB','Quảng Bình'],['NGÃ 3 MỘ BÁC GIÁP','Quảng Bình'],['Ròn, Quảng Phú (Cây Xăng 11 Petro) - QB','Quảng Bình'],['Ngã 3 Huyện Mới Quảng Xuân - QB','Quảng Bình'],['Ngã 4 Ba Đồn (Cây Xăng 15 Petro) - QB','Quảng Bình'],['Giáo Xứ Thanh Hải - QB','Quảng Bình'],['Cổng Chào Quảng Thuận - QB','Quảng Bình'],['Cổng Làng Thanh Khê - QB','Quảng Bình'],['Ngã 3 Hạ Trạch - QB','Quảng Bình'],['Bãi Đá Nhảy - Lý Hòa - QB','Quảng Bình'],['Bưu Điện Lý Hòa - QB','Quảng Bình'],['Chợ Đồng Trạch - Bố Trạch - QB','Quảng Bình'],['Bưu Điện Hoàn Lão - QB','Quảng Bình'],['Ngã 3 Cầu Chánh Hòa - QB','Quảng Bình'],['Ngã 3 Nhân Trạch - Lý Trạch - QB','Quảng Bình'],['Ngã 4 Sân Bay TP Đồng Hới - QB','Quảng Bình'],['Ngã 3 - F325 (Gần ĐH Quảng Bình)','Quảng Bình'],['Cây Xăng Dầu Số 1 - QB','Lý Thường Kiệt - Quảng Bình'],['BX TP Đồng Hới - QB','Quảng Bình']
+      ];
+    }
+    if(to==='Đà Nẵng'){
+      dropoffPoints=[
+        ['Trung chuyển tận nơi',''],['Bến Xe Hồ Xá - Vĩnh Linh - QT','Hẻm Lê Duẩn, Vĩnh Linh, Quảng Trị - Đà Nẵng'],['BX Đông Hà - Quảng Trị','425 Lê Duẩn - TP Đông Hà - Đà Nẵng'],['83 Lê Duẩn - Đối Diện BX TX Quảng Trị','83 Lê Duẩn, Quảng Trị - Đà Nẵng'],['Cây Xăng Dầu Số 2 Hương Trà','Ngã 3 Tứ Hạ - Huế - Đà Nẵng'],['Cây Xăng Dầu Khánh Hòa 9','522 Nguyễn Lương Bằng - Đà Nẵng'],['BX Trung Tâm TP Đà Nẵng','Tôn Đức Thắng, Liên Chiểu, Đà Nẵng'],['Cây Xăng Dầu Petrolimex 29','Nam Ô 1, Hải Vân, Đà Nẵng'],['Cây Xăng PETROLIMEX - Cửa Hàng Số 24 - Kim Long - TP Huế','Ngã 3 QL1A & Đường Văn Thánh - Đà Nẵng'],['Trạm Dừng Chân Vườn Xoài','Ngã 3 Đường Tránh Phú Bài - Đà Nẵng']
+      ];
+    }
+    if(isHaTinhToNgheAn){dropoffPoints=[['ĐL Cao Tốc Quỳnh Lưu - NA','Nghệ An'],['VP Yên Lý - NA','Ngã 3 Yên Lý - Xã Hùng Châu - Nghệ An'],['ĐL Cầu Lồi - NA','Nghệ An'],['VP Diễn Kỳ - NA','Ngã 3 Cầu Bùng - Xã Đức Châu - Nghệ An'],['Văn Phòng Diễn Châu','Khối 3 - Xã Diễn Châu - Nghệ An'],['CF Tuấn Hương Chợ Sy Nam - NA','Nghệ An'],['VP Nam Cấm - NA','Ngã 3 Nam Cấm - Xã Trung Lộc - Nghệ An'],['VP Quán Hành - NA','Tổ dân phố số 3 - Xã Nghi Lộc - Nghệ An'],['VP Quán Bánh - NA','156 Thăng Long - Phường Vinh Hưng - Nghệ An'],['Bến Xe Phía Đông','QL46 - Khối 3 - Phường Vinh Phú - Nghệ An'],['VP Chợ Lò Vôi - NA','Xóm Thái Thịnh - Vinh Lộc - Nghệ An'],['VP Mai Trang - NA','Chợ Mai Trang - Phạm Nguyễn Du - Phường Cửa Lò - Nghệ An'],['VP Hoàng Mai - NA','303 Nguyễn Tất Thành - Phường Hoàng Mai - Nghệ An'],['ĐL Ngã 4 Văn Bảng - NA','Nghệ An'],['ĐL Quỳnh Hậu - NA','Nghệ An'],['VP Cầu Giát - NA','Xã Quỳnh Lưu - Nghệ An']];}
+    if(isNgheAnToHanoi||isHaTinhToHanoi||isKyAnhToHanoi){
+      var reversePickupPoints=dropoffPoints;
+      if(isKyAnhToHanoi){reversePickupPoints=[['Ngã Ba Thị Trấn Voi - KA','Hà Tĩnh'],['Ngã Ba Kỳ Đồng - KA','Hà Tĩnh'],['Ngã Ba Kỳ Khang - KA','Hà Tĩnh'],['Ngã 3 Đường Tránh Kỳ Văn - KA','Hà Tĩnh'],['BIDV Cầu Mụ Lược - KA','Hà Tĩnh'],['BX Kỳ Anh - KA','Hà Tĩnh'],['VP Kỳ Anh - KA','487 Lê Đại Hành - Phường Sông Trí - Hà Tĩnh'],['Ngã Tư Nguyễn Thị Bích Châu - Kỳ Trinh','Hà Tĩnh'],['Ngã Ba Cảng Vũng Áng - KA','Hà Tĩnh'],['Ngã Tư Kỳ Thịnh - KA','Hà Tĩnh'],['Bưu Điện Kỳ Long - KA','Hà Tĩnh'],['ĐL Formosa - KA','Hà Tĩnh'],['Ngã 3 Kỳ Phương - KA','Kỳ Anh'],['ĐL Ngã Ba Voi - KA','Kỳ Anh'],['ĐL Đối Diện KS Thành Phát - KA','807 Lý Thái Tổ - Vũng Áng - Kỳ Anh']];}
+      if(isHaTinhToHanoi){reversePickupPoints=[['Trung chuyển tận nơi',''],['Cẩm Trung - HT','Hà Tĩnh'],['Ngã Ba Cẩm Sơn','Hà Tĩnh'],['Ngã Ba Cẩm Thịnh','Hà Tĩnh'],['VP Cẩm Xuyên - HT','233 Hà Huy Tập - Hà Tĩnh'],['Điện Máy Ngọc Ánh - HT','Cẩm Bình - Hà Tĩnh'],['BX Hà Tĩnh - HT','Hà Tĩnh'],['VP Thạch Hà - HT','Vòng Xuyến Đường Tránh Thạch Long - Hà Tĩnh'],['Xăng Dầu Thạch Liên','Hà Tĩnh'],['ĐL Nam Nghèn - HT','Số 199 - Xô Viết Nghệ Tĩnh - Hà Tĩnh'],['VP Can Lộc - HT','Khối 9 - Bắc Nghèn - Xã Can Lộc - Hà Tĩnh'],['ĐL Hạ Vàng','Hà Tĩnh'],['VP Hồng Lĩnh','33 Quang Trung - Phường Nam Hồng Lĩnh - Hà Tĩnh'],['ĐL Đại Lý Bắc Hồng Lĩnh - HT','Hà Tĩnh'],['Đèn Cùi - HT','Hà Tĩnh'],['VP Gia Lách - HT','15 Đường Xô Viết Nghệ Tĩnh - Bắc Ngã 3 Gia Lách - Hà Tĩnh'],['Xanh Đỏ Thạch Long - HT','Hà Tĩnh'],['Cây Xăng Mai Phụ','Hà Tĩnh'],['Ngã Ba Thạch Bắc','Hà Tĩnh'],['VP Thạch Châu - HT','Ngã 4 Thị tứ Thạch Châu - Xã Mai Phụ - Hà Tĩnh'],['ĐL Đại Lý Bắc Trang Mai Phụ - HT','Hà Tĩnh'],['Vòng Xuyến Thạch Bằng - HT','Hà Tĩnh'],['Ngã Tư Xuân Hải - HT','Hà Tĩnh'],['ĐL Đại Lý Thịnh Lộc - Hoàng Nhung Mart','Hà Tĩnh'],['ĐL UBND Xã Thịnh Lộc - HT','Hà Tĩnh'],['Ngã Ba Chùa Bình Vôi','Hà Tĩnh'],['VP Cương Gián - HT','Thôn Bắc Sơn - Xã Cổ Đạm - Hà Tĩnh'],['KDC Cổ Đạm - HT','Siêu Thị GO99 - Hà Tĩnh'],['Ngã Tư Xuân Thành - HT','Hà Tĩnh'],['VP Xuân Hội - HT','Hà Tĩnh']];}
+      var reversePickup=document.createElement('section');
+      reversePickup.className='route-pickup-section';
+      reversePickup.setAttribute('aria-labelledby','route-pickup-title');
+      reversePickup.innerHTML='<h2 id="route-pickup-title">Các Điểm Đón Khách</h2><p>Danh sách điểm đón tại '+from+' trên tuyến '+from+' đi Hà Nội.</p>';
+      var reversePickupList=document.createElement('ul');reversePickupList.className='route-pickup-list';
+      reversePickupPoints.forEach(function(point){var item=document.createElement('li');var icon=document.createElement('span');icon.className='pickup-point-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';var text=document.createElement('span');var name=document.createElement('strong');name.textContent=point[0];text.append(name);if(point[1]){var address=document.createElement('small');address.textContent=point[1];text.append(address);}item.append(icon,text);reversePickupList.append(item);});
+      reversePickup.append(reversePickupList);routePointsFrame.append(reversePickup);
+      dropoffPoints=[
+        ['ĐL Nghi Sơn (NH Tường Vy) - TH','Nghệ An'],['NEW - Trạm Dừng Nghỉ Mai Sơn - NB','Yên Thắng, Ninh Bình'],['Nút Giao Thông Vực Vòng','DCT Cầu Giẽ - Ninh Bình, Đồng Văn, Ninh Bình'],['Khách Sạn Gold Ninh Bình','Nam Hoa Lư, Ninh Bình'],['Xăng Dầu 268','Ngã Tư Gián Khẩu, Ninh Bình'],['NEW - Nút Giao Liêm Tuyền','Phủ Lý - Hà Nam'],['NEW - Nút Giao Vạn Điểm - Đỗ Xá - Hà Nam','Phú Xuyên - Hà Nội'],['Vườn Hoa Phủ Lý','Hà Nam'],['Xăng Dầu 109 Đồng Văn','Hà Nam'],['Ngã 3 Yên Cát','Thanh Hóa'],['Khe Hạ','Thanh Hóa'],['Ngã 3 Thọ Phú','Thanh Hóa'],['Bến Xe Cũ Ngọc Lặc (Huynhdai)','Thanh Hóa'],['Nhà Hàng Đồng Quê','Thanh Hóa'],['Phố Sáu','Yên Thủy - Hòa Bình'],['Ngã 3 Thanh Hà','Hòa Bình'],['Chợ Bến','Hòa Bình'],['Bến Xe Nước Ngầm','Yên Sở, Hà Nội'],['Miếu Môn','Hà Nội'],['Văn Phòng Xuân Mai','Số 140 - Thôn Xuân Thủy - Xã Xuân Mai - Hà Nội'],['KCN Phú Nghĩa','Phú Nghĩa, Hà Nội'],['Bến Xe Yên Nghĩa','QL6, Hà Đông, Hà Nội'],['Nút Giao Vạn Điểm - Đỗ Xá','Phú Xuyên - Hà Nội'],['159 Lê Thanh Nghị','Đối Diện BV Bạch Mai - Hà Nội'],['Tiêm Chủng VNVC','180 Trường Chinh - Hà Nội'],['Cổng Số 1 Bệnh Viện Việt Đức','Số 40 Phố Tràng Thi - Hà Nội'],['Cổng Số 1A Bệnh Viện 108','1B Trần Hưng Đạo, phường Hai Bà Trưng, Hà Nội'],['Văn Phòng Xã Đàn','189 Xã Đàn, Đống Đa - Hà Nội'],['Văn Phòng Trần Bình','172 Trần Bình, Cầu Giấy - Hà Nội'],['275 Nguyễn Trãi','Thanh Xuân, Hà Nội'],['63 Vạn Phúc - Hà Đông','Ngọc Hà, Hà Nội'],['Bệnh Viện Nhi Mới - Hà Đông','Cầu Vượt Yên Nghĩa, P. Nguyễn Trác, Dương Nội, Hà Nội'],['Bệnh Viện Quân Đội 103','Số 160 Phùng Hưng - Hà Nội'],['Cổng 02 Bệnh Viện K3 Tân Triều','30 Đ. Cầu Bươu, Thanh Liệt, Hà Nội'],['Cổng KĐT Him Lam','Vạn Phúc - Hà Đông - Hà Nội'],['Đại Học Phenikaa','P. Nguyễn Trác, Dương Nội, Hà Nội'],['HH2A Linh Đàm','Hoàng Liệt, Hà Nội'],['Tòa HPC - KĐT Văn Khê - Hà Đông','La Khê - Hà Nội'],['Học Viện An Ninh','125 Trần Phú, Hà Đông - Hà Nội'],['Vườn Hoa - Hà Đông','16 Đ. Quang Trung, Hà Đông - Hà Nội'],['Ga Nội Địa - Cửa Đến E5 - Ga T1 - SBNB','Hà Nội'],['Ga Quốc Tế - Cột Số 1 - Tầng 1 - SBNB','Hà Nội'],['Mê Linh Plaza','Km8 Đ. Võ Văn Kiệt, Quang Minh, Hà Nội'],['Thôn Bầu - Đông Anh','Thiên Lộc - Hà Nội'],['138 Phạm Văn Đồng','P. Đông Ngạc, Hà Nội'],['241 Xuân Thủy','Khu Vực Cổ Nhuế - Hà Nội'],['265 Cầu Giấy','Giảng Võ, Hà Nội'],['326 Phạm Văn Đồng','Đ. Phạm Văn Đồng, Đông Ngạc, Hà Nội'],['Bệnh Viện Nhi TW','80 Chùa Láng - Hà Nội'],['Cổng Số 1 Bệnh Viện Phương Đông','Khu Vực Cổ Nhuế - Hà Nội'],['Cổng Bệnh Viện GTVT','169 Huỳnh Thúc Kháng, Láng, Hà Nội'],['Cổng Đại Học GTVT','3 Cầu Giấy, Láng, Hà Nội'],['Cổng Đại Học Mỏ Địa Chất','18 P. Viên, Đông Ngạc - Hà Nội'],['Cổng Học Viện Cảnh Sát','Khu Vực Cổ Nhuế - Hà Nội'],['R6 Royal City','72 Nguyễn Trãi - Hà Nội'],['HH2E Chung Cư Xuân Mai Complex - Hà Đông','Yên Nghĩa - Hà Nội'],['231 Lê Duẩn','Hai Bà Trưng - Hà Nội'],['493 Nguyễn Trãi','Thanh Liệt, Hà Nội'],['118 Khuất Duy Tiến','Mỹ Đình - Hà Nội'],['Bệnh Viện Đại Học Y','1 Tôn Thất Tùng, Kim Liên - Hà Nội'],['Số 3 Đường Yên Xá','Hà Đông - Hà Nội'],['Khách Sạn Nội Bài Airport','8 Võ Văn Kiệt - Hà Nội']
+      ];
+      var regionRank=function(point){var text=point[0]+' '+point[1];if(text.includes('Thanh Hóa'))return 0;if(text.includes('Ninh Bình'))return 1;if(text.includes('Hà Nam'))return 2;if(text.includes('Hòa Bình'))return 4;if(text.includes('Hà Nội'))return 3;return 3;};
+      if(isNgheAnToHanoi)dropoffPoints=dropoffPoints.filter(function(point){return !(point[0]+' '+point[1]).includes('Nghệ An');});
+      dropoffPoints.sort(function(a,b){return regionRank(a)-regionRank(b);});
+    }
+    if(isHaTinhToNgheAn)dropoffPoints=[['ĐL Cao Tốc Quỳnh Lưu - NA','Nghệ An'],['VP Yên Lý - NA','Ngã 3 Yên Lý - Xã Hùng Châu - Nghệ An'],['ĐL Cầu Lồi - NA','Nghệ An'],['VP Diễn Kỳ - NA','Ngã 3 Cầu Bùng - Xã Đức Châu - Nghệ An'],['Văn Phòng Diễn Châu','Khối 3 - Xã Diễn Châu - Nghệ An'],['CF Tuấn Hương Chợ Sy Nam - NA','Nghệ An'],['VP Nam Cấm - NA','Ngã 3 Nam Cấm - Xã Trung Lộc - Nghệ An'],['VP Quán Hành - NA','Tổ dân phố số 3 - Xã Nghi Lộc - Nghệ An'],['VP Quán Bánh - NA','156 Thăng Long - Phường Vinh Hưng - Nghệ An'],['Bến Xe Phía Đông','QL46 - Khối 3 - Phường Vinh Phú - Nghệ An'],['VP Chợ Lò Vôi - NA','Xóm Thái Thịnh - Vinh Lộc - Nghệ An'],['VP Mai Trang - NA','Chợ Mai Trang - Phạm Nguyễn Du - Phường Cửa Lò - Nghệ An'],['VP Hoàng Mai - NA','303 Nguyễn Tất Thành - Phường Hoàng Mai - Nghệ An'],['ĐL Ngã 4 Văn Bảng - NA','Nghệ An'],['ĐL Quỳnh Hậu - NA','Nghệ An'],['VP Cầu Giát - NA','Xã Quỳnh Lưu - Nghệ An']];
+    if(from==='Nghệ An'&&to==='Hà Tĩnh')dropoffPoints=dropoffPoints.filter(function(point){var text=point[0]+' '+point[1];return !text.includes('Hà Nội')&&!text.includes('Nghệ An');});
+    if(from==='Nghệ An'&&to==='Quảng Bình')dropoffPoints=dropoffPoints.filter(function(point){return !(point[0]+' '+point[1]).includes('Hà Nội');});
+    if(from==='Nghệ An'&&to==='Đà Nẵng')dropoffPoints=dropoffPoints.filter(function(point){return !(point[0]+' '+point[1]).includes('Hà Nội');});
     var dropSection=document.createElement('section');
     dropSection.className='route-dropoff-section';
     dropSection.setAttribute('aria-labelledby','route-dropoff-title');
-    dropSection.innerHTML='<h2 id="route-dropoff-title">Các Điểm Trả Khách</h2><p>Danh sách các điểm trả khách của Văn Minh tại Nghệ An được hiển thị dưới đây. Hành khách nên kiểm tra điểm trả phù hợp trước khi hoàn tất đặt vé.</p>';
+    dropSection.innerHTML='<h2 id="route-dropoff-title">Các Điểm Trả Khách</h2><p>Danh sách các điểm trả khách của Văn Minh tại '+to+' được hiển thị dưới đây. Hành khách nên kiểm tra điểm trả phù hợp trước khi hoàn tất đặt vé.</p>';
     var dropList=document.createElement('ul'); dropList.className='route-dropoff-list';
     dropoffPoints.forEach(function(point){var item=document.createElement('li');var icon=document.createElement('span');icon.className='dropoff-point-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 21V4m0 1c6-4 8 4 14 0v10c-6 4-8-4-14 0"/></svg>';var text=document.createElement('span');var name=document.createElement('strong');name.textContent=point[0];text.append(name);if(point[1]){var address=document.createElement('small');address.textContent=point[1];text.append(address);}item.append(icon,text);dropList.append(item);});
     dropSection.append(dropList); if(routePointsFrame){routePointsFrame.append(dropSection);}else{var pickupSectionBeforeDrop=document.querySelector('.route-pickup-section')||document.querySelector('.route-info-section'); pickupSectionBeforeDrop.after(dropSection);}
+    var passengerRules=document.createElement('section');
+    passengerRules.className='route-passenger-rules';
+    passengerRules.setAttribute('aria-labelledby','route-passenger-rules-title');
+    passengerRules.innerHTML='<h2 id="route-passenger-rules-title">Quy Định Dành Cho Hành Khách</h2><h3>Xe 21 Cabin</h3><p>Tất cả giường đều cùng kích thước 1.75m x 0.8m, nằm 01 người tính giá đơn, nằm 02 người tính giá đôi.<br>Riêng giường S6 kích thước 1.5m x 0.8m, chỉ 01 người nằm, bán giá đơn, không bán giá đôi.</p><h3>Thời gian đón trả</h3><p>Tất cả thời gian trên hệ thống chỉ là <strong><em>“dự kiến”</em></strong>, còn tùy thuộc vào tình hình giao thông và các vấn đề phát sinh ngoài ý muốn, đặc biệt là các ngày cao điểm như <strong><em>cuối tuần, lễ, tết...</em></strong><br>Tài xế sẽ luôn gọi trước cho quý khách để hẹn giờ trước khi đến đón.</p><h3>Hóa đơn</h3><p>Tất cả các vé đều chỉ xuất <strong><em>Vé điện tử</em></strong>, có giá trị khấu trừ VAT giống như hóa đơn VAT và chỉ được phát hành sau khi quý khách đã hoàn tất chuyến đi từ 1–2 ngày (không tính thứ 7, chủ nhật).</p>';
+    if(routePointsFrame){routePointsFrame.append(passengerRules);}else{dropSection.after(passengerRules);}
+    var bookingPolicy=document.createElement('section');
+    bookingPolicy.className='route-booking-policy';
+    bookingPolicy.setAttribute('aria-labelledby','route-booking-policy-title');
+    bookingPolicy.innerHTML='<h2 id="route-booking-policy-title">Chính Sách Đổi, Hủy Và Hoàn Tiền</h2><h3>A. Các trường hợp đổi trả vé được hoàn 100%:</h3><p>Từ 1 - 3 vé: trước 2 tiếng so với giờ đón khách<br>Từ 4 - 10 vé: trước 12 tiếng so với giờ đón khách<br>Từ 11 - 20 vé: trước 24 tiếng so với giờ đón khách<br>Từ 21 vé trở lên: trước 48 tiếng so với giờ đón khách<br>Vé mua sát giờ: trong vòng 30 phút so với giờ xe khởi hành</p><h3>B. Các trường hợp đổi trả vé được hoàn 50%:</h3><p>Trong vòng 2 tiếng trước giờ xe khởi hành đến tối đa 30 phút sau giờ xe khởi hành.</p><div class="route-booking-guide"><h2>Cách Đặt Vé Xe Văn Minh Tuyến Hà Nội - '+to+'</h2><p>Hành khách có thể đặt vé trực tuyến ngay trên xevanminh.vn theo các bước sau:</p><div class="route-booking-guide-grid"><article><span>1</span><h3>Chọn chuyến</h3><p>Chọn ngày đi và loại xe phù hợp với lịch trình của hành khách.</p></article><article><span>2</span><h3>Chọn giờ xuất bến và nhập thông tin</h3><p>Chọn giờ đi và nhập thông tin hành khách theo yêu cầu.</p></article><article><span>3</span><h3>Thanh toán và nhận vé</h3><p>Kiểm tra thông tin, hoàn tất thanh toán và nhận thông tin vé sau khi đặt thành công.</p></article></div></div>';
+    if(routePointsFrame){routePointsFrame.append(bookingPolicy);}else{passengerRules.after(bookingPolicy);}
+    var routeFaq=document.createElement('section');
+    routeFaq.className='route-faq-section';
+    routeFaq.setAttribute('aria-labelledby','route-faq-title');
+    var routeTripCount=isKyAnhToDaNang?'6':(isKyAnhToHanoi?'9':(isHaTinhToDaNang?'9':(isHaTinhToQuangBinh?'4':(isHaTinhToNgheAn?'14':(isHaTinhToHanoi?'34':((from==='Nghệ An'&&to==='Hà Tĩnh')?'21':((from==='Nghệ An'&&to==='Quảng Bình')?'4':((from==='Nghệ An'&&to==='Đà Nẵng')?'8':(to==='Hà Tĩnh'?'43':(to==='Kỳ Anh'?'9':((to==='Quảng Bình'||to==='Đà Nẵng')?'5':'70')))))))))));
+    var routeDurationByRoute={'Kỳ Anh|Hà Nội':'8,5 tiếng','Kỳ Anh|Đà Nẵng':'7 tiếng','Hà Tĩnh|Quảng Bình':'4 tiếng','Hà Tĩnh|Đà Nẵng':'8 tiếng','Hà Tĩnh|Nghệ An':'1,5 tiếng','Hà Tĩnh|Hà Nội':'7 tiếng','Nghệ An|Hà Tĩnh':'1,5 tiếng','Nghệ An|Quảng Bình':'5 tiếng','Nghệ An|Đà Nẵng':'9 tiếng','Hà Nội|Hà Tĩnh':'7 tiếng','Hà Nội|Kỳ Anh':'8,5 tiếng','Hà Nội|Quảng Bình':'10 tiếng','Hà Nội|Đà Nẵng':'13 tiếng'};
+    var routeDuration=routeDurationByRoute[from+'|'+to]||'5,5 tiếng';
+    var routeFareMinByRoute={'Kỳ Anh|Hà Nội':'390.000đ','Kỳ Anh|Đà Nẵng':'650.000đ','Hà Tĩnh|Quảng Bình':'360.000đ','Hà Tĩnh|Đà Nẵng':'650.000đ','Nghệ An|Quảng Bình':'360.000đ','Nghệ An|Hà Tĩnh':'200.000đ','Nghệ An|Đà Nẵng':'650.000đ','Hà Nội|Đà Nẵng':'800.000đ','Hà Nội|Quảng Bình':'590.000đ','Hà Nội|Kỳ Anh':'390.000đ'};
+    var routeFareMaxByRoute={'Kỳ Anh|Hà Nội':'560.000đ','Kỳ Anh|Đà Nẵng':'650.000đ','Hà Tĩnh|Quảng Bình':'360.000đ','Hà Tĩnh|Đà Nẵng':'650.000đ','Nghệ An|Quảng Bình':'360.000đ','Nghệ An|Hà Tĩnh':'370.000đ','Nghệ An|Đà Nẵng':'650.000đ','Hà Nội|Đà Nẵng':'800.000đ','Hà Nội|Quảng Bình':'590.000đ','Hà Nội|Kỳ Anh':'560.000đ'};
+    var routeFareMin=routeFareMinByRoute[from+'|'+to]||(to==='Đà Nẵng'?'800.000đ':to==='Quảng Bình'?'590.000đ':'340.000đ');
+    var routeFareMax=routeFareMaxByRoute[from+'|'+to]||(to==='Đà Nẵng'?'800.000đ':to==='Quảng Bình'?'590.000đ':to==='Kỳ Anh'?'560.000đ':'510.000đ');
+    routeFaq.innerHTML='<h2 id="route-faq-title">Câu Hỏi Thường Gặp</h2><div class="route-faq-list"><details><summary>Xe Văn Minh từ Hà Nội đi '+to+' có bao nhiêu chuyến?<span aria-hidden="true">+</span></summary><p>Tuyến Hà Nội – '+to+' có khoảng '+routeTripCount+' chuyến mỗi ngày. Chuyến đầu khởi hành lúc '+(to==='Đà Nẵng'?'09:30':((to==='Kỳ Anh'||to==='Quảng Bình')?'08:50':'07:45'))+' và chuyến cuối lúc '+(to==='Đà Nẵng'?'22:00':((to==='Kỳ Anh'||to==='Quảng Bình')?'23:20':'23:25'))+'. Lịch chạy có thể thay đổi theo ngày, vui lòng kiểm tra chuyến tại thời điểm đặt vé.</p></details><details><summary>Giá vé xe Văn Minh Hà Nội đi '+to+' bao nhiêu?<span aria-hidden="true">+</span></summary><p>Giá vé tham khảo từ '+routeFareMin+' đến '+routeFareMax+', tùy chuyến và loại xe. Giá áp dụng sẽ được hiển thị khi chọn chuyến.</p></details><details><summary>Thời gian đi từ Hà Nội đến '+to+' khoảng bao lâu?<span aria-hidden="true">+</span></summary><p>Thời gian di chuyển dự kiến khoảng '+routeDuration+'; có thể thay đổi tùy điểm đón, điểm trả và tình hình giao thông.</p></details><details><summary>Có thể đặt vé Văn Minh trực tuyến không?<span aria-hidden="true">+</span></summary><p>Có. Hành khách chọn tuyến và ngày đi trên trang, chọn chuyến phù hợp rồi nhập thông tin để hoàn tất đặt vé. Nếu cần hỗ trợ, vui lòng gọi tổng đài <a href="tel:1900575725">1900 57 57 25</a>.</p></details></div>';
+    if(isHaTinhToNgheAn){routeFaq.innerHTML=routeFaq.innerHTML.replaceAll('Hà Nội','Hà Tĩnh').replaceAll('07:45','06:45').replaceAll('23:25','23:15');}
+    if(isHaTinhToQuangBinh){routeFaq.innerHTML=routeFaq.innerHTML.replaceAll('Hà Nội','Hà Tĩnh').replaceAll('08:50','03:35').replaceAll('23:20','15:30');}
+    if(isHaTinhToDaNang){routeFaq.innerHTML=routeFaq.innerHTML.replaceAll('Hà Nội','Hà Tĩnh').replaceAll('09:30','00:15').replaceAll('22:00','23:40');}
+    if(isKyAnhToHanoi){routeFaq.innerHTML=routeFaq.innerHTML.replaceAll('Xe Văn Minh từ Hà Nội đi Hà Nội','Xe Văn Minh từ Kỳ Anh đi Hà Nội').replaceAll('Tuyến Hà Nội – Hà Nội','Tuyến Kỳ Anh – Hà Nội').replaceAll('Văn Minh Hà Nội đi Hà Nội','Văn Minh Kỳ Anh đi Hà Nội').replaceAll('từ Hà Nội đến Hà Nội','từ Kỳ Anh đến Hà Nội').replaceAll('Tuyến Hà Nội - Hà Nội','Tuyến Kỳ Anh - Hà Nội').replaceAll('07:45','03:40').replaceAll('23:25','22:20');}
+    if(isKyAnhToDaNang){routeFaq.innerHTML=routeFaq.innerHTML.replaceAll('Hà Nội','Kỳ Anh').replaceAll('09:30','00:35').replaceAll('22:00','23:15');}
+    if(isNgheAnToHanoi){routeFaq.innerHTML=routeFaq.innerHTML.replaceAll('từ Hà Nội đi Hà Nội','từ Nghệ An đi Hà Nội').replaceAll('Tuyến Hà Nội – Hà Nội','Tuyến Nghệ An – Hà Nội').replaceAll('Văn Minh Hà Nội đi Hà Nội','Văn Minh Nghệ An đi Hà Nội').replaceAll('từ Hà Nội đến Hà Nội','từ Nghệ An đến Hà Nội').replaceAll('Tuyến Hà Nội - Hà Nội','Tuyến Nghệ An - Hà Nội');}
+    if(isHaTinhToHanoi){routeFaq.innerHTML=routeFaq.innerHTML.replaceAll('Xe Văn Minh từ Hà Nội đi Hà Nội','Xe Văn Minh từ Hà Tĩnh đi Hà Nội').replaceAll('Tuyến Hà Nội – Hà Nội','Tuyến Hà Tĩnh – Hà Nội').replaceAll('Văn Minh Hà Nội đi Hà Nội','Văn Minh Hà Tĩnh đi Hà Nội').replaceAll('từ Hà Nội đến Hà Nội','từ Hà Tĩnh đến Hà Nội').replaceAll('Tuyến Hà Nội - Hà Nội','Tuyến Hà Tĩnh - Hà Nội').replaceAll('07:45','01:45').replaceAll('23:25','23:20');}
+    if(from==='Nghệ An'&&to==='Hà Tĩnh'){routeFaq.innerHTML=routeFaq.innerHTML.replaceAll('Xe Văn Minh từ Hà Nội đi Hà Tĩnh','Xe Văn Minh từ Nghệ An đi Hà Tĩnh').replaceAll('Tuyến Hà Nội – Hà Tĩnh','Tuyến Nghệ An – Hà Tĩnh').replaceAll('Văn Minh Hà Nội đi Hà Tĩnh','Văn Minh Nghệ An đi Hà Tĩnh').replaceAll('từ Hà Nội đến Hà Tĩnh','từ Nghệ An đến Hà Tĩnh').replaceAll('Tuyến Hà Nội - Hà Tĩnh','Tuyến Nghệ An - Hà Tĩnh').replaceAll('07:45','07:30').replaceAll('23:25','23:19');}
+    if(from==='Nghệ An'&&to==='Quảng Bình'){routeFaq.innerHTML=routeFaq.innerHTML.replaceAll('Xe Văn Minh từ Hà Nội đi Quảng Bình','Xe Văn Minh từ Nghệ An đi Quảng Bình').replaceAll('Tuyến Hà Nội – Quảng Bình','Tuyến Nghệ An – Quảng Bình').replaceAll('Văn Minh Hà Nội đi Quảng Bình','Văn Minh Nghệ An đi Quảng Bình').replaceAll('từ Hà Nội đến Quảng Bình','từ Nghệ An đến Quảng Bình').replaceAll('Tuyến Hà Nội - Quảng Bình','Tuyến Nghệ An - Quảng Bình').replaceAll('08:50','02:45').replaceAll('23:20','14:05');}
+    if(from==='Nghệ An'&&to==='Đà Nẵng'){routeFaq.innerHTML=routeFaq.innerHTML.replaceAll('Xe Văn Minh từ Hà Nội đi Đà Nẵng','Xe Văn Minh từ Nghệ An đi Đà Nẵng').replaceAll('Tuyến Hà Nội – Đà Nẵng','Tuyến Nghệ An – Đà Nẵng').replaceAll('Văn Minh Hà Nội đi Đà Nẵng','Văn Minh Nghệ An đi Đà Nẵng').replaceAll('từ Hà Nội đến Đà Nẵng','từ Nghệ An đến Đà Nẵng').replaceAll('Tuyến Hà Nội - Đà Nẵng','Tuyến Nghệ An - Đà Nẵng').replaceAll('09:30','01:20').replaceAll('22:00','23:20');}
+    if(routePointsFrame){routePointsFrame.append(routeFaq);}else{bookingPolicy.after(routeFaq);}
   }  document.title='Đặt Vé Xe Từ '+from+' Đi '+to+' | Nhà Xe Văn Minh';
 }());
 </script>
+<footer class="site-footer" id="contact">
+	<div class="footer-panel container">
+		<div class="footer-grid">
+			<div class="footer-about">
+				<a class="footer-logo-link" href="preview.html#top" aria-label="Nhà xe Văn Minh — Trang chủ"><img class="footer-logo" src="assets/images/Logo-Van-Minh.png" alt="Nhà xe Văn Minh"></a><div class="footer-details"><p class="footer-company-name"><b>NH&#192; XE V&#258;N MINH - &#272;&#7840;I L&#221; ADAM VI&#7878;T</b></p><p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:contact@nhaxevanminh.vn">contact@nhaxevanminh.vn</a></p><p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2Z"/></svg><span>T&#7893;ng &#273;&#224;i &#273;&#7863;t v&#233;: <a href="tel:1900575725">1900 57 57 25</a> - <a href="tel:02438506999">0243 850 6999</a></span></p><p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2Z"/></svg><span>Hotline 24/7: <a href="tel:0888389996">0888 389 996</a> - <a href="tel:0915383663">0915 383 663</a></span></p><p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Th&#7901;i gian l&#224;m vi&#7879;c: 06:00 - 23:59 (Th&#7913; 2 - Ch&#7911; Nh&#7853;t)</span></p></div></div>
+			<div><h2>V&#7873; Ch&#250;ng T&#244;i</h2><ul class="footer-links"><li><a href="preview.html#why-us">Gi&#7899;i thi&#7879;u</a></li><li><a href="preview.html#contact">Li&#234;n h&#7879;</a></li><li><a href="dat-ve.html">Th&#7911; t&#7909;c thanh to&#225;n</a></li><li><a href="preview.html#faq">Ch&#237;nh s&#225;ch &#273;&#7893;i tr&#7843;</a></li><li><a href="preview.html#faq">Ch&#237;nh s&#225;ch &amp; &#272;i&#7873;u kho&#7843;n s&#7917; d&#7909;ng</a></li></ul></div>
+			<div><h2>Tuy&#7871;n Xe N&#7893;i B&#7853;t</h2><ul class="footer-links"><li><a href="preview.html#routes">Xe Gi&#432;&#7901;ng N&#7857;m H&#224; N&#7897;i - Ngh&#7879; An</a></li><li><a href="preview.html#routes">Xe Gi&#432;&#7901;ng N&#7857;m H&#224; N&#7897;i - H&#224; T&#297;nh</a></li><li><a href="preview.html#routes">Xe Gi&#432;&#7901;ng N&#7857;m H&#224; N&#7897;i - K&#7923; Anh</a></li><li><a href="preview.html#routes">Xe Gi&#432;&#7901;ng N&#7857;m H&#224; N&#7897;i - Qu&#7843;ng B&#236;nh</a></li><li><a href="preview.html#routes">Xe Gi&#432;&#7901;ng N&#7857;m H&#224; N&#7897;i - &#272;&#224; N&#7861;ng</a></li></ul></div>
+		</div>
+		<div class="footer-bottom"><span>Copyright &copy; 2026 Nh&#224; Xe V&#259;n Minh &ndash; All Rights Reserved. Designed by Adam Vi&#7879;t Group</span></div>
+	</div>
+</footer>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

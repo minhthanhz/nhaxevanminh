@@ -46,7 +46,7 @@ get_header();
 </section>
 
 	<div class="ticket-booking-content">
-		<nav class="ticket-breadcrumb" aria-label="Đường dẫn"><a href="<?php echo esc_url( $booking_home ); ?>" aria-label="Trang chủ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/></svg></a><span aria-hidden="true">/</span><span>Đặt Vé Xe</span></nav>
+		<nav class="ticket-breadcrumb" aria-label="Đường dẫn"><a href="<?php echo esc_url( $booking_home ); ?>" aria-label="Trang chủ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5.5 9v11h13V9"/><path d="M9 20v-6h6v6"/></svg></a><span aria-hidden="true">/</span><span>Đặt Vé Xe</span></nav>
 		<h1>Đặt Vé Xe Trực Tuyến | Xe Văn Minh</h1>
 		<div class="ticket-route-columns">
 			<?php foreach ( array( array( 'Khởi hành', 'Đi từ Hà Nội', $booking_routes ), array( 'Điểm đến', 'Đi đến Hà Nội', $reverse_routes ) ) as $column ) : ?>

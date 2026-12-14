@@ -101,7 +101,7 @@
 						<button class="is-active" type="button" role="tab" aria-selected="true" data-office-city="ha-noi">Hà Nội</button>
 						<button type="button" role="tab" aria-selected="false" data-office-city="nghe-an">Nghệ An</button>
 						<button type="button" role="tab" aria-selected="false" data-office-city="ha-tinh">Hà Tĩnh</button>
-						<button type="button" role="tab" aria-selected="false" data-office-city="quang-binh">Quảng Bình</button>
+						<button type="button" role="tab" aria-selected="false" data-office-city="quang-tri">Quảng Trị</button>
 						<button type="button" role="tab" aria-selected="false" data-office-city="da-nang">Đà Nẵng</button>
 					</div>
 					<div class="office-location-list" aria-live="polite"></div>
