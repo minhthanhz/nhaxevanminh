@@ -26,7 +26,10 @@ add_action( 'wp_enqueue_scripts', 'van_minh_ticket_assets' );
 
 function van_minh_ticket_body_classes( $classes ) {
 	if ( is_front_page() ) { $classes[] = 'is-home'; }
-	if ( get_query_var( 'van_minh_ticket_booking' ) ) { $classes[] = 'is-ticket-booking'; }
+	if ( get_query_var( 'van_minh_ticket_booking' ) ) {
+		$classes[] = 'is-ticket-booking';
+		$classes[] = 'is-home';
+	}
 	return $classes;
 }
 add_filter( 'body_class', 'van_minh_ticket_body_classes' );

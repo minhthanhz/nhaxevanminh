@@ -31,17 +31,19 @@ $booking_home = home_url( '/' );
 get_header();
 ?>
 <main id="main-content" class="ticket-booking-page">
-	<section class="ticket-search-band" aria-label="Tìm chuyến xe">
-		<div class="ticket-search-container">
-			<form class="ticket-search-form booking-form" action="<?php echo esc_url( $booking_home ); ?>" data-results-base="<?php echo esc_url( $booking_results_base ); ?>" method="get">
-				<label class="ticket-search-field"><span class="input-wrap"><svg class="booking-icon pin-icon ticket-search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><select name="from" aria-label="Chọn điểm đi" required><option value="">Chọn điểm đi</option><?php foreach ( $booking_places as $slug => $place ) : ?><option value="<?php echo esc_attr( $place ); ?>"><?php echo esc_html( $place ); ?></option><?php endforeach; ?></select><span class="select-chevron" aria-hidden="true"></span></span></label>
-				<button class="ticket-swap swap-button" type="button" aria-label="Đổi điểm đi và điểm đến"><svg class="booking-icon swap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3-3m3 3-3 3M20 16H5l3 3m-3-3 3-3"/></svg></button>
-				<label class="ticket-search-field"><span class="input-wrap"><svg class="booking-icon flag-icon ticket-search-icon ticket-search-icon-destination" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1c6-4 8 4 14 0v10c-6 4-8-4-14 0"/></svg><select name="to" aria-label="Chọn điểm đến" required><option value="">Chọn điểm đến</option><?php foreach ( $booking_places as $slug => $place ) : ?><option value="<?php echo esc_attr( $place ); ?>"><?php echo esc_html( $place ); ?></option><?php endforeach; ?></select><span class="select-chevron" aria-hidden="true"></span></span></label>
-				<label class="ticket-search-field"><span class="input-wrap"><svg class="booking-icon calendar-icon ticket-search-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/></svg><input type="date" name="departure" aria-label="Chọn ngày đi" min="<?php echo esc_attr( $booking_today ); ?>" required></span></label>
-				<button class="ticket-search-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>Tìm chuyến</button>
-			</form>
-		</div>
-	</section>
+	<section class="booking-section" id="booking" aria-label="Tìm chuyến xe">
+<div class="container">
+<div class="booking-card booking-card-reveal">
+<form class="booking-form" action="<?php echo esc_url( $booking_home ); ?>" data-results-base="<?php echo esc_url( $booking_results_base ); ?>" method="get">
+<label class="field"><span class="input-wrap"><svg class="booking-icon pin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><select name="from" aria-label="Điểm đi" required><option value="">Chọn điểm đi</option><?php foreach ( $booking_places as $slug => $place ) : ?><option value="<?php echo esc_attr( $place ); ?>"><?php echo esc_html( $place ); ?></option><?php endforeach; ?></select><span class="select-chevron" aria-hidden="true"></span></span></label>
+<button class="swap-button" type="button" aria-label="Đổi điểm đi và điểm đến" title="Đổi điểm đi và điểm đến"><svg class="booking-icon swap-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-3-3m3 3-3 3M20 16H5l3 3m-3-3 3-3"/></svg></button>
+<label class="field"><span class="input-wrap"><svg class="booking-icon flag-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4m0 1c6-4 8 4 14 0v10c-6 4-8-4-14 0"/></svg><select name="to" aria-label="Điểm đến" required><option value="">Chọn điểm đến</option><?php foreach ( $booking_places as $slug => $place ) : ?><option value="<?php echo esc_attr( $place ); ?>"><?php echo esc_html( $place ); ?></option><?php endforeach; ?></select><span class="select-chevron" aria-hidden="true"></span></span></label>
+<label class="field"><span class="input-wrap"><svg class="booking-icon calendar-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg><input type="date" name="departure" aria-label="Ngày đi" min="<?php echo esc_attr( $booking_today ); ?>" required></span></label>
+<button class="booking-search" type="submit"><svg class="booking-icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span>Tìm chuyến</span></button>
+</form>
+</div>
+</div>
+</section>
 
 	<div class="ticket-booking-content">
 		<nav class="ticket-breadcrumb" aria-label="Đường dẫn"><a href="<?php echo esc_url( $booking_home ); ?>" aria-label="Trang chủ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/></svg></a><span aria-hidden="true">/</span><span>Đặt Vé Xe</span></nav>
