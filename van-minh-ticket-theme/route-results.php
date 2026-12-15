@@ -79,6 +79,9 @@ if ( $is_ha_tinh_hanoi ) {
 $is_hanoi_ky_anh = 'Hà Nội' === $origin && 'Kỳ Anh' === $destination;
 $is_ky_anh_hanoi = 'Kỳ Anh' === $origin && 'Hà Nội' === $destination;
 $is_ky_anh_da_nang = 'Kỳ Anh' === $origin && 'Đà Nẵng' === $destination;
+$is_quang_binh_hanoi = 'Quảng Bình' === $origin && 'Hà Nội' === $destination;
+$is_quang_binh_nghe_an = 'quang-binh-nghe-an' === $route_slug;
+$is_quang_binh_ha_tinh = 'quang-binh-ha-tinh' === $route_slug;
 if ( $is_hanoi_ky_anh ) {
 	$gallery_sets = array( $gallery_sets[1], $gallery_sets[0] );
 	$bus_options = array(
@@ -106,11 +109,36 @@ if ( $is_hanoi_quang_binh ) {
 		array( 'name' => 'Limousine 21 Phòng VIP', 'price' => '590.000đ', 'trips' => '5 chuyến', 'time' => '08:50–23:20' ),
 	);
 }
+if ( $is_quang_binh_hanoi ) {
+	$gallery_sets = array( $gallery_sets[1] );
+	$bus_options = array(
+		array( 'name' => 'Limousine 21 Phòng VIP', 'price' => '590.000đ', 'trips' => '5 chuyến', 'time' => '10:15–21:00' ),
+	);
+}
+if ( $is_quang_binh_nghe_an ) {
+	$gallery_sets = array( $gallery_sets[1] );
+	$bus_options = array(
+		array( 'name' => $bus_options[1]['name'], 'price' => html_entity_decode( '360.000&#273;', ENT_QUOTES, 'UTF-8' ), 'trips' => '4 chuyến', 'time' => '12:00–21:00' ),
+	);
+}
+if ( $is_quang_binh_ha_tinh ) {
+	$gallery_sets = array( $gallery_sets[1] );
+	$bus_options = array(
+		array( 'name' => $bus_options[1]['name'], 'price' => html_entity_decode( '360.000&#273;', ENT_QUOTES, 'UTF-8' ), 'trips' => '4 chuyến', 'time' => '12:00–21:00' ),
+	);
+}
 $is_hanoi_da_nang = 'Hà Nội' === $origin && 'Đà Nẵng' === $destination;
+$is_da_nang_hanoi = 'Đà Nẵng' === $origin && 'Hà Nội' === $destination;
 if ( $is_hanoi_da_nang ) {
 	$gallery_sets = array( $gallery_sets[1] );
 	$bus_options = array(
 		array( 'name' => 'Limousine 21 Phòng VIP', 'price' => '800.000đ', 'trips' => '5 chuyến', 'time' => '09:30–22:00' ),
+	);
+}
+if ( $is_da_nang_hanoi ) {
+	$gallery_sets = array( $gallery_sets[1] );
+	$bus_options = array(
+		array( 'name' => 'Limousine 21 Phòng VIP', 'price' => '800.000đ', 'trips' => '2 chuyến', 'time' => '21:45–22:45' ),
 	);
 }
 $is_nghe_an_hanoi = 'Nghệ An' === $origin && 'Hà Nội' === $destination;
@@ -154,10 +182,31 @@ if ( $is_ha_tinh_da_nang ) {
 	);
 }
 $is_nghe_an_da_nang = 'Nghệ An' === $origin && 'Đà Nẵng' === $destination;
+$is_da_nang_nghe_an = 'Đà Nẵng' === $origin && 'Nghệ An' === $destination;
+$is_da_nang_ha_tinh = 'Đà Nẵng' === $origin && 'Hà Tĩnh' === $destination;
+$is_da_nang_ky_anh = 'Đà Nẵng' === $origin && 'Kỳ Anh' === $destination;
 if ( $is_nghe_an_da_nang ) {
 	$gallery_sets = array( $gallery_sets[1] );
 	$bus_options = array(
 		array( 'name' => 'Limousine 21 Phòng VIP', 'price' => '650.000đ', 'trips' => '8 chuyến', 'time' => '01:20–23:20' ),
+	);
+}
+if ( $is_da_nang_nghe_an ) {
+	$gallery_sets = array( $gallery_sets[1] );
+	$bus_options = array(
+		array( 'name' => 'Limousine 21 Phòng VIP', 'price' => '650.000đ', 'trips' => '5 chuyến', 'time' => '09:30–22:45' ),
+	);
+}
+if ( $is_da_nang_ha_tinh ) {
+	$gallery_sets = array( $gallery_sets[1] );
+	$bus_options = array(
+		array( 'name' => 'Limousine 21 Phòng VIP', 'price' => '650.000đ', 'trips' => '8 chuyến', 'time' => '09:30–22:45' ),
+	);
+}
+if ( $is_da_nang_ky_anh ) {
+	$gallery_sets = array( $gallery_sets[1] );
+	$bus_options = array(
+		array( 'name' => 'Limousine 21 Phòng VIP', 'price' => '650.000đ', 'trips' => '6 chuyến', 'time' => '12:30–22:45' ),
 	);
 }
 $route_distance = '290 Km';
@@ -171,7 +220,7 @@ if ( ! $is_hanoi_ky_anh && ! $is_ha_tinh_hanoi && 'Hà Tĩnh' !== $destination &
 }
 $route_fare_min = '340.000đ';
 $route_fare_max = '510.000đ';
-$show_route_details = in_array( $destination, array( 'Nghệ An', 'Hà Tĩnh', 'Kỳ Anh', 'Quảng Bình', 'Đà Nẵng' ), true ) || $is_nghe_an_hanoi || $is_ha_tinh_hanoi || $is_ha_tinh_nghe_an || $is_ha_tinh_quang_binh || $is_ha_tinh_da_nang || $is_ky_anh_hanoi || $is_ky_anh_da_nang;
+$show_route_details = in_array( $destination, array( 'Nghệ An', 'Hà Tĩnh', 'Kỳ Anh', 'Quảng Bình', 'Đà Nẵng' ), true ) || $is_nghe_an_hanoi || $is_ha_tinh_hanoi || $is_ha_tinh_nghe_an || $is_ha_tinh_quang_binh || $is_ha_tinh_da_nang || $is_ky_anh_hanoi || $is_ky_anh_da_nang || $is_quang_binh_hanoi || $is_quang_binh_ha_tinh || $is_da_nang_hanoi;
 if ( 'Hà Nội' === $origin && 'Hà Tĩnh' === $destination ) {
 	$route_distance = '350 Km';
 	$route_duration = '7 Tiếng';
@@ -217,6 +266,46 @@ if ( $is_hanoi_quang_binh ) {
 	$route_vehicle_options = $bus_options;
 	$route_fare_min = '590.000đ';
 	$route_fare_max = '590.000đ';
+}
+if ( $is_quang_binh_hanoi ) {
+	$route_distance = '500 Km';
+	$route_duration = '10 Tiếng';
+	$route_first_departure = '10:15';
+	$route_last_departure = '21:00';
+	$route_total_trips = '5';
+	$route_vehicle_options = $bus_options;
+	$route_fare_min = '590.000đ';
+	$route_fare_max = '590.000đ';
+}
+if ( $is_quang_binh_nghe_an ) {
+	$route_distance = '210 Km';
+	$route_duration = '5 Tiếng';
+	$route_first_departure = '12:00';
+	$route_last_departure = '21:00';
+	$route_total_trips = '4';
+	$route_vehicle_options = $bus_options;
+	$route_fare_min = html_entity_decode( '360.000&#273;', ENT_QUOTES, 'UTF-8' );
+	$route_fare_max = $route_fare_min;
+}
+if ( $is_quang_binh_ha_tinh ) {
+	$route_distance = '160 Km';
+	$route_duration = '4 Tiếng';
+	$route_first_departure = '12:00';
+	$route_last_departure = '21:00';
+	$route_total_trips = '4';
+	$route_vehicle_options = $bus_options;
+	$route_fare_min = html_entity_decode( '360.000&#273;', ENT_QUOTES, 'UTF-8' );
+	$route_fare_max = $route_fare_min;
+}
+if ( $is_da_nang_hanoi ) {
+	$route_distance = '750 Km';
+	$route_duration = '13 Tiếng';
+	$route_first_departure = '21:45';
+	$route_last_departure = '22:45';
+	$route_total_trips = '2';
+	$route_vehicle_options = $bus_options;
+	$route_fare_min = '800.000đ';
+	$route_fare_max = '800.000đ';
 }
 if ( $is_hanoi_da_nang ) {
 	$route_distance = '750 Km';
@@ -284,6 +373,36 @@ if ( $is_nghe_an_da_nang ) {
 	$route_first_departure = '01:20';
 	$route_last_departure = '23:20';
 	$route_total_trips = '8';
+	$route_vehicle_options = $bus_options;
+	$route_fare_min = '650.000đ';
+	$route_fare_max = '650.000đ';
+}
+if ( $is_da_nang_nghe_an ) {
+	$route_distance = '450 Km';
+	$route_duration = '9 Tiếng';
+	$route_first_departure = '09:30';
+	$route_last_departure = '22:45';
+	$route_total_trips = '5';
+	$route_vehicle_options = $bus_options;
+	$route_fare_min = '650.000đ';
+	$route_fare_max = '650.000đ';
+}
+if ( $is_da_nang_ha_tinh ) {
+	$route_distance = '400 Km';
+	$route_duration = '8 Tiếng';
+	$route_first_departure = '09:30';
+	$route_last_departure = '22:45';
+	$route_total_trips = '8';
+	$route_vehicle_options = $bus_options;
+	$route_fare_min = '650.000đ';
+	$route_fare_max = '650.000đ';
+}
+if ( $is_da_nang_ky_anh ) {
+	$route_distance = '350 Km';
+	$route_duration = '7 Tiếng';
+	$route_first_departure = '12:30';
+	$route_last_departure = '22:45';
+	$route_total_trips = '6';
 	$route_vehicle_options = $bus_options;
 	$route_fare_min = '650.000đ';
 	$route_fare_max = '650.000đ';
@@ -543,7 +662,7 @@ if ( $is_ha_tinh_hanoi ) {
 			array( 'Điểm Lên Cao Tốc Diễn Châu', 'Diễn Châu - Nghệ An' ),
 		);
 		$dropoff_points = $dropoff_points_nghe_an;
-		if ( $is_nghe_an_hanoi || $is_ha_tinh_hanoi || $is_ky_anh_hanoi ) {
+		if ( $is_nghe_an_hanoi || $is_ha_tinh_hanoi || $is_ky_anh_hanoi || $is_quang_binh_hanoi || $is_quang_binh_nghe_an || $is_quang_binh_ha_tinh || $is_da_nang_hanoi ) {
 			$reverse_pickup_points = $dropoff_points_nghe_an;
 			if ( $is_ha_tinh_hanoi ) {
 				$reverse_pickup_points = array(
@@ -598,10 +717,49 @@ if ( $is_ha_tinh_hanoi ) {
 					array( 'ĐL Đối Diện KS Thành Phát - KA', '807 Lý Thái Tổ - Vũng Áng - Kỳ Anh' ),
 				);
 			}
+			if ( $is_quang_binh_hanoi || $is_quang_binh_nghe_an || $is_quang_binh_ha_tinh ) {
+				$reverse_pickup_points = array(
+					array( 'Trung chuyển tận nơi', '' ),
+					array( 'Giáo Xứ Xuân Hòa - QB', 'Quảng Bình' ),
+					array( 'Ngã 3 Nhiệt Điện - QB', 'Quảng Bình' ),
+					array( 'NGÃ 3 MỘ BÁC GIÁP', 'Quảng Bình' ),
+					array( 'Ròn, Quảng Phú (Cây Xăng 11 Petro) - QB', 'Quảng Bình' ),
+					array( 'Ngã 3 Huyện Mới Quảng Xuân - QB', 'Quảng Bình' ),
+					array( 'Ngã 4 Ba Đồn (Cây Xăng 15 Petro) - QB', 'Quảng Bình' ),
+					array( 'Giáo Xứ Thanh Hải - QB', 'Quảng Bình' ),
+					array( 'Cổng Chào Quảng Thuận - QB', 'Quảng Bình' ),
+					array( 'Cổng Làng Thanh Khê - QB', 'Quảng Bình' ),
+					array( 'Ngã 3 Hạ Trạch - QB', 'Quảng Bình' ),
+					array( 'Bãi Đá Nhảy - Lý Hòa - QB', 'Quảng Bình' ),
+					array( 'Bưu Điện Lý Hòa - QB', 'Quảng Bình' ),
+					array( 'Chợ Đồng Trạch - Bố Trạch - QB', 'Quảng Bình' ),
+					array( 'Bưu Điện Hoàn Lão - QB', 'Quảng Bình' ),
+					array( 'Ngã 3 Cầu Chánh Hòa - QB', 'Quảng Bình' ),
+					array( 'Ngã 3 Nhân Trạch - Lý Trạch - QB', 'Quảng Bình' ),
+					array( 'Ngã 4 Sân Bay TP Đồng Hới - QB', 'Quảng Bình' ),
+					array( 'Ngã 3 - F325 (Gần ĐH Quảng Bình)', 'Quảng Bình' ),
+					array( 'Cây Xăng Dầu Số 1 - QB', 'Lý Thường Kiệt - Quảng Bình' ),
+					array( 'BX TP Đồng Hới - QB', 'Quảng Bình' ),
+				);
+			}
+			if ( $is_da_nang_hanoi ) {
+				$reverse_pickup_points = array(
+					array( 'Trung chuyển tận nơi', '' ),
+					array( 'Bến Xe Hồ Xá - Vĩnh Linh - QT', 'Hẻm Lê Duẩn, Vĩnh Linh, Quảng Trị - Đà Nẵng' ),
+					array( 'BX Đông Hà - Quảng Trị', '425 Lê Duẩn - TP Đông Hà - Đà Nẵng' ),
+					array( '83 Lê Duẩn - Đối Diện BX TX Quảng Trị', '83 Lê Duẩn, Quảng Trị - Đà Nẵng' ),
+					array( 'Cây Xăng Dầu Số 2 Hương Trà', 'Ngã 3 Tứ Hạ - Huế - Đà Nẵng' ),
+					array( 'Cây Xăng Dầu Khánh Hòa 9', '522 Nguyễn Lương Bằng - Đà Nẵng' ),
+					array( 'BX Trung Tâm TP Đà Nẵng', 'Tôn Đức Thắng, Liên Chiểu, Đà Nẵng' ),
+					array( 'Cây Xăng Dầu Petrolimex 29', 'Nam Ô 1, Hải Vân, Đà Nẵng' ),
+					array( 'Cây Xăng PETROLIMEX - Cửa Hàng Số 24 - Kim Long - TP Huế', 'Ngã 3 QL1A & Đường Văn Thánh - Đà Nẵng' ),
+					array( 'Trạm Dừng Chân Vườn Xoài', 'Ngã 3 Đường Tránh Phú Bài - Đà Nẵng' ),
+				);
+			}
 			?>
 			<section class="route-pickup-section" aria-labelledby="route-pickup-title">
 				<h2 id="route-pickup-title">Các Điểm Đón Khách</h2>
-				<p>Danh sách điểm đón tại <?php echo esc_html( $origin ); ?> trên tuyến <?php echo esc_html( $origin . ' đi Hà Nội' ); ?>.</p>
+			<p>Danh sách điểm đón tại <?php echo esc_html( $origin ); ?> trên tuyến <?php echo esc_html( $origin . ' đi ' . $destination ); ?>.</p>
 				<ul class="route-pickup-list">
 					<?php foreach ( $reverse_pickup_points as $pickup_point ) : ?><li><span class="pickup-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><strong><?php echo esc_html( $pickup_point[0] ); ?></strong><?php if ( $pickup_point[1] ) : ?><small><?php echo esc_html( $pickup_point[1] ); ?></small><?php endif; ?></span></li><?php endforeach; ?>
 				</ul>
@@ -688,6 +846,9 @@ if ( $is_ha_tinh_hanoi ) {
 				};
 				return $rank( $left ) <=> $rank( $right );
 			} );
+		}
+		if ( $is_quang_binh_nghe_an ) {
+			$dropoff_points = $dropoff_points_nghe_an;
 		}
 		if ( $is_nghe_an_ha_tinh ) {
 			$pickup_points = array(
@@ -836,6 +997,75 @@ if ( $is_ha_tinh_hanoi ) {
 			</section>
 			<?php
 		}
+		if ( $is_da_nang_nghe_an ) {
+			$pickup_points = array(
+				array( 'Trung chuyển tận nơi', '' ),
+				array( 'Bến Xe Hồ Xá - Vĩnh Linh - QT', 'Hẻm Lê Duẩn, Vĩnh Linh, Quảng Trị - Đà Nẵng' ),
+				array( 'BX Đông Hà - Quảng Trị', '425 Lê Duẩn - TP Đông Hà - Đà Nẵng' ),
+				array( '83 Lê Duẩn - Đối Diện BX TX Quảng Trị', '83 Lê Duẩn, Quảng Trị - Đà Nẵng' ),
+				array( 'Cây Xăng Dầu Số 2 Hương Trà', 'Ngã 3 Tứ Hạ - Huế - Đà Nẵng' ),
+				array( 'Cây Xăng Dầu Khánh Hòa 9', '522 Nguyễn Lương Bằng - Đà Nẵng' ),
+				array( 'BX Trung Tâm TP Đà Nẵng', 'Tôn Đức Thắng, Liên Chiểu, Đà Nẵng' ),
+				array( 'Cây Xăng Dầu Petrolimex 29', 'Nam Ô 1, Hải Vân, Đà Nẵng' ),
+				array( 'Cây Xăng PETROLIMEX - Cửa Hàng Số 24 - Kim Long - TP Huế', 'Ngã 3 QL1A & Đường Văn Thánh - Đà Nẵng' ),
+				array( 'Trạm Dừng Chân Vườn Xoài', 'Ngã 3 Đường Tránh Phú Bài - Đà Nẵng' ),
+			);
+			?>
+			<section class="route-pickup-section" aria-labelledby="route-pickup-title">
+				<h2 id="route-pickup-title">Các Điểm Đón Khách</h2>
+				<p>Hành khách có thể lựa chọn điểm đón phù hợp khi đi từ Đà Nẵng đến Nghệ An.</p>
+				<ul class="route-pickup-list">
+					<?php foreach ( $pickup_points as $pickup_point ) : ?><li><span class="pickup-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><strong><?php echo esc_html( $pickup_point[0] ); ?></strong><?php if ( $pickup_point[1] ) : ?><small><?php echo esc_html( $pickup_point[1] ); ?></small><?php endif; ?></span></li><?php endforeach; ?>
+				</ul>
+			</section>
+			<?php
+		}
+		if ( $is_da_nang_ha_tinh ) {
+			$pickup_points = array(
+				array( 'Trung chuyển tận nơi', '' ),
+				array( 'Bến Xe Hồ Xá - Vĩnh Linh - QT', 'Hẻm Lê Duẩn, Vĩnh Linh, Quảng Trị - Đà Nẵng' ),
+				array( 'BX Đông Hà - Quảng Trị', '425 Lê Duẩn - TP Đông Hà - Đà Nẵng' ),
+				array( '83 Lê Duẩn - Đối Diện BX TX Quảng Trị', '83 Lê Duẩn, Quảng Trị - Đà Nẵng' ),
+				array( 'Cây Xăng Dầu Số 2 Hương Trà', 'Ngã 3 Tứ Hạ - Huế - Đà Nẵng' ),
+				array( 'Cây Xăng Dầu Khánh Hòa 9', '522 Nguyễn Lương Bằng - Đà Nẵng' ),
+				array( 'BX Trung Tâm TP Đà Nẵng', 'Tôn Đức Thắng, Liên Chiểu, Đà Nẵng' ),
+				array( 'Cây Xăng Dầu Petrolimex 29', 'Nam Ô 1, Hải Vân, Đà Nẵng' ),
+				array( 'Cây Xăng PETROLIMEX - Cửa Hàng Số 24 - Kim Long - TP Huế', 'Ngã 3 QL1A & Đường Văn Thánh - Đà Nẵng' ),
+				array( 'Trạm Dừng Chân Vườn Xoài', 'Ngã 3 Đường Tránh Phú Bài - Đà Nẵng' ),
+			);
+			?>
+			<section class="route-pickup-section" aria-labelledby="route-pickup-title">
+				<h2 id="route-pickup-title">Các Điểm Đón Khách</h2>
+				<p>Hành khách có thể lựa chọn điểm đón phù hợp khi đi từ Đà Nẵng đến Hà Tĩnh.</p>
+				<ul class="route-pickup-list">
+					<?php foreach ( $pickup_points as $pickup_point ) : ?><li><span class="pickup-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><strong><?php echo esc_html( $pickup_point[0] ); ?></strong><?php if ( $pickup_point[1] ) : ?><small><?php echo esc_html( $pickup_point[1] ); ?></small><?php endif; ?></span></li><?php endforeach; ?>
+				</ul>
+			</section>
+			<?php
+		}
+		if ( $is_da_nang_ky_anh ) {
+			$pickup_points = array(
+				array( 'Trung chuyển tận nơi', '' ),
+				array( 'Bến Xe Hồ Xá - Vĩnh Linh - QT', 'Hẻm Lê Duẩn, Vĩnh Linh, Quảng Trị - Đà Nẵng' ),
+				array( 'BX Đông Hà - Quảng Trị', '425 Lê Duẩn - TP Đông Hà - Đà Nẵng' ),
+				array( '83 Lê Duẩn - Đối Diện BX TX Quảng Trị', '83 Lê Duẩn, Quảng Trị - Đà Nẵng' ),
+				array( 'Cây Xăng Dầu Số 2 Hương Trà', 'Ngã 3 Tứ Hạ - Huế - Đà Nẵng' ),
+				array( 'Cây Xăng Dầu Khánh Hòa 9', '522 Nguyễn Lương Bằng - Đà Nẵng' ),
+				array( 'BX Trung Tâm TP Đà Nẵng', 'Tôn Đức Thắng, Liên Chiểu, Đà Nẵng' ),
+				array( 'Cây Xăng Dầu Petrolimex 29', 'Nam Ô 1, Hải Vân, Đà Nẵng' ),
+				array( 'Cây Xăng PETROLIMEX - Cửa Hàng Số 24 - Kim Long - TP Huế', 'Ngã 3 QL1A & Đường Văn Thánh - Đà Nẵng' ),
+				array( 'Trạm Dừng Chân Vườn Xoài', 'Ngã 3 Đường Tránh Phú Bài - Đà Nẵng' ),
+			);
+			?>
+			<section class="route-pickup-section" aria-labelledby="route-pickup-title">
+				<h2 id="route-pickup-title">Các Điểm Đón Khách</h2>
+				<p>Hành khách có thể lựa chọn điểm đón phù hợp khi đi từ Đà Nẵng đến Kỳ Anh.</p>
+				<ul class="route-pickup-list">
+					<?php foreach ( $pickup_points as $pickup_point ) : ?><li><span class="pickup-point-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><strong><?php echo esc_html( $pickup_point[0] ); ?></strong><?php if ( $pickup_point[1] ) : ?><small><?php echo esc_html( $pickup_point[1] ); ?></small><?php endif; ?></span></li><?php endforeach; ?>
+				</ul>
+			</section>
+			<?php
+		}
 		if ( 'Hà Tĩnh' === $destination ) {
 			$dropoff_points = array(
 				array( 'Trung chuyển tận nơi', '' ),
@@ -950,6 +1180,11 @@ if ( $is_ha_tinh_hanoi ) {
 				array( 'ĐL Quỳnh Hậu - NA', 'Nghệ An' ),
 				array( 'VP Cầu Giát - NA', 'Xã Quỳnh Lưu - Nghệ An' ),
 			);
+		}
+		if ( $is_quang_binh_ha_tinh ) {
+			$dropoff_points = array_values( array_filter( $dropoff_points, static function ( $point ) {
+				return false === strpos( $point[0] . ' ' . $point[1], 'Nghệ An' );
+			} ) );
 		}
 		if ( $is_nghe_an_ha_tinh ) {
 			$dropoff_points = array_values( array_filter( $dropoff_points, static function ( $point ) {
