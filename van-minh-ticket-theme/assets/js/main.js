@@ -254,8 +254,27 @@
     var now = new Date();
     var localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     date.min = localToday;
+    if (!date.value) date.value = localToday;
     var dateWrap = date.closest('.input-wrap');
     if (dateWrap) {
+      var dateDisplay = dateWrap.querySelector('.booking-date-display');
+      if (!dateDisplay) {
+        dateDisplay = document.createElement('span');
+        dateDisplay.className = 'booking-date-display';
+        dateDisplay.setAttribute('aria-hidden', 'true');
+        dateWrap.appendChild(dateDisplay);
+      }
+      var updateDateDisplay = function () {
+        if (!date.value) return;
+        var selectedDate = new Date(date.value + 'T00:00:00');
+        dateDisplay.textContent = 'Ngày ' + new Intl.DateTimeFormat('vi-VN', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        }).format(selectedDate);
+      };
+      updateDateDisplay();
+      date.addEventListener('change', updateDateDisplay);
       var forwardingDateClick = false;
       dateWrap.addEventListener('click', function (event) {
         if (forwardingDateClick) return;

@@ -299,6 +299,7 @@ body.is-home .app-visual-image{width:min(600px,76vw);transform:translateX(calc(-
 }
 
 /* Mobile booking form layout follows the compact stacked reference. */
+.booking-date-display{display:none}
 @media(max-width:700px){
 body.is-home .booking-section{padding:28px 0 24px;background:#f8f9fa}
 body.is-home .booking-section .container{width:calc(100% - 28px);padding:0;background:transparent}
@@ -310,6 +311,9 @@ body.is-home .booking-section .input-wrap .booking-icon{box-sizing:border-box;wi
 body.is-home .booking-section .input-wrap .flag-icon{border-color:#bdddc5;background:#edf6ef;color:#15924b}
 body.is-home .booking-section .route-picker-trigger{font-size:13px}
 body.is-home .booking-section .input-wrap input{font-size:13px;font-weight:600}
+body.is-home .booking-section .input-wrap input[type="date"]{text-align:left;-webkit-text-fill-color:transparent;color:transparent}
+body.is-home .booking-section .input-wrap:has(input[type="date"]){position:relative}
+body.is-home .booking-section .booking-date-display{position:absolute;left:60px;right:14px;display:block;overflow:hidden;color:#526273;font-size:13px;font-weight:600;line-height:1.2;text-align:left;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
 body.is-home .booking-section input[type="date"]::-webkit-calendar-picker-indicator{display:none!important;-webkit-appearance:none;opacity:0;width:0;height:0}
 body.is-home .booking-section input[type="date"]::-webkit-inner-spin-button{display:none!important}
 body.is-home .booking-section .select-chevron{display:none}
