@@ -328,6 +328,12 @@
   var seatTemplate38 = document.getElementById('bus-seat-template-38');
   var seatTemplate32 = document.getElementById('bus-seat-template-32');
   var seatTemplate34 = document.getElementById('bus-seat-template-34');
+  var busReviewSamples = [
+    { name: 'Tâm', rating: 5, text: 'Mình về trễ chuyến nhưng nhân viên tư vấn hỗ trợ đổi vé hoàn tiền nhân viên nhiệt tình chu đáo xe đi an toàn xin chân thành cảm ơn nhà xe ạ!' },
+    { name: 'Trường Đường Đức', rating: 5, text: 'Xe đi ok ngủ rất ngon' },
+    { name: 'Nguyễn Đình Anh Quân', rating: 5, text: 'Tuyệt vời' },
+    { name: 'NAM DO', rating: 4, text: 'Xe chạy đúng giờ, lái xe êm ái không gây cảm giác khó chịu mặc dù nằm ở cabin cuối cùng' }
+  ];
   document.querySelectorAll('.bus-result-card').forEach(function (card) {
     var tabs = card.querySelectorAll('.bus-result-tabs button');
     var gallery = card.querySelector('.bus-result-gallery');
@@ -335,6 +341,50 @@
     if (!tabs.length || !gallery || !policyTemplate) return;
     var policyPanel = policyTemplate.content.firstElementChild.cloneNode(true);
     card.insertBefore(policyPanel, gallery);
+    var reviewPanel = document.createElement('section');
+    reviewPanel.className = 'bus-review-panel';
+    reviewPanel.hidden = true;
+    var reviewTitle = document.createElement('h3');
+    reviewTitle.className = 'bus-review-title';
+    reviewTitle.textContent = 'Đánh giá ' + card.querySelector('.bus-result-heading h2').textContent.trim() + ' (5 đánh giá)';
+    var reviewGrid = document.createElement('div');
+    reviewGrid.className = 'bus-review-grid';
+    busReviewSamples.forEach(function (review) {
+      var reviewCard = document.createElement('article');
+      reviewCard.className = 'bus-review-card';
+      var heading = document.createElement('div');
+      heading.className = 'bus-review-card-heading';
+      var reviewer = document.createElement('strong');
+      reviewer.textContent = review.name;
+      var stars = document.createElement('span');
+      stars.className = 'bus-review-stars';
+      stars.setAttribute('aria-label', review.rating + ' trên 5 sao');
+      stars.append(document.createTextNode('★'.repeat(review.rating)));
+      if (review.rating < 5) {
+        var mutedStars = document.createElement('span');
+        mutedStars.className = 'bus-review-muted-stars';
+        mutedStars.textContent = '★'.repeat(5 - review.rating);
+        stars.append(mutedStars);
+      }
+      heading.append(reviewer, stars);
+      var quote = document.createElement('p');
+      quote.textContent = '“' + review.text + '”';
+      reviewCard.append(heading, quote);
+      if (review.text.length > 65) {
+        var more = document.createElement('button');
+        more.className = 'bus-review-more';
+        more.type = 'button';
+        more.textContent = 'Đọc thêm';
+        more.addEventListener('click', function () {
+          var expanded = reviewCard.classList.toggle('is-expanded');
+          more.textContent = expanded ? 'Thu gọn' : 'Đọc thêm';
+        });
+        reviewCard.appendChild(more);
+      }
+      reviewGrid.appendChild(reviewCard);
+    });
+    reviewPanel.append(reviewTitle, reviewGrid);
+    card.insertBefore(reviewPanel, gallery);
     var seatMap = null;
     var seatTemplate = gallery.classList.contains('bus-result-gallery-limousine') ? seatTemplate21 : (gallery.classList.contains('bus-result-gallery-38') ? seatTemplate38 : (gallery.classList.contains('bus-result-gallery-32') ? seatTemplate32 : (gallery.classList.contains('bus-result-gallery-34') ? seatTemplate34 : null)));
     if (seatTemplate) {
@@ -348,6 +398,7 @@
       if (dots) dots.hidden = false;
       policyPanel.hidden = true;
       if (seatMap) seatMap.hidden = true;
+      reviewPanel.hidden = true;
     });
     tabs[1].addEventListener('click', function () {
       tabs.forEach(function (tab) { tab.classList.remove('is-active'); });
@@ -356,6 +407,7 @@
       if (dots) dots.hidden = true;
       policyPanel.hidden = false;
       if (seatMap) seatMap.hidden = true;
+      reviewPanel.hidden = true;
     });
     if (tabs[2] && seatMap) tabs[2].addEventListener('click', function () {
       tabs.forEach(function (tab) { tab.classList.remove('is-active'); });
@@ -364,6 +416,16 @@
       if (dots) dots.hidden = true;
       policyPanel.hidden = true;
       seatMap.hidden = false;
+      reviewPanel.hidden = true;
+    });
+    if (tabs[3]) tabs[3].addEventListener('click', function () {
+      tabs.forEach(function (tab) { tab.classList.remove('is-active'); });
+      tabs[3].classList.add('is-active');
+      gallery.hidden = true;
+      if (dots) dots.hidden = true;
+      policyPanel.hidden = true;
+      if (seatMap) seatMap.hidden = true;
+      reviewPanel.hidden = false;
     });
   });
 
