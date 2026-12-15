@@ -21,8 +21,48 @@ function van_minh_ticket_assets() {
 	wp_enqueue_style( 'van-minh-ticket-style', get_stylesheet_uri(), array(), $version );
 	wp_enqueue_style( 'van-minh-ticket-main', get_template_directory_uri() . '/assets/css/main.css', array( 'van-minh-ticket-style' ), $main_css_version );
 	wp_enqueue_script( 'van-minh-ticket-main', get_template_directory_uri() . '/assets/js/main.js', array(), $main_js_version, true );
+	wp_localize_script( 'van-minh-ticket-main', 'vanMinhBookingConfig', array(
+		'cf7FormId' => van_minh_ticket_booking_cf7_form_id(),
+		'homeUrl'   => home_url( '/' ),
+	) );
 }
 add_action( 'wp_enqueue_scripts', 'van_minh_ticket_assets' );
+
+function van_minh_ticket_booking_cf7_setting() {
+	register_setting( 'general', 'van_minh_ticket_booking_cf7_form_id', array( 'sanitize_callback' => 'absint' ) );
+	add_settings_field( 'van_minh_ticket_booking_cf7_form_id', 'Contact Form 7 đặt vé', 'van_minh_ticket_booking_cf7_field', 'general' );
+}
+add_action( 'admin_init', 'van_minh_ticket_booking_cf7_setting' );
+
+function van_minh_ticket_booking_cf7_form_id() {
+	$form_id = absint( get_option( 'van_minh_ticket_booking_cf7_form_id', 0 ) );
+	if ( $form_id && get_post_type( $form_id ) === 'wpcf7_contact_form' && get_post_status( $form_id ) === 'publish' ) { return $form_id; }
+	if ( ! post_type_exists( 'wpcf7_contact_form' ) ) { return 0; }
+	$forms = get_posts( array( 'post_type' => 'wpcf7_contact_form', 'post_status' => 'publish', 'numberposts' => -1 ) );
+	foreach ( $forms as $form ) {
+		if ( preg_match( '/đặt\s*v[ée]|booking|reservation/i', $form->post_title ) ) { return absint( $form->ID ); }
+	}
+	return 0;
+}
+
+function van_minh_ticket_booking_cf7_field() {
+	$form_id = van_minh_ticket_booking_cf7_form_id();
+	$forms = post_type_exists( 'wpcf7_contact_form' ) ? get_posts( array( 'post_type' => 'wpcf7_contact_form', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) ) : array();
+	echo '<select name="van_minh_ticket_booking_cf7_form_id"><option value="0">Chọn biểu mẫu Contact Form 7</option>';
+	foreach ( $forms as $form ) {
+		printf( '<option value="%1$d" %2$s>%3$s</option>', absint( $form->ID ), selected( $form_id, $form->ID, false ), esc_html( $form->post_title ) );
+	}
+	echo '</select><p class="description">Chọn biểu mẫu có trường họ tên, số điện thoại và nội dung (ví dụ: your-name, your-tel, your-message). Người nhận thư được cấu hình trong tab Mail của biểu mẫu Contact Form 7.</p>';
+}
+
+function van_minh_ticket_booking_cf7_transport() {
+	if ( ! get_query_var( 'van_minh_ticket_route' ) || ! shortcode_exists( 'contact-form-7' ) ) { return; }
+	$form_id = van_minh_ticket_booking_cf7_form_id();
+	if ( ! $form_id ) { return; }
+	if ( function_exists( 'wpcf7_enqueue_scripts' ) ) { wpcf7_enqueue_scripts(); }
+	echo '<div id="booking-cf7-transport" class="booking-cf7-transport" aria-hidden="true">' . do_shortcode( '[contact-form-7 id="' . $form_id . '"]' ) . '</div>';
+}
+add_action( 'wp_footer', 'van_minh_ticket_booking_cf7_transport', 5 );
 
 function van_minh_ticket_body_classes( $classes ) {
 	if ( is_front_page() ) { $classes[] = 'is-home'; }

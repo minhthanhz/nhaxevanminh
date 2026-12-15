@@ -328,6 +328,891 @@
   var seatTemplate38 = document.getElementById('bus-seat-template-38');
   var seatTemplate32 = document.getElementById('bus-seat-template-32');
   var seatTemplate34 = document.getElementById('bus-seat-template-34');
+  var bookingRulesModal = document.createElement('div');
+  bookingRulesModal.className = 'booking-rules-modal';
+  bookingRulesModal.hidden = true;
+  bookingRulesModal.innerHTML = '<div class="booking-rules-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-rules-title" tabindex="-1"><header class="booking-rules-header"><h2 id="booking-rules-title">Quy định khi đặt vé</h2><button class="booking-rules-close" type="button" aria-label="Đóng">×</button></header><div class="booking-rules-scroll"><section class="booking-rules-content"><div class="booking-rules-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM8 13l2.5 2.5L16 10"/></svg></div><h3>Quy định &amp; lưu ý quan trọng</h3><div class="booking-rules-divider"><span></span></div><section class="booking-rules-group"><h4><span>1</span>Xe 21 Cabin</h4><ul><li>Tất cả giường đều cùng kích thước 1.75m x 0.8m, nằm 01 người tính giá đơn, nằm 02 người tính giá đôi.</li><li>Riêng giường S6 kích thước 1.5m x 0.8m, chỉ 01 người nằm, bán giá đơn, không bán giá đôi.</li></ul></section><section class="booking-rules-group"><h4><span>2</span>Thời gian đón trả</h4><ul><li>Tất cả thời gian trên hệ thống chỉ là <strong><em>“dự kiến”</em></strong>, còn tùy thuộc vào tình hình giao thông và các vấn đề phát sinh ngoài ý muốn, đặc biệt là các ngày cao điểm như <strong><em>cuối tuần, lễ, tết...</em></strong></li><li>Tài xế sẽ luôn gọi trước cho quý khách để hẹn giờ trước khi đến đón.</li></ul></section><section class="booking-rules-group"><h4><span>3</span>Hóa đơn</h4><ul><li>Tất cả các vé đều chỉ xuất <strong><em>Vé điện tử</em></strong>, có giá trị khấu trừ VAT giống như hóa đơn VAT và chỉ được phát hành sau khi quý khách đã hoàn tất chuyến đi từ 1-2 ngày (Không tính thứ 7, chủ nhật).</li></ul></section><section class="booking-rules-group"><h4><span>4</span>Chính sách hủy vé, hoàn tiền</h4><div class="booking-rules-subheading">A. Các trường hợp đổi trả vé được hoàn 100%:</div><ul><li>Từ 1 - 3 vé: trước 2 tiếng so với giờ đón khách</li><li>Từ 4 - 10 vé: trước 12 tiếng so với giờ đón khách</li><li>Từ 11 - 20 vé: trước 24 tiếng so với giờ đón khách</li><li>Từ 21 vé trở lên: trước 48 tiếng so với giờ đón khách</li><li>Vé mua sát giờ: trong vòng 30 phút so với giờ xe khởi hành</li></ul><div class="booking-rules-subheading">B. Các trường hợp đổi trả vé được hoàn 50%:</div><ul><li>Trong vòng 2 tiếng trước giờ xe khởi hành đến tối đa 30 phút sau giờ xe khởi hành</li></ul><div class="booking-rules-note">Quý khách vui lòng đọc kỹ quy định trước khi đặt vé để hành trình thuận lợi và thoải mái hơn.</div></section></section></div><div class="booking-rules-footer"><button class="booking-rules-continue" type="button"><span aria-hidden="true">✓</span>Tôi đã đọc và tiếp tục đặt vé</button></div></div></div>';
+  document.body.appendChild(bookingRulesModal);
+  var bookingRulesDialog = bookingRulesModal.querySelector('.booking-rules-dialog');
+  var bookingRulesHeaderTitle = bookingRulesModal.querySelector('.booking-rules-header h2');
+  var bookingRulesScroll = bookingRulesModal.querySelector('.booking-rules-scroll');
+  var bookingRulesFooter = bookingRulesModal.querySelector('.booking-rules-footer');
+  var bookingRulesClose = bookingRulesModal.querySelector('.booking-rules-close');
+  var bookingRulesContinue = bookingRulesModal.querySelector('.booking-rules-continue');
+  var bookingPolicyModal = document.createElement('div');
+  bookingPolicyModal.className = 'booking-policy-modal';
+  bookingPolicyModal.hidden = true;
+  bookingPolicyModal.innerHTML = '<section class="booking-policy-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-policy-title"><header><h2 id="booking-policy-title">Quy định &amp; lưu ý quan trọng</h2><button type="button" class="booking-policy-close" aria-label="Đóng">×</button></header><div class="booking-policy-scroll"></div></section>';
+  var bookingPolicyContent = bookingRulesScroll.cloneNode(true);
+  bookingPolicyContent.querySelectorAll('.booking-rules-icon, .booking-rules-content>h3, .booking-rules-divider').forEach(function (element) { element.remove(); });
+  bookingPolicyModal.querySelector('.booking-policy-scroll').appendChild(bookingPolicyContent);
+  document.body.appendChild(bookingPolicyModal);
+  var bookingPolicyClose = bookingPolicyModal.querySelector('.booking-policy-close');
+  var bookingPrivacyModal = document.createElement('div');
+  bookingPrivacyModal.className = 'booking-privacy-modal';
+  bookingPrivacyModal.hidden = true;
+  bookingPrivacyModal.innerHTML = '<section class="booking-privacy-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-privacy-title"><header><h2 id="booking-privacy-title">Chính sách bảo mật</h2><button type="button" class="booking-privacy-close" aria-label="Đóng">×</button></header><div class="booking-privacy-content"><section><h3>1. Thông tin chúng tôi thu thập</h3><p>Khi quý khách đặt vé, chúng tôi thu thập họ tên, số điện thoại, email (nếu có), điểm đón/trả và các thông tin cần thiết để phục vụ chuyến đi. Trường hợp quý khách yêu cầu xuất hóa đơn, chúng tôi thu thập thêm mã số thuế, tên và địa chỉ công ty.</p></section><section><h3>2. Mục đích sử dụng</h3><p>Thông tin chỉ được dùng để: xác nhận và quản lý đơn vé; liên hệ với quý khách về chuyến đi; xuất hóa đơn hoặc vé điện tử theo yêu cầu; xử lý khiếu nại, hoàn/hủy vé.</p></section><section><h3>3. Chia sẻ thông tin</h3><p>Chúng tôi chỉ chia sẻ thông tin cần thiết cho nhà xe vận chuyển chuyến đi của quý khách để họ thực hiện dịch vụ. Ngoài ra, chúng tôi không bán, không trao đổi thông tin của quý khách cho bên thứ ba, trừ khi có yêu cầu của cơ quan nhà nước có thẩm quyền.</p></section><section><h3>4. Lưu trữ và bảo mật</h3><p>Thông tin được lưu trên hệ thống của chúng tôi trong thời gian cần thiết cho việc chăm sóc khách hàng và nghĩa vụ lưu trữ chứng từ theo quy định. Chúng tôi áp dụng các biện pháp kỹ thuật hợp lý để bảo vệ dữ liệu khỏi truy cập trái phép.</p></section><section><h3>5. Quyền của quý khách</h3><p>Quý khách có quyền yêu cầu xem, chỉnh sửa hoặc xóa thông tin cá nhân của mình bằng cách liên hệ tổng đài hỗ trợ. Một số thông tin gắn với chứng từ đã phát hành có thể phải giữ lại theo quy định của pháp luật.</p></section><p class="booking-privacy-note"><em>Bằng việc tích vào ô đồng ý, quý khách xác nhận đã đọc và chấp thuận nội dung trên.</em></p></div><footer><button type="button" class="booking-privacy-acknowledge">Đã hiểu</button></footer></section>';
+  document.body.appendChild(bookingPrivacyModal);
+  var bookingPrivacyClose = bookingPrivacyModal.querySelector('.booking-privacy-close');
+  function closeBookingPrivacy() {
+    bookingPrivacyModal.hidden = true;
+  }
+  var bookingSuccessModal = document.createElement('div');
+  bookingSuccessModal.className = 'booking-success-modal';
+  bookingSuccessModal.hidden = true;
+  bookingSuccessModal.innerHTML = '<section class="booking-success-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-success-title"><div class="booking-success-mark" aria-hidden="true">✓</div><h2 id="booking-success-title">Đặt chỗ thành công</h2><p class="booking-success-subtitle">Nhân viên sẽ liên hệ xác nhận trong ít phút</p><p class="booking-success-reference">Mã tra cứu: <strong></strong></p><div class="booking-success-details"><div><span>Hành khách</span><strong data-success="name"></strong></div><div><span>Điện thoại</span><strong data-success="phone"></strong></div><div><span>Tuyến</span><strong data-success="route"></strong></div><div><span>Khởi hành</span><strong data-success="departure"></strong></div><div><span>Loại xe</span><strong data-success="vehicle"></strong></div><div><span>Loại vé</span><strong data-success="ticket"></strong></div><div><span>Điểm đón</span><strong data-success="pickup"></strong></div><div><span>Điểm trả</span><strong data-success="dropoff"></strong></div><div class="booking-success-total"><span>Tổng tiền</span><strong data-success="total"></strong></div></div><div class="booking-success-actions"><button type="button" class="booking-success-return">Đặt vé khứ hồi</button><a href="tel:1900575725" class="booking-success-lookup">Gọi hỗ trợ</a><a class="booking-success-home"></a></div></section>';
+  document.body.appendChild(bookingSuccessModal);
+  var bookingSuccessReference = bookingSuccessModal.querySelector('.booking-success-reference strong');
+  var bookingSuccessPending = null;
+  var bookingSubmitInProgress = false;
+  var bookingSubmitTimer = 0;
+  var bookingSuccessHome = bookingSuccessModal.querySelector('.booking-success-home');
+  bookingSuccessHome.href = window.vanMinhBookingConfig && window.vanMinhBookingConfig.homeUrl ? window.vanMinhBookingConfig.homeUrl : '/';
+  bookingSuccessHome.textContent = 'Về trang chủ';
+  function bookingOrderDetails() {
+    var heading = document.querySelector('.results-content > h1');
+    var routeText = heading ? heading.textContent.trim() : '';
+    var routeMatch = routeText.match(/Từ\s+(.+?)\s+Đi\s+(.+?)(?:\s+-\s+Nhà Xe|$)/i);
+    var form = bookingPassenger.querySelector('form');
+    var vehicleHeading = bookingSelectedCard && bookingSelectedCard.querySelector('.bus-result-heading h2');
+    var priceNode = bookingSelectedCard && bookingSelectedCard.querySelector('.bus-result-price strong');
+    var unitPrice = priceNode ? parseInt(priceNode.textContent.replace(/[^\d]/g, ''), 10) || 0 : 0;
+    var departureDate = new Date(bookingCalendarSelected + 'T12:00:00');
+    var weekday = Number.isNaN(departureDate.getTime()) ? '' : new Intl.DateTimeFormat('vi-VN', { weekday: 'long' }).format(departureDate);
+    var pickup = form.elements.pickup.selectedOptions[0];
+    var dropoff = form.elements.dropoff.selectedOptions[0];
+    var random = new Uint32Array(1);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(random);
+    else random[0] = Math.floor(Math.random() * 0xffffffff);
+    var reference = 'VM' + String(random[0] % 1000000).padStart(6, '0');
+    return {
+      reference: reference,
+      name: form.elements.name.value.trim(),
+      phone: form.elements.phone.value.trim(),
+      route: routeMatch ? routeMatch[1] + ' → ' + routeMatch[2] : routeText,
+      departure: bookingSelectedTime + ' · ' + (weekday ? weekday.charAt(0).toUpperCase() + weekday.slice(1) + ', ' : '') + formatBookingDate(bookingCalendarSelected),
+      vehicle: vehicleHeading ? vehicleHeading.textContent.trim() : '',
+      ticket: 'Giường Đơn × ' + bookingPassengerCount,
+      pickup: pickup ? pickup.textContent.trim() : '',
+      dropoff: dropoff ? dropoff.textContent.trim() : '',
+      total: (unitPrice * bookingPassengerCount).toLocaleString('vi-VN') + 'đ',
+      invoice: invoiceCheckbox.checked ? {
+        taxId: invoiceFields.querySelector('[name="tax_id"]').value.trim(),
+        company: invoiceFields.querySelector('[name="company"]').value.trim(),
+        address: invoiceFields.querySelector('[name="company_address"]').value.trim(),
+        buyer: invoiceFields.querySelector('[name="buyer"]').value.trim(),
+        email: invoiceFields.querySelector('[name="invoice_email"]').value.trim()
+      } : null
+    };
+  }
+  function bookingOrderMessage(details) {
+    return [
+      'Mã tra cứu: ' + details.reference,
+      'Hành khách: ' + details.name,
+      'Điện thoại: ' + details.phone,
+      'Tuyến: ' + details.route,
+      'Khởi hành: ' + details.departure,
+      'Loại xe: ' + details.vehicle,
+      'Loại vé: ' + details.ticket,
+      'Điểm đón: ' + details.pickup,
+      'Điểm trả: ' + details.dropoff,
+      'Tổng tiền: ' + details.total,
+      details.invoice ? 'Thông tin hóa đơn: MST ' + details.invoice.taxId + '; ' + details.invoice.company + '; ' + details.invoice.address + '; người mua ' + details.invoice.buyer + '; email ' + details.invoice.email : ''
+    ].filter(Boolean).join('\n');
+  }
+  function showBookingSubmitFeedback(message, isError) {
+    bookingSubmitInProgress = false;
+    window.clearTimeout(bookingSubmitTimer);
+    var feedback = bookingPassenger.querySelector('.booking-submit-feedback');
+    feedback.textContent = message;
+    feedback.hidden = false;
+    feedback.classList.toggle('is-error', Boolean(isError));
+    var button = bookingRulesFooter.querySelector('.booking-passenger-order');
+    if (button) {
+      button.disabled = false;
+      button.textContent = 'Đặt Chỗ';
+    }
+  }
+  function populateContactFormField(field, value) {
+    if (!value || field.disabled || /submit|button|file|hidden/i.test(field.type || '')) return;
+    if (field.type === 'checkbox' || field.type === 'radio') {
+      field.checked = field.value === value;
+    } else if (field.tagName === 'SELECT') {
+      var option = Array.from(field.options).find(function (item) { return item.value === value || item.textContent.trim() === value; });
+      if (option) field.value = option.value;
+    } else {
+      field.value = value;
+    }
+    field.dispatchEvent(new Event('input', { bubbles: true }));
+    field.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function submitBookingToContactForm7() {
+    var wrapper = document.querySelector('#booking-cf7-transport');
+    var contactForm = wrapper && wrapper.querySelector('.wpcf7 form');
+    var configuredFormId = window.vanMinhBookingConfig && Number(window.vanMinhBookingConfig.cf7FormId);
+    var button = bookingRulesFooter.querySelector('.booking-passenger-order');
+    var status = wrapper && wrapper.querySelector('.wpcf7-response-output');
+    if (!configuredFormId || !contactForm) {
+      showBookingSubmitFeedback('Chưa cấu hình biểu mẫu Contact Form 7 đặt vé. Vui lòng chọn biểu mẫu trong Cài đặt → Tổng quan.', true);
+      return;
+    }
+    var details = bookingOrderDetails();
+    var message = bookingOrderMessage(details);
+    var aliases = [
+      [/^(your-)?name$|full.?name|customer|passenger|ho.?ten|ten.?khach/i, details.name],
+      [/^(your-)?(tel|phone)$|mobile|dien.?thoai/i, details.phone],
+      [/^(your-)?email$|mail/i, details.invoice ? details.invoice.email : ''],
+      [/message|content|note|description|noi.?dung/i, message],
+      [/^(your-)?subject$|title|chu.?de/i, 'Đặt vé ' + details.route],
+      [/route|tuyen/i, details.route],
+      [/pickup|boarding|diem.?don/i, details.pickup],
+      [/drop.?off|destination|diem.?tra/i, details.dropoff],
+      [/vehicle|bus|loai.?xe/i, details.vehicle],
+      [/departure.?time|trip.?time|gio.?di/i, bookingSelectedTime],
+      [/departure.?date|travel.?date|ngay.?di/i, bookingCalendarSelected],
+      [/quantity|ticket.?count|so.?ve/i, String(bookingPassengerCount)],
+      [/total|amount|tong.?tien/i, details.total],
+      [/reference|order.?id|ma.?tra.?cuu/i, details.reference],
+      [/tax.?id|tax|ma.?so.?thue/i, details.invoice ? details.invoice.taxId : ''],
+      [/company.?address|address|dia.?chi/i, details.invoice ? details.invoice.address : ''],
+      [/company|organization|cong.?ty/i, details.invoice ? details.invoice.company : ''],
+      [/buyer|purchaser|nguoi.?mua/i, details.invoice ? details.invoice.buyer : '']
+    ];
+    contactForm.querySelectorAll('input[name],textarea[name],select[name]').forEach(function (field) {
+      var fieldName = field.name.replace(/^.*\[([^\]]+)\]$/, '$1');
+      var match = aliases.find(function (alias) { return alias[0].test(fieldName); });
+      if (match) populateContactFormField(field, match[1]);
+    });
+    if (status) status.textContent = '';
+    contactForm.noValidate = true;
+    bookingSuccessPending = details;
+    bookingSubmitInProgress = true;
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Đang gửi…';
+    }
+    bookingPassenger.querySelector('.booking-submit-feedback').hidden = true;
+    var submit = contactForm.querySelector('[type="submit"]');
+    if (typeof contactForm.requestSubmit === 'function') contactForm.requestSubmit(submit || undefined);
+    else if (submit) submit.click();
+    else contactForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    window.clearTimeout(bookingSubmitTimer);
+    bookingSubmitTimer = window.setTimeout(function () {
+      if (bookingSubmitInProgress) showBookingSubmitFeedback('Chưa nhận được phản hồi từ Contact Form 7. Vui lòng thử lại sau.', true);
+    }, 20000);
+  }
+  function showBookingSuccess() {
+    if (!bookingSuccessPending) return;
+    bookingSubmitInProgress = false;
+    window.clearTimeout(bookingSubmitTimer);
+    var details = bookingSuccessPending;
+    bookingSuccessReference.textContent = details.reference;
+    bookingSuccessModal.querySelectorAll('[data-success]').forEach(function (field) {
+      field.textContent = details[field.dataset.success] || '';
+    });
+    bookingSuccessModal.hidden = false;
+    bookingSuccessModal.querySelector('.booking-success-return').focus();
+  }
+  var bookingCalendar = document.createElement('section');
+  bookingCalendar.className = 'booking-calendar-stage';
+  bookingCalendar.hidden = true;
+  bookingCalendar.innerHTML = '<div class="booking-calendar-steps" aria-label="Bước 1 trên 4"><span class="is-current">1</span><i></i><span>2</span><i></i><span>3</span><i></i><span>4</span></div><h3>Chọn ngày đi</h3><div class="booking-calendar-panel"><div class="booking-calendar-monthbar"><button type="button" class="booking-calendar-prev" aria-label="Tháng trước">‹</button><strong></strong><button type="button" class="booking-calendar-next" aria-label="Tháng sau">›</button></div><div class="booking-calendar-weekdays"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div><div class="booking-calendar-days" role="group" aria-label="Chọn ngày"></div></div>';
+  bookingRulesDialog.insertBefore(bookingCalendar, bookingRulesFooter);
+  var bookingConfirm = document.createElement('section');
+  bookingConfirm.className = 'booking-confirm-stage';
+  bookingConfirm.hidden = true;
+  bookingConfirm.innerHTML = '<div class="booking-calendar-steps" aria-label="Bước 2 trên 4"><span class="is-done">1</span><i></i><span class="is-current">2</span><i></i><span>3</span><i></i><span>4</span></div><h3>Xác nhận chuyến đi</h3><div class="booking-confirm-panel"><article><small>Hãng Xe</small><strong class="booking-confirm-carrier">Văn Minh</strong></article><article><small>Tuyến Đường</small><strong class="booking-confirm-route"></strong></article><article><small>Loại Xe</small><strong class="booking-confirm-vehicle"></strong></article><article><small>Ngày đi</small><strong class="booking-confirm-date"></strong><button class="booking-confirm-change" type="button">Thay đổi</button></article></div>';
+  bookingRulesDialog.insertBefore(bookingConfirm, bookingRulesFooter);
+  var bookingTrips = document.createElement('section');
+  bookingTrips.className = 'booking-trips-stage';
+  bookingTrips.hidden = true;
+  bookingTrips.innerHTML = '<div class="booking-calendar-steps" aria-label="Bước 3 trên 4"><span class="is-done">1</span><i></i><span class="is-done">2</span><i></i><span class="is-current">3</span><i></i><span>4</span></div><h3>Chọn giờ xuất bến</h3><div class="booking-trips-list"></div>';
+  bookingRulesDialog.insertBefore(bookingTrips, bookingRulesFooter);
+  var bookingTripsList = bookingTrips.querySelector('.booking-trips-list');
+  var bookingPassenger = document.createElement('section');
+  bookingPassenger.className = 'booking-passenger-stage';
+  bookingPassenger.hidden = true;
+  bookingPassenger.innerHTML = '<div class="booking-calendar-steps" aria-label="Bước 4 trên 4"><span class="is-done">1</span><i></i><span class="is-done">2</span><i></i><span class="is-done">3</span><i></i><span class="is-current">4</span></div><h3>Nhập thông tin</h3><form class="booking-passenger-form"><div class="booking-passenger-notice"><strong><span aria-hidden="true">!</span>Lưu ý quan trọng</strong><button type="button" class="booking-passenger-notice-toggle">Xem chi tiết</button><p hidden>Tất cả thời gian trên hệ thống là dự kiến. Hành khách vui lòng kiểm tra kỹ thông tin chuyến, điểm đón và điểm trả trước khi đặt vé. Tài xế sẽ liên hệ trước giờ đón.</p></div><div class="booking-passenger-quantity"><div><strong>Giường Đơn</strong><b class="booking-passenger-unit-price"></b></div><div class="booking-passenger-stepper"><button type="button" class="booking-passenger-minus" aria-label="Giảm số vé">−</button><output>0</output><button type="button" class="booking-passenger-plus" aria-label="Tăng số vé">+</button></div></div><div class="booking-passenger-total"><strong>Tổng thanh toán</strong><b>0 đ</b></div><div class="booking-passenger-fields"><label><span class="screen-reader-text">Điểm đón</span><select name="pickup" required><option value="">Chọn điểm đón *</option></select></label><label><span class="screen-reader-text">Điểm trả</span><select name="dropoff" required><option value="">Chọn điểm trả *</option></select></label><label class="booking-phone-field"><span class="screen-reader-text">Số điện thoại</span><input name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="Nhập số điện thoại *" required pattern="[0-9]{10}" aria-describedby="booking-phone-error"><small id="booking-phone-error" class="booking-phone-error" hidden>Số điện thoại phải là 10 số</small></label><label><span class="screen-reader-text">Họ tên</span><input name="name" type="text" autocomplete="name" placeholder="Nhập họ tên *" required></label></div><label class="booking-passenger-check"><input type="checkbox" name="e_invoice"><span>Xuất vé điện tử</span></label><label class="booking-passenger-check booking-passenger-consent"><input type="checkbox" name="privacy" required><span>Tôi đã đọc, hiểu rõ <a href="#privacy-policy">Chính sách bảo mật</a> và đồng ý cho phép xử lý các thông tin cần thiết nhằm phục vụ việc cung cấp dịch vụ.</span></label></form>';
+  bookingPassenger.querySelector('.booking-passenger-form').insertAdjacentHTML('beforeend', '<p class="booking-submit-feedback" role="status" hidden></p>');
+  bookingPassenger.querySelector('.booking-passenger-consent a').addEventListener('click', function (event) {
+    event.preventDefault();
+    bookingPrivacyModal.hidden = false;
+    bookingPrivacyModal.querySelector('.booking-privacy-close').focus();
+  });
+  bookingPassenger.querySelector('[name="e_invoice"] + span').textContent = 'Xuất hóa đơn VAT';
+  bookingPassenger.querySelector('[name="e_invoice"]').closest('label').insertAdjacentHTML('afterend', '<div class="booking-invoice-fields" hidden><div class="booking-invoice-tax"><input name="tax_id" type="text" inputmode="numeric" autocomplete="off" placeholder="Mã số thuế *"><button type="button" aria-label="Tra cứu mã số thuế"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m16 16 4.5 4.5"></path></svg></button></div><input name="company" type="text" autocomplete="organization" placeholder="Tên công ty *"><input name="company_address" type="text" autocomplete="street-address" placeholder="Địa chỉ công ty *"><div class="booking-invoice-extra"><input name="buyer" type="text" placeholder="Tên người mua hàng"><input name="invoice_email" type="email" autocomplete="email" placeholder="Email nhận hóa đơn *"></div></div>');
+  var invoiceCheckbox = bookingPassenger.querySelector('[name="e_invoice"]');
+  var invoiceFields = bookingPassenger.querySelector('.booking-invoice-fields');
+  invoiceCheckbox.addEventListener('change', function () {
+    invoiceFields.hidden = !invoiceCheckbox.checked;
+    invoiceFields.querySelectorAll('input').forEach(function (input) {
+      input.required = invoiceCheckbox.checked && input.name !== 'buyer';
+    });
+    updatePassengerTotal();
+  });
+  bookingRulesDialog.insertBefore(bookingPassenger, bookingRulesFooter);
+  var bookingStopsModal = document.createElement('div');
+  bookingStopsModal.className = 'booking-stops-modal';
+  bookingStopsModal.hidden = true;
+  bookingStopsModal.innerHTML = '<section class="booking-stops-dialog" role="dialog" aria-modal="true" aria-labelledby="booking-stops-title"><header><h2 id="booking-stops-title">Xem trước điểm đón &amp; trả</h2><button type="button" class="booking-stops-close" aria-label="Đóng">×</button></header><div class="booking-stops-tabs"><button type="button" class="is-active" data-stop-kind="pickup">Điểm đón</button><button type="button" data-stop-kind="dropoff">Điểm trả</button></div><ul class="booking-stops-list"></ul></section>';
+  document.body.appendChild(bookingStopsModal);
+  var bookingStopsList = bookingStopsModal.querySelector('.booking-stops-list');
+  var bookingStopsClose = bookingStopsModal.querySelector('.booking-stops-close');
+  var bookingSelectedCard = null;
+  var bookingSelectedTime = '';
+  var bookingSelectedTrip = null;
+  var bookingPassengerCount = 0;
+  var bookingCalendarMonth = bookingCalendar.querySelector('.booking-calendar-monthbar strong');
+  var bookingCalendarDays = bookingCalendar.querySelector('.booking-calendar-days');
+  var bookingCalendarMonthDate;
+  var bookingCalendarSelected = '';
+  var bookingCalendarMode = false;
+  var bookingRulesReturnFocus = null;
+  var bookingRulesTarget = '';
+  var bookingRulesAction = null;
+  function closeBookingRules() {
+    bookingRulesModal.hidden = true;
+    document.body.classList.remove('booking-rules-open');
+    bookingCalendarMode = false;
+    bookingRulesDialog.classList.remove('is-calendar');
+    bookingRulesScroll.hidden = false;
+    bookingCalendar.hidden = true;
+    bookingConfirm.hidden = true;
+    bookingTrips.hidden = true;
+    bookingPassenger.hidden = true;
+    bookingRulesHeaderTitle.textContent = 'Quy định khi đặt vé';
+    bookingRulesFooter.innerHTML = '<button class="booking-rules-continue" type="button"><span aria-hidden="true">✓</span>Tôi đã đọc và tiếp tục đặt vé</button>';
+    bookingRulesContinue = bookingRulesFooter.querySelector('.booking-rules-continue');
+    if (bookingRulesReturnFocus) bookingRulesReturnFocus.focus();
+  }
+  function localDateString(dateValue) {
+    return dateValue.getFullYear() + '-' + String(dateValue.getMonth() + 1).padStart(2, '0') + '-' + String(dateValue.getDate()).padStart(2, '0');
+  }
+  function renderBookingCalendar() {
+    var year = bookingCalendarMonthDate.getFullYear();
+    var month = bookingCalendarMonthDate.getMonth();
+    bookingCalendarMonth.textContent = 'Tháng ' + String(month + 1).padStart(2, '0') + '/' + year;
+    bookingCalendarDays.innerHTML = '';
+    var firstWeekday = (new Date(year, month, 1).getDay() + 6) % 7;
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    for (var blank = 0; blank < firstWeekday; blank += 1) {
+      var emptyDay = document.createElement('span');
+      emptyDay.className = 'booking-calendar-empty';
+      bookingCalendarDays.appendChild(emptyDay);
+    }
+    var minimumDate = localDateString(new Date());
+    for (var day = 1; day <= daysInMonth; day += 1) {
+      var dateValue = year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+      var dayButton = document.createElement('button');
+      dayButton.type = 'button';
+      dayButton.className = 'booking-calendar-day';
+      dayButton.textContent = String(day);
+      dayButton.dataset.date = dateValue;
+      dayButton.disabled = dateValue < minimumDate;
+      if (dateValue === bookingCalendarSelected) dayButton.classList.add('is-selected');
+      bookingCalendarDays.appendChild(dayButton);
+    }
+    bookingCalendar.querySelector('.booking-calendar-prev').disabled = year < new Date().getFullYear() || (year === new Date().getFullYear() && month <= new Date().getMonth());
+  }
+  function showBookingCalendar() {
+    if (!bookingCalendarMode) {
+      var today = new Date();
+      var queryDate = new URLSearchParams(window.location.search).get('ngay');
+      var dateInput = document.querySelector('.results-search-form [name="departure"]');
+      var candidate = queryDate || (dateInput && dateInput.value) || localDateString(today);
+      var parsedDate = /^\d{4}-\d{2}-\d{2}$/.test(candidate) ? new Date(candidate + 'T00:00:00') : today;
+      if (candidate < localDateString(today)) candidate = localDateString(today);
+      bookingCalendarSelected = candidate;
+      bookingCalendarMonthDate = new Date(parsedDate.getFullYear(), parsedDate.getMonth(), 1);
+      if (bookingCalendarSelected === localDateString(today) && parsedDate < today) bookingCalendarMonthDate = new Date(today.getFullYear(), today.getMonth(), 1);
+      bookingCalendarMode = true;
+    }
+    bookingRulesScroll.hidden = true;
+    bookingCalendar.hidden = false;
+    bookingConfirm.hidden = true;
+    bookingTrips.hidden = true;
+    bookingRulesHeaderTitle.textContent = '';
+    bookingRulesDialog.classList.add('is-calendar');
+    bookingRulesFooter.innerHTML = '<button class="booking-calendar-cancel" type="button">Hủy</button><button class="booking-calendar-continue" type="button">Tiếp tục</button>';
+    renderBookingCalendar();
+    bookingRulesModal.querySelector('.booking-calendar-continue').focus();
+  }
+  function formatBookingDate(dateValue) {
+    var parts = dateValue.split('-');
+    return parts.length === 3 ? parts[2] + '/' + parts[1] + '/' + parts[0] : dateValue;
+  }
+  function showBookingConfirmation() {
+    var routeHeading = document.querySelector('.results-content > h1');
+    var routeText = routeHeading ? routeHeading.textContent.trim() : '';
+    var routeMatch = routeText.match(/Từ\s+(.+?)\s+Đi\s+(.+?)(?:\s+-\s+Nhà Xe|$)/i);
+    var vehicleHeading = bookingSelectedCard && bookingSelectedCard.querySelector('.bus-result-heading h2');
+    bookingConfirm.querySelector('.booking-confirm-route').textContent = routeMatch ? routeMatch[1] + ' → ' + routeMatch[2] : routeText;
+    bookingConfirm.querySelector('.booking-confirm-vehicle').textContent = vehicleHeading ? vehicleHeading.textContent.trim() : '';
+    bookingConfirm.querySelector('.booking-confirm-date').textContent = formatBookingDate(bookingCalendarSelected);
+    bookingCalendar.hidden = true;
+    bookingConfirm.hidden = false;
+    bookingTrips.hidden = true;
+    bookingRulesFooter.innerHTML = '<button class="booking-confirm-back" type="button">Quay lại</button><button class="booking-confirm-continue" type="button">Tiếp tục</button>';
+    bookingRulesModal.querySelector('.booking-confirm-continue').focus();
+  }
+  function showBookingTrips(preserveSelected) {
+    if (!bookingSelectedCard) return;
+    if (!preserveSelected) {
+      bookingSelectedTime = '';
+      bookingSelectedTrip = null;
+    }
+    bookingTripsList.innerHTML = '';
+    var metadataText = bookingSelectedCard.querySelector('.bus-result-meta').textContent;
+    var countMatch = metadataText.match(/(\d+)\s+chuyến/i);
+    var timeMatch = metadataText.match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/);
+    var routeTitle = document.querySelector('.results-content > h1');
+    var vehicleTitle = bookingSelectedCard.querySelector('.bus-result-heading h2');
+    var isHanoiNgheAn38 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Nghệ An/i.test(routeTitle.textContent) && /Giường Nằm 38 Chỗ/i.test(vehicleTitle.textContent);
+    var isHanoiNgheAn21 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Nghệ An/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isHanoiNgheAn32 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Nghệ An/i.test(routeTitle.textContent) && /Giường Nằm 32 Chỗ/i.test(vehicleTitle.textContent);
+    var isHanoiNgheAn34 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Nghệ An/i.test(routeTitle.textContent) && /Giường Nằm 34 Chỗ/i.test(vehicleTitle.textContent);
+    var isHanoiHaTinh21 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Hà Tĩnh/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isHanoiHaTinh38 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Hà Tĩnh/i.test(routeTitle.textContent) && /Giường Nằm 38 Chỗ/i.test(vehicleTitle.textContent);
+    var isHanoiHaTinh32 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Hà Tĩnh/i.test(routeTitle.textContent) && /Giường Nằm 32 Chỗ/i.test(vehicleTitle.textContent);
+    var isHanoiHaTinh34 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Hà Tĩnh/i.test(routeTitle.textContent) && /Giường Nằm 34 Chỗ/i.test(vehicleTitle.textContent);
+    var isHanoiKyAnh21 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Kỳ Anh/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isHanoiKyAnh38 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Kỳ Anh/i.test(routeTitle.textContent) && /Giường Nằm 38 Chỗ/i.test(vehicleTitle.textContent);
+    var isHanoiQuangBinh21 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Quảng Bình/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isHanoiDaNang21 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Đà Nẵng/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isNgheAnHanoi21 = routeTitle && vehicleTitle && /Từ\s+Nghệ An\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var exactSchedule = isHanoiNgheAn38 ? [
+      { time: '08:00', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '09:45', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '10:55', pickup: 'Bến Xe Yên Nghĩa' },
+      { time: '12:00', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '12:45', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '13:40', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '15:35', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '17:05', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '19:20', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '22:10', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '22:11', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '22:30', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '23:15', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '23:16', pickup: 'Bến Xe Nước Ngầm' },
+      { time: '23:18', pickup: 'Bến Xe Nước Ngầm' }
+    ] : isHanoiNgheAn21 ? [
+      '08:30', '08:50', '09:20', '09:30', '10:00', '10:15', '11:00', '11:30', '11:45',
+      '12:15', '12:15', '12:30', '13:00', '13:30', '13:45', '14:00', '14:30', '15:20',
+      '15:25', '15:30', '15:40', '17:35', '18:00', '18:05', '19:00', '21:11', '22:00',
+      '22:20', '22:25', '22:30', '23:10', '23:11', '23:12', '23:13', '23:15', '23:20'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isHanoiNgheAn32 ? [
+      '09:00', '10:15', '11:30', '13:15', '14:25', '19:10', '22:15'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isHanoiNgheAn34 ? [
+      '10:30', '11:30', '13:40', '14:20', '15:00', '18:00', '21:10', '22:35', '23:14', '23:15'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isHanoiHaTinh21 ? [
+      '07:45', '08:50', '09:20', '09:30', '10:00', '10:15', '11:00', '12:30', '13:00',
+      '14:00', '14:40', '15:25', '15:30', '16:30', '17:35', '18:00', '18:05', '19:00',
+      '21:11', '22:00', '22:20', '23:10', '23:11', '23:12', '23:20', '23:25'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isHanoiHaTinh38 ? [
+      '08:20', '09:45', '10:55', '12:00', '19:20', '22:10', '22:11'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isHanoiHaTinh32 ? [
+      '09:00', '12:25', '15:45', '19:10'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isHanoiHaTinh34 ? [
+      '09:00', '11:30', '14:25', '19:10'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isHanoiKyAnh21 ? [
+      '08:50', '10:00', '15:30', '17:35', '18:05', '21:11', '23:20'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isHanoiKyAnh38 ? [
+      '09:45', '22:10'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isHanoiQuangBinh21 ? [
+      '08:50', '10:00', '17:35', '21:11', '23:20'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isHanoiDaNang21 ? [
+      '09:30', '15:30', '17:35', '18:05', '22:00'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isNgheAnHanoi21 ? [
+      { time: '00:05', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '00:20', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '00:50', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '01:00', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '03:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '06:10', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '06:15', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '07:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '08:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '09:40', pickup: 'Cây Xăng Rạng - THC' },
+      { time: '10:10', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '10:40', pickup: 'Cây Xăng Rạng - THC' },
+      { time: '11:05', pickup: 'Ngã 3 Hạnh Lâm - THC' },
+      { time: '11:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '12:30', pickup: 'Văn Phòng Cửa Lò' },
+      { time: '13:40', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '13:45', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '14:00', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '15:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '15:55', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '16:00', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '17:00', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '18:15', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '21:20', pickup: 'Cây Răng Rạng - THC' },
+      { time: '22:45', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '22:45', pickup: 'Văn Phòng Cửa Lò' },
+      { time: '23:00', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '23:00', pickup: 'Văn Phòng Cửa Lò' },
+      { time: '23:30', pickup: 'Bến Xe Phía Đông - NA' }
+    ] : null;
+    var count = countMatch ? Math.max(1, parseInt(countMatch[1], 10)) : 1;
+    var times = exactSchedule ? exactSchedule.map(function (trip) { return trip.time; }) : (timeMatch ? [timeMatch[1]] : ['08:00']);
+    if (!exactSchedule && timeMatch && count > 1) {
+      var start = parseInt(timeMatch[1].slice(0, 2), 10) * 60 + parseInt(timeMatch[1].slice(3), 10);
+      var end = parseInt(timeMatch[2].slice(0, 2), 10) * 60 + parseInt(timeMatch[2].slice(3), 10);
+      for (var i = 1; i < count; i += 1) {
+        var minute = Math.round((start + (end - start) * i / (count - 1)) / 5) * 5;
+        times.push(String(Math.floor(minute / 60) % 24).padStart(2, '0') + ':' + String(minute % 60).padStart(2, '0'));
+      }
+      times[times.length - 1] = timeMatch[2];
+    }
+    var pickups = Array.from(document.querySelectorAll('.route-pickup-list li strong')).map(function (node) { return node.textContent.trim(); });
+    var dropoffs = Array.from(document.querySelectorAll('.route-dropoff-list li strong')).map(function (node) { return node.textContent.trim(); });
+    var priceNode = bookingSelectedCard.querySelector('.bus-result-price strong');
+    var price = priceNode ? priceNode.textContent.replace(/^Từ\s*/i, '').trim() : '';
+    times.forEach(function (time, index) {
+      var option = document.createElement('article');
+      option.className = 'booking-trip-option';
+      option.tabIndex = 0;
+      option.setAttribute('aria-label', 'Chọn chuyến lúc ' + time);
+      var row = document.createElement('div');
+      row.className = 'booking-trip-row';
+      var select = document.createElement('button');
+      select.type = 'button';
+      select.className = 'booking-trip-select';
+      select.textContent = time;
+      select.setAttribute('aria-pressed', 'false');
+      var stopsToggle = document.createElement('button');
+      stopsToggle.type = 'button';
+      stopsToggle.className = 'booking-trip-stops-toggle';
+      stopsToggle.textContent = 'Xem điểm đón trả';
+      stopsToggle.setAttribute('aria-expanded', 'false');
+      var fare = document.createElement('span');
+      fare.className = 'booking-trip-fare';
+      fare.textContent = 'Giường Đơn　' + price;
+      row.append(select, stopsToggle, fare);
+      var pickup = exactSchedule ? exactSchedule[index].pickup : (pickups.length ? pickups[index % pickups.length] : 'Điểm đón theo thông tin nhà xe');
+      var stop = document.createElement('p');
+      stop.className = 'booking-trip-stop';
+      var pinIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      pinIcon.setAttribute('viewBox', '0 0 24 24');
+      pinIcon.setAttribute('aria-hidden', 'true');
+      var pinPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      pinPath.setAttribute('d', 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z');
+      var pinCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      pinCircle.setAttribute('cx', '12');
+      pinCircle.setAttribute('cy', '10');
+      pinCircle.setAttribute('r', '2.5');
+      pinIcon.append(pinPath, pinCircle);
+      stop.append(pinIcon, document.createTextNode(pickup));
+      function selectTrip() {
+        bookingTripsList.querySelectorAll('.booking-trip-option').forEach(function (item) {
+          item.classList.remove('is-selected');
+          item.setAttribute('aria-selected', 'false');
+          item.querySelector('.booking-trip-select').setAttribute('aria-pressed', 'false');
+        });
+        option.classList.add('is-selected');
+        option.setAttribute('aria-selected', 'true');
+        select.setAttribute('aria-pressed', 'true');
+        bookingSelectedTime = time;
+        bookingSelectedTrip = { time: time, pickup: pickup, index: index };
+        bookingRulesFooter.querySelector('.booking-trip-continue').disabled = false;
+        bookingRulesFooter.querySelector('.booking-trip-message').textContent = 'Đã chọn chuyến ' + time;
+      }
+      select.addEventListener('click', selectTrip);
+      option.addEventListener('click', function (event) {
+        if (event.target.closest('button')) return;
+        selectTrip();
+      });
+      option.addEventListener('keydown', function (event) {
+        if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('button')) {
+          event.preventDefault();
+          selectTrip();
+        }
+      });
+      stopsToggle.addEventListener('click', function () {
+        renderBookingStops('pickup');
+        bookingStopsModal.hidden = false;
+        bookingStopsClose.focus();
+      });
+      option.append(row, stop);
+      bookingTripsList.appendChild(option);
+      if (bookingSelectedTrip && bookingSelectedTrip.index === index && bookingSelectedTrip.time === time) {
+        option.classList.add('is-selected');
+        option.setAttribute('aria-selected', 'true');
+        select.setAttribute('aria-pressed', 'true');
+      } else {
+        option.setAttribute('aria-selected', 'false');
+      }
+    });
+    bookingConfirm.hidden = true;
+    bookingTrips.hidden = false;
+    bookingPassenger.hidden = true;
+    bookingRulesFooter.innerHTML = '<div class="booking-trip-footer-info"><span>Ngày đi: <strong>' + formatBookingDate(bookingCalendarSelected) + '</strong> <button class="booking-trip-change-date" type="button">✎ Sửa</button></span><b class="booking-trip-message">Vui lòng chọn chuyến</b></div><div class="booking-trip-footer-actions"><button class="booking-trip-back" type="button">Quay lại</button><button class="booking-trip-continue" type="button" disabled>Tiếp tục</button></div>';
+    var tripContinue = bookingRulesModal.querySelector('.booking-trip-continue');
+    tripContinue.disabled = !bookingSelectedTime;
+    if (bookingSelectedTime) bookingRulesFooter.querySelector('.booking-trip-message').textContent = 'Đã chọn chuyến ' + bookingSelectedTime;
+    tripContinue.focus();
+  }
+  function updatePassengerTotal() {
+    var priceNode = bookingSelectedCard && bookingSelectedCard.querySelector('.bus-result-price strong');
+    var price = priceNode ? parseInt(priceNode.textContent.replace(/[^\d]/g, ''), 10) || 0 : 0;
+    bookingPassenger.querySelector('.booking-passenger-stepper output').textContent = String(bookingPassengerCount);
+    bookingPassenger.querySelector('.booking-passenger-unit-price').textContent = price.toLocaleString('vi-VN') + ' đ';
+    bookingPassenger.querySelector('.booking-passenger-total b').textContent = (price * bookingPassengerCount).toLocaleString('vi-VN') + ' đ';
+    var orderButton = bookingRulesFooter.querySelector('.booking-passenger-order');
+    if (orderButton) orderButton.disabled = bookingPassengerCount < 1 || !bookingPassenger.querySelector('form').checkValidity();
+  }
+  function renderStopPickerTrigger(trigger, entry, placeholder) {
+    trigger.replaceChildren();
+    if (!entry) {
+      trigger.textContent = placeholder;
+      trigger.setAttribute('aria-label', placeholder);
+      return;
+    }
+    var icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    var pin = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    pin.setAttribute('d', 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z');
+    var center = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    center.setAttribute('cx', '12');
+    center.setAttribute('cy', '10');
+    center.setAttribute('r', '2.5');
+    icon.append(pin, center);
+    var name = document.createElement('span');
+    name.className = 'booking-stop-picker-name';
+    name.textContent = entry.name;
+    var kind = document.createElement('span');
+    kind.className = 'booking-stop-picker-kind';
+    kind.textContent = /^Bến Xe Nước Ngầm$/i.test(entry.name) ? '(Xuất bến)' : '(Trung chuyển)';
+    trigger.append(icon, name, kind);
+    trigger.setAttribute('aria-label', entry.name + ' ' + kind.textContent);
+  }
+  function fillPassengerStops(select, selector, placeholder, initialValue) {
+    var previousValue = select.value;
+    select.innerHTML = '';
+    var first = document.createElement('option');
+    first.value = '';
+    first.textContent = placeholder;
+    select.appendChild(first);
+    var entries = Array.from(document.querySelectorAll(selector)).map(function (item) {
+      var name = item.querySelector('strong');
+      var address = item.querySelector('small');
+      return { name: name ? name.textContent.trim() : item.textContent.trim(), address: address ? address.textContent.trim() : '' };
+    }).filter(function (entry) { return entry.name; });
+    entries.forEach(function (entry) {
+      var option = document.createElement('option');
+      option.value = entry.name;
+      option.textContent = entry.name + (entry.address ? ' · ' + entry.address : '');
+      option.selected = option.value === previousValue;
+      select.appendChild(option);
+    });
+    if (initialValue && Array.from(select.options).some(function (option) { return option.value === initialValue; })) {
+      select.value = initialValue;
+    }
+    var field = select.closest('label');
+    if (!field) return;
+    field.classList.add('booking-stop-picker');
+    var trigger = field.querySelector('.booking-stop-picker-trigger');
+    var list = field.querySelector('.booking-stop-picker-list');
+    if (!trigger) {
+      trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'booking-stop-picker-trigger';
+      trigger.setAttribute('aria-haspopup', 'listbox');
+      trigger.setAttribute('aria-expanded', 'false');
+      list = document.createElement('div');
+      list.className = 'booking-stop-picker-list';
+      list.setAttribute('role', 'listbox');
+      field.append(trigger, list);
+      trigger.addEventListener('click', function () {
+        var opening = !field.classList.contains('is-open');
+        document.querySelectorAll('.booking-stop-picker.is-open').forEach(function (openField) {
+          openField.classList.remove('is-open');
+          openField.querySelector('.booking-stop-picker-trigger').setAttribute('aria-expanded', 'false');
+          openField.querySelector('.booking-stop-picker-list').hidden = true;
+        });
+        if (!opening) return;
+        field.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        list.hidden = false;
+        var rect = trigger.getBoundingClientRect();
+        var maxHeight = Math.min(240, window.innerHeight - 24);
+        var below = window.innerHeight - rect.bottom - 12;
+        var above = rect.top - 12;
+        list.style.left = Math.max(8, rect.left) + 'px';
+        list.style.width = Math.min(rect.width, window.innerWidth - 16) + 'px';
+        if (below >= Math.min(180, maxHeight) || below >= above) {
+          list.style.top = (rect.bottom + 6) + 'px';
+          list.style.maxHeight = Math.max(100, Math.min(maxHeight, below - 6)) + 'px';
+        } else {
+          var height = Math.max(100, Math.min(maxHeight, above - 6));
+          list.style.top = Math.max(8, rect.top - height - 6) + 'px';
+          list.style.maxHeight = height + 'px';
+        }
+      });
+      list.addEventListener('click', function (event) { event.stopPropagation(); });
+      document.addEventListener('click', function (event) {
+        if (!field.contains(event.target)) {
+          field.classList.remove('is-open');
+          trigger.setAttribute('aria-expanded', 'false');
+          list.hidden = true;
+        }
+      });
+    }
+    renderStopPickerTrigger(trigger, entries.find(function (entry) { return entry.name === select.value; }), placeholder);
+    list.innerHTML = '';
+    if (!entries.length) entries.push({ name: 'Liên hệ nhà xe để xác nhận điểm', address: '' });
+    entries.forEach(function (entry) {
+      var choice = document.createElement('button');
+      choice.type = 'button';
+      choice.className = 'booking-stop-picker-option';
+      choice.setAttribute('role', 'option');
+      choice.setAttribute('aria-selected', String(select.value === entry.name));
+      var icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('aria-hidden', 'true');
+      var pin = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      pin.setAttribute('d', 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z');
+      var center = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      center.setAttribute('cx', '12');
+      center.setAttribute('cy', '10');
+      center.setAttribute('r', '2.5');
+      icon.append(pin, center);
+      var text = document.createElement('span');
+      var title = document.createElement('strong');
+      title.textContent = entry.name;
+      text.appendChild(title);
+      if (entry.address) {
+        var address = document.createElement('small');
+        address.textContent = entry.address;
+        text.appendChild(address);
+      }
+      choice.append(icon, text);
+      choice.addEventListener('click', function () {
+        select.value = entry.name;
+        renderStopPickerTrigger(trigger, entry, placeholder);
+        list.querySelectorAll('[role="option"]').forEach(function (option) { option.setAttribute('aria-selected', String(option === choice)); });
+        field.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+        list.hidden = true;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      list.appendChild(choice);
+    });
+    list.hidden = true;
+  }
+  function showBookingPassenger() {
+    if (!bookingSelectedTime) return;
+    var passengerForm = bookingPassenger.querySelector('form');
+    fillPassengerStops(passengerForm.elements.pickup, '.route-pickup-list li', 'Chọn điểm đón *', bookingSelectedTrip && bookingSelectedTrip.pickup);
+    fillPassengerStops(passengerForm.elements.dropoff, '.route-dropoff-list li', 'Chọn điểm trả *');
+    bookingPassenger.hidden = false;
+    bookingTrips.hidden = true;
+    bookingConfirm.hidden = true;
+    bookingRulesFooter.innerHTML = '<div class="booking-passenger-summary"><span>Ngày đi: <strong></strong></span><span>Giờ xuất bến: <strong></strong></span></div><div class="booking-trip-footer-actions booking-passenger-footer"><button class="booking-passenger-back" type="button">Quay lại</button><button class="booking-passenger-order" type="button" disabled>Đặt Chỗ</button></div>';
+    bookingRulesFooter.querySelectorAll('.booking-passenger-summary strong')[0].textContent = formatBookingDate(bookingCalendarSelected);
+    bookingRulesFooter.querySelectorAll('.booking-passenger-summary strong')[1].textContent = bookingSelectedTime;
+    updatePassengerTotal();
+    bookingRulesFooter.querySelector('.booking-passenger-order').focus();
+  }
+  bookingPassenger.querySelector('form').addEventListener('input', updatePassengerTotal);
+  bookingPassenger.querySelector('form').addEventListener('change', updatePassengerTotal);
+  var passengerPhone = bookingPassenger.querySelector('input[name="phone"]');
+  var passengerPhoneError = bookingPassenger.querySelector('.booking-phone-error');
+  function validatePassengerPhone(showError) {
+    var digits = passengerPhone.value.replace(/\D/g, '').slice(0, 10);
+    if (passengerPhone.value !== digits) passengerPhone.value = digits;
+    var valid = digits.length === 10;
+    passengerPhone.setCustomValidity(valid ? '' : 'Số điện thoại phải là 10 số');
+    passengerPhoneError.hidden = valid || !showError;
+    passengerPhone.setAttribute('aria-invalid', String(!valid && showError));
+    updatePassengerTotal();
+  }
+  passengerPhone.addEventListener('input', function () { validatePassengerPhone(passengerPhone.dataset.touched === 'true'); });
+  passengerPhone.addEventListener('blur', function () {
+    passengerPhone.dataset.touched = 'true';
+    validatePassengerPhone(true);
+  });
+  bookingPassenger.querySelector('.booking-passenger-minus').addEventListener('click', function () {
+    bookingPassengerCount = Math.max(0, bookingPassengerCount - 1);
+    updatePassengerTotal();
+  });
+  bookingPassenger.querySelector('.booking-passenger-plus').addEventListener('click', function () {
+    bookingPassengerCount += 1;
+    updatePassengerTotal();
+  });
+  bookingPassenger.querySelector('.booking-passenger-notice-toggle').addEventListener('click', function () {
+    bookingPolicyModal.hidden = false;
+    bookingPolicyClose.focus();
+  });
+  function renderBookingStops(kind) {
+    var selector = kind === 'dropoff' ? '.route-dropoff-list li' : '.route-pickup-list li';
+    var entries = Array.from(document.querySelectorAll(selector)).map(function (item) {
+      var name = item.querySelector('strong');
+      var address = item.querySelector('small');
+      return { name: name ? name.textContent.trim() : item.textContent.trim(), address: address ? address.textContent.trim() : '' };
+    }).filter(function (entry) { return entry.name; });
+    bookingStopsList.innerHTML = '';
+    if (!entries.length) entries.push({ name: 'Liên hệ nhà xe để xác nhận điểm ' + (kind === 'dropoff' ? 'trả' : 'đón'), address: '' });
+    entries.forEach(function (entry) {
+      var item = document.createElement('li');
+      var icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('viewBox', '0 0 24 24');
+      icon.setAttribute('aria-hidden', 'true');
+      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', 'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z');
+      var circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('cx', '12');
+      circle.setAttribute('cy', '10');
+      circle.setAttribute('r', '2.5');
+      icon.append(path, circle);
+      var text = document.createElement('span');
+      var title = document.createElement('strong');
+      title.textContent = entry.name;
+      text.appendChild(title);
+      if (entry.address) {
+        var detail = document.createElement('small');
+        detail.textContent = entry.address;
+        text.appendChild(detail);
+      }
+      item.append(icon, text);
+      bookingStopsList.appendChild(item);
+    });
+    bookingStopsModal.querySelectorAll('.booking-stops-tabs button').forEach(function (tab) {
+      var active = tab.dataset.stopKind === kind;
+      tab.classList.toggle('is-active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+  }
+  function openBookingRules(trigger, action) {
+    bookingRulesReturnFocus = trigger;
+    bookingRulesTarget = trigger.href || '';
+    bookingRulesAction = action || null;
+    bookingRulesModal.hidden = false;
+    document.body.classList.add('booking-rules-open');
+    bookingRulesClose.focus();
+  }
+  bookingRulesClose.addEventListener('click', closeBookingRules);
+  bookingRulesModal.addEventListener('click', function (event) {
+    if (event.target === bookingRulesModal) closeBookingRules();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    if (!bookingSuccessModal.hidden) {
+      bookingSuccessModal.hidden = true;
+    } else if (!bookingPrivacyModal.hidden) {
+      closeBookingPrivacy();
+    } else if (!bookingPolicyModal.hidden) {
+      bookingPolicyModal.hidden = true;
+    } else if (!bookingStopsModal.hidden) {
+      bookingStopsModal.hidden = true;
+      bookingStopsClose.blur();
+    } else if (!bookingRulesModal.hidden) closeBookingRules();
+  });
+  bookingPolicyClose.addEventListener('click', function () { bookingPolicyModal.hidden = true; });
+  bookingPolicyModal.addEventListener('click', function (event) {
+    if (event.target === bookingPolicyModal) bookingPolicyModal.hidden = true;
+  });
+  bookingPrivacyClose.addEventListener('click', closeBookingPrivacy);
+  bookingPrivacyModal.querySelector('.booking-privacy-acknowledge').addEventListener('click', closeBookingPrivacy);
+  bookingPrivacyModal.addEventListener('click', function (event) {
+    if (event.target === bookingPrivacyModal) closeBookingPrivacy();
+  });
+  document.addEventListener('wpcf7mailsent', function (event) {
+    var wrapper = document.querySelector('#booking-cf7-transport');
+    if (!wrapper || !wrapper.contains(event.target)) return;
+    closeBookingRules();
+    showBookingSuccess();
+  });
+  ['wpcf7invalid', 'wpcf7mailfailed', 'wpcf7spam', 'wpcf7aborted'].forEach(function (eventName) {
+    document.addEventListener(eventName, function (event) {
+      var wrapper = document.querySelector('#booking-cf7-transport');
+      if (!wrapper || !wrapper.contains(event.target)) return;
+      var message = eventName === 'wpcf7invalid' ? 'Vui lòng kiểm tra lại biểu mẫu Contact Form 7.' : 'Chưa gửi được thông tin đặt vé. Vui lòng thử lại hoặc liên hệ tổng đài.';
+      showBookingSubmitFeedback(message, true);
+    });
+  });
+  bookingSuccessModal.querySelector('.booking-success-return').addEventListener('click', function () {
+    if (!bookingSuccessPending) return;
+    var route = bookingSuccessPending.route.split(' → ');
+    var routeForm = document.querySelector('.booking-form');
+    if (!routeForm || route.length !== 2) return;
+    routeForm.elements.from.value = route[1];
+    routeForm.elements.to.value = route[0];
+    bookingSuccessModal.hidden = true;
+    if (typeof routeForm.requestSubmit === 'function') routeForm.requestSubmit();
+    else routeForm.submit();
+  });
+  bookingStopsClose.addEventListener('click', function () { bookingStopsModal.hidden = true; });
+  bookingStopsModal.addEventListener('click', function (event) {
+    if (event.target === bookingStopsModal) bookingStopsModal.hidden = true;
+  });
+  bookingStopsModal.querySelectorAll('.booking-stops-tabs button').forEach(function (tab) {
+    tab.addEventListener('click', function () { renderBookingStops(tab.dataset.stopKind); });
+  });
+  bookingRulesFooter.addEventListener('click', function (event) {
+    if (event.target.closest('.booking-rules-continue')) {
+      showBookingCalendar();
+      return;
+    }
+    if (event.target.closest('.booking-calendar-cancel')) {
+      closeBookingRules();
+      return;
+    }
+    if (event.target.closest('.booking-calendar-continue')) {
+      showBookingConfirmation();
+      return;
+    }
+    if (event.target.closest('.booking-confirm-continue')) {
+      showBookingTrips();
+      return;
+    }
+    if (event.target.closest('.booking-trip-back')) {
+      showBookingConfirmation();
+      return;
+    }
+    if (event.target.closest('.booking-trip-change-date')) {
+      showBookingCalendar();
+      return;
+    }
+    if (event.target.closest('.booking-passenger-back')) {
+      showBookingTrips(true);
+      return;
+    }
+    if (event.target.closest('.booking-trip-continue')) {
+      showBookingPassenger();
+      return;
+    }
+    if (event.target.closest('.booking-confirm-back') || event.target.closest('.booking-confirm-change')) {
+      showBookingCalendar();
+      return;
+    }
+    if (!event.target.closest('.booking-passenger-order')) return;
+    passengerPhone.dataset.touched = 'true';
+    validatePassengerPhone(true);
+    if (bookingPassengerCount < 1 || !bookingPassenger.querySelector('form').checkValidity()) {
+      bookingPassenger.querySelector('form').reportValidity();
+      return;
+    }
+    submitBookingToContactForm7();
+  });
+  bookingCalendar.querySelector('.booking-calendar-prev').addEventListener('click', function () {
+    if (bookingCalendarMonthDate.getMonth() === 0) bookingCalendarMonthDate = new Date(bookingCalendarMonthDate.getFullYear() - 1, 11, 1);
+    else bookingCalendarMonthDate = new Date(bookingCalendarMonthDate.getFullYear(), bookingCalendarMonthDate.getMonth() - 1, 1);
+    renderBookingCalendar();
+  });
+  bookingCalendar.querySelector('.booking-calendar-next').addEventListener('click', function () {
+    bookingCalendarMonthDate = new Date(bookingCalendarMonthDate.getFullYear(), bookingCalendarMonthDate.getMonth() + 1, 1);
+    renderBookingCalendar();
+  });
+  bookingCalendarDays.addEventListener('click', function (event) {
+    var dayButton = event.target.closest('.booking-calendar-day:not(:disabled)');
+    if (!dayButton) return;
+    bookingCalendarSelected = dayButton.dataset.date;
+    renderBookingCalendar();
+  });
+  bookingConfirm.querySelector('.booking-confirm-change').addEventListener('click', showBookingCalendar);
   var busReviewSamples = [
     { name: 'Tâm', rating: 5, text: 'Mình về trễ chuyến nhưng nhân viên tư vấn hỗ trợ đổi vé hoàn tiền nhân viên nhiệt tình chu đáo xe đi an toàn xin chân thành cảm ơn nhà xe ạ!' },
     { name: 'Trường Đường Đức', rating: 5, text: 'Xe đi ok ngủ rất ngon' },
@@ -335,6 +1220,18 @@
     { name: 'NAM DO', rating: 4, text: 'Xe chạy đúng giờ, lái xe êm ái không gây cảm giác khó chịu mặc dù nằm ở cabin cuối cùng' }
   ];
   document.querySelectorAll('.bus-result-card').forEach(function (card) {
+    var bookingLink = card.querySelector('.bus-result-price a');
+    if (bookingLink) bookingLink.addEventListener('click', function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      bookingSelectedCard = card;
+      bookingPassengerCount = 0;
+      bookingPassenger.querySelector('form').reset();
+      var noticeDetails = bookingPassenger.querySelector('.booking-passenger-notice p');
+      noticeDetails.hidden = true;
+      bookingPassenger.querySelector('.booking-passenger-notice-toggle').textContent = 'Xem chi tiết';
+      openBookingRules(bookingLink);
+    });
     var tabs = card.querySelectorAll('.bus-result-tabs button');
     var gallery = card.querySelector('.bus-result-gallery');
     var dots = card.querySelector('.bus-result-dots');
