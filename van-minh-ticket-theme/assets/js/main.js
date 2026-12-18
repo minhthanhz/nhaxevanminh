@@ -676,10 +676,37 @@
     var isHanoiHaTinh32 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Hà Tĩnh/i.test(routeTitle.textContent) && /Giường Nằm 32 Chỗ/i.test(vehicleTitle.textContent);
     var isHanoiHaTinh34 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Hà Tĩnh/i.test(routeTitle.textContent) && /Giường Nằm 34 Chỗ/i.test(vehicleTitle.textContent);
     var isHanoiKyAnh21 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Kỳ Anh/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isKyAnhHanoi21 = routeTitle && vehicleTitle && /Từ\s+Kỳ Anh\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isKyAnhHanoi38 = routeTitle && vehicleTitle && /Từ\s+Kỳ Anh\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Giường Nằm 38 Chỗ/i.test(vehicleTitle.textContent);
+    var isKyAnhDaNang21 = routeTitle && vehicleTitle && /Từ\s+Kỳ Anh\s+Đi\s+Đà Nẵng/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
     var isHanoiKyAnh38 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Kỳ Anh/i.test(routeTitle.textContent) && /Giường Nằm 38 Chỗ/i.test(vehicleTitle.textContent);
     var isHanoiQuangBinh21 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Quảng Bình/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isQuangBinhHanoi21 = routeTitle && vehicleTitle && /Từ\s+Quảng Bình\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isQuangBinhNgheAn21 = routeTitle && vehicleTitle && /Từ\s+Quảng Bình\s+Đi\s+Nghệ An/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isQuangBinhHaTinh21 = routeTitle && vehicleTitle && /Từ\s+Quảng Bình\s+Đi\s+Hà Tĩnh/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
     var isHanoiDaNang21 = routeTitle && vehicleTitle && /Từ\s+Hà Nội\s+Đi\s+Đà Nẵng/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isDaNangHanoi21 = routeTitle && vehicleTitle && /Từ\s+Đà Nẵng\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isDaNangNgheAn21 = routeTitle && vehicleTitle && /Từ\s+Đà Nẵng\s+Đi\s+Nghệ An/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isDaNangHaTinh21 = routeTitle && vehicleTitle && /Từ\s+Đà Nẵng\s+Đi\s+Hà Tĩnh/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isDaNangKyAnh21 = routeTitle && vehicleTitle && /Từ\s+Đà Nẵng\s+Đi\s+Kỳ Anh/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isHaTinhHanoi21 = routeTitle && vehicleTitle && /Từ\s+Hà Tĩnh\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isHaTinhHanoi38 = routeTitle && vehicleTitle && /Từ\s+Hà Tĩnh\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Giường Nằm 38 Chỗ/i.test(vehicleTitle.textContent);
+    var isHaTinhHanoi34 = routeTitle && vehicleTitle && /Từ\s+Hà Tĩnh\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Giường Nằm 34 Chỗ/i.test(vehicleTitle.textContent);
+    var isHaTinhHanoi32 = routeTitle && vehicleTitle && /Từ\s+Hà Tĩnh\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Giường Nằm 32 Chỗ/i.test(vehicleTitle.textContent);
     var isNgheAnHanoi21 = routeTitle && vehicleTitle && /Từ\s+Nghệ An\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isNgheAnHanoi38 = routeTitle && vehicleTitle && /Từ\s+Nghệ An\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Giường Nằm 38 Chỗ/i.test(vehicleTitle.textContent);
+    var isNgheAnHanoi34 = routeTitle && vehicleTitle && /Từ\s+Nghệ An\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Giường Nằm 34 Chỗ/i.test(vehicleTitle.textContent);
+    var isNgheAnHanoi32 = routeTitle && vehicleTitle && /Từ\s+Nghệ An\s+Đi\s+Hà Nội/i.test(routeTitle.textContent) && /Giường Nằm 32 Chỗ/i.test(vehicleTitle.textContent);
+    var isNgheAnHaTinh38 = routeTitle && vehicleTitle && /Từ\s+Nghệ An\s+Đi\s+Hà Tĩnh/i.test(routeTitle.textContent) && /Giường Nằm 38 Chỗ/i.test(vehicleTitle.textContent);
+    var isNgheAnHaTinh34 = routeTitle && vehicleTitle && /Từ\s+Nghệ An\s+Đi\s+Hà Tĩnh/i.test(routeTitle.textContent) && /Giường Nằm 34 Chỗ/i.test(vehicleTitle.textContent);
+    var isNgheAnHaTinh32 = routeTitle && vehicleTitle && /Từ\s+Nghệ An\s+Đi\s+Hà Tĩnh/i.test(routeTitle.textContent) && /Giường Nằm 32 Chỗ/i.test(vehicleTitle.textContent);
+    var isHaTinhNgheAn38 = routeTitle && vehicleTitle && /Từ\s+Hà Tĩnh\s+Đi\s+Nghệ An/i.test(routeTitle.textContent) && /Giường Nằm 38 Chỗ/i.test(vehicleTitle.textContent);
+    var isHaTinhNgheAn34 = routeTitle && vehicleTitle && /Từ\s+Hà Tĩnh\s+Đi\s+Nghệ An/i.test(routeTitle.textContent) && /Giường Nằm 34 Chỗ/i.test(vehicleTitle.textContent);
+    var isHaTinhNgheAn32 = routeTitle && vehicleTitle && /Từ\s+Hà Tĩnh\s+Đi\s+Nghệ An/i.test(routeTitle.textContent) && /Giường Nằm 32 Chỗ/i.test(vehicleTitle.textContent);
+    var isHaTinhQuangBinh21 = routeTitle && vehicleTitle && /Từ\s+Hà Tĩnh\s+Đi\s+Quảng Bình/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isHaTinhDaNang21 = routeTitle && vehicleTitle && /Từ\s+Hà Tĩnh\s+Đi\s+Đà Nẵng/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isNgheAnQuangBinh21 = routeTitle && vehicleTitle && /Từ\s+Nghệ An\s+Đi\s+Quảng Bình/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
+    var isNgheAnDaNang21 = routeTitle && vehicleTitle && /Từ\s+Nghệ An\s+Đi\s+Đà Nẵng/i.test(routeTitle.textContent) && /Limousine 21 Phòng VIP/i.test(vehicleTitle.textContent);
     var exactSchedule = isHanoiNgheAn38 ? [
       { time: '08:00', pickup: 'Bến Xe Nước Ngầm' },
       { time: '09:45', pickup: 'Bến Xe Nước Ngầm' },
@@ -723,7 +750,111 @@
       '08:50', '10:00', '17:35', '21:11', '23:20'
     ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isHanoiDaNang21 ? [
       '09:30', '15:30', '17:35', '18:05', '22:00'
-    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isNgheAnHanoi21 ? [
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Nước Ngầm' }; }) : isNgheAnHanoi38 ? [
+      { time: '00:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '06:45', pickup: 'Văn Phòng Cửa Lò' },
+      { time: '07:35', pickup: 'Văn Phòng Cửa Lò' },
+      { time: '07:40', pickup: 'Văn Phòng Cửa Lò' },
+      { time: '08:15', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '11:35', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '12:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '13:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '14:15', pickup: 'Văn Phòng Cửa Lò' },
+      { time: '15:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '22:45', pickup: 'Văn Phòng Cửa Lò' },
+      { time: '22:45', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '23:00', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '23:05', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '23:30', pickup: 'Văn Phòng Cửa Lò' }
+    ] : isNgheAnHanoi32 ? [
+      { time: '09:30', pickup: 'Văn Phòng Cửa Lò' },
+      { time: '10:15', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '22:45', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '23:00', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '23:00', pickup: 'Văn Phòng Cửa Lò' }
+    ] : isNgheAnHanoi34 ? [
+      { time: '00:45', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '06:45', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '08:15', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '10:05', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '10:10', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '11:05', pickup: 'Ngã Ba Hạnh Lâm - THC' },
+      { time: '12:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '14:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '16:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '20:20', pickup: 'Ngã Ba Hạnh Lâm - THC' },
+      { time: '23:30', pickup: 'Bến Xe Phía Đông - NA' },
+      { time: '23:30', pickup: 'Văn Phòng Cửa Lò' },
+      { time: '23:45', pickup: 'Bến Xe Phía Đông - NA' }
+    ] : isDaNangKyAnh21 ? [
+      '12:30', '14:15', '14:30', '21:40', '21:45', '22:45'
+    ].map(function (time) { return { time: time, pickup: 'BX Trung Tâm Đà Nẵng' }; }) : isDaNangHaTinh21 ? [
+      '09:30', '12:30', '14:15', '14:30', '18:00', '21:40', '21:45', '22:45'
+    ].map(function (time) { return { time: time, pickup: 'BX Trung Tâm Đà Nẵng' }; }) : isDaNangNgheAn21 ? [
+      '09:30', '14:30', '18:00', '21:45', '22:45'
+    ].map(function (time) { return { time: time, pickup: 'BX Trung Tâm Đà Nẵng' }; }) : isDaNangHanoi21 ? [
+      '09:30', '12:30', '14:15', '14:30', '18:00', '21:40', '21:45', '22:45'
+    ].map(function (time) { return { time: time, pickup: 'BX Trung Tâm Đà Nẵng' }; }) : isQuangBinhHaTinh21 ? [
+      '12:00', '13:00', '20:50', '21:00'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe TP Đồng Hới - QB' }; }) : isQuangBinhNgheAn21 ? [
+      '12:00', '13:00', '20:50', '21:00'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe TP Đồng Hới - QB' }; }) : isQuangBinhHanoi21 ? [
+      '10:15', '12:00', '13:00', '20:50', '21:00'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe TP Đồng Hới - QB' }; }) : isKyAnhDaNang21 ? [
+      '00:35', '01:35', '01:40', '02:10', '03:50', '23:15'
+    ].map(function (time) { return { time: time, pickup: 'ĐL Formosa - KA' }; }) : isKyAnhHanoi38 ? [
+      '08:30', '20:00'
+    ].map(function (time) { return { time: time, pickup: 'ĐL Formosa - KA' }; }) : isKyAnhHanoi21 ? [
+      { time: '03:40', pickup: 'ĐL Formosa - KA' },
+      { time: '03:45', pickup: 'ĐL Formosa - KA' },
+      { time: '04:45', pickup: 'ĐL Formosa - KA' },
+      { time: '13:20', pickup: 'ĐL Formosa - KA' },
+      { time: '14:20', pickup: 'ĐL Formosa - KA' },
+      { time: '19:50', pickup: 'VP Kỳ Anh - KA' },
+      { time: '20:45', pickup: 'ĐL Formosa - KA' },
+      { time: '21:00', pickup: 'ĐL Formosa - KA' },
+      { time: '22:10', pickup: 'ĐL Formosa - KA' },
+      { time: '22:20', pickup: 'ĐL Formosa - KA' }
+    ] : isHaTinhHanoi32 ? [
+      '08:30', '21:20', '23:10'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Hà Tĩnh - HT' }; }) : isHaTinhHanoi38 ? [
+      { time: '06:45', pickup: 'Bến Xe Hà Tĩnh - HT' },
+      { time: '08:30', pickup: 'Bến Xe Hà Tĩnh - HT' },
+      { time: '08:35', pickup: 'Bến Xe Hà Tĩnh - HT' },
+      { time: '11:00', pickup: 'Bến Xe Hà Tĩnh - HT' },
+      { time: '14:00', pickup: 'Bến Xe Hà Tĩnh - HT' },
+      { time: '15:30', pickup: 'Bến Xe Hà Tĩnh - HT' },
+      { time: '20:00', pickup: 'ĐL Formosa - KA' },
+      { time: '21:30', pickup: 'Bến Xe Hà Tĩnh - HT' },
+      { time: '22:00', pickup: 'Bến Xe Hà Tĩnh - HT' },
+      { time: '22:15', pickup: 'Bến Xe Hà Tĩnh - HT' }
+    ] : isHaTinhHanoi34 ? [
+      '06:50', '08:35', '11:00', '12:00', '13:00', '15:00', '22:00', '22:15', '23:15'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Hà Tĩnh - HT' }; }) : isHaTinhHanoi21 ? [
+      '01:45', '04:55', '05:00', '06:00', '07:00', '08:40', '10:00', '12:00', '12:00',
+      '12:10', '13:05', '14:00', '14:25', '14:30', '15:10', '15:30', '21:20', '22:00',
+      '22:15', '22:30', '23:20', '21:20', '23:30'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Hà Tĩnh - HT' }; }) : isHaTinhDaNang21 ? [
+      '00:15', '00:20', '00:50', '02:20', '03:45', '15:45', '22:00', '23:15', '23:40'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Hà Tĩnh - HT' }; }) : isHaTinhQuangBinh21 ? [
+      '03:35', '04:25', '14:35', '15:30'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Hà Tĩnh - HT' }; }) : isHaTinhNgheAn32 ? [
+      '08:30', '21:30'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Hà Tĩnh - HT' }; }) : isHaTinhNgheAn34 ? [
+      '06:50', '11:00', '15:00', '22:15', '23:15'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Hà Tĩnh - HT' }; }) : isHaTinhNgheAn38 ? [
+      '06:45', '12:00', '12:05', '14:00', '15:30', '22:00', '22:15'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Hà Tĩnh - HT' }; }) : isNgheAnDaNang21 ? [
+      '01:20', '02:30', '14:30', '20:30', '21:45', '22:45', '22:50', '23:20'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Phía Đông - NA' }; }) : isNgheAnQuangBinh21 ? [
+      '02:45', '03:35', '13:30', '14:05'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Phía Đông - NA' }; }) : isNgheAnHaTinh32 ? [
+      '09:00', '10:15', '18:05', '19:10'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Phía Đông - NA' }; }) : isNgheAnHaTinh34 ? [
+      '07:35', '12:20', '13:40', '15:00', '15:05', '22:11', '23:14'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Phía Đông - NA' }; }) : isNgheAnHaTinh38 ? [
+      '07:30', '09:45', '12:00', '15:10', '18:10', '21:10', '22:10', '22:14', '23:12', '23:19'
+    ].map(function (time) { return { time: time, pickup: 'Bến Xe Phía Đông - NA' }; }) : isNgheAnHanoi21 ? [
       { time: '00:05', pickup: 'Bến Xe Phía Đông - NA' },
       { time: '00:20', pickup: 'Bến Xe Phía Đông - NA' },
       { time: '00:50', pickup: 'Bến Xe Phía Đông - NA' },
