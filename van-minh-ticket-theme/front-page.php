@@ -89,7 +89,7 @@
 					<h3>LIÊN HỆ ĐẶT VÉ</h3>
 					<a class="office-contact-row" href="tel:1900575725"><span class="office-contact-icon" aria-hidden="true">☎</span><span><strong>Tổng Đài Đặt Vé</strong><b>1900 57 57 25</b></span></a>
 					<a class="office-contact-row" href="tel:0941859966"><span class="office-contact-icon office-mobile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 5h4M11 18.5h2"/></svg></span><span><strong>Hotline Đặt Vé</strong><b>0941 859 966</b></span></a>
-					<a class="office-contact-row" href="https://zalo.me/436222969140738015" target="_blank" rel="noopener noreferrer"><span class="office-contact-icon office-zalo-icon" aria-hidden="true"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Zalo.png' ); ?>" alt=""></span><span><strong>Zalo Chat Đặt Vé</strong><b>Nhà Xe Văn Minh</b></span></a>
+					<a class="office-contact-row" href="https://zalo.me/2790028924321259756" target="_blank" rel="noopener noreferrer"><span class="office-contact-icon office-zalo-icon" aria-hidden="true"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/Zalo.png' ); ?>" alt=""></span><span><strong>Zalo Chat Đặt Vé</strong><b>Nhà Xe Văn Minh</b></span></a>
 					<a class="office-contact-row" href="tel:19006467"><span class="office-contact-icon" aria-hidden="true">☎</span><span><strong>Gửi/Nhận Hàng Hóa</strong><b>1900 6467</b></span></a>
 				</aside>
 				<div class="office-map-stage" aria-label="Bản đồ các văn phòng Văn Minh">
