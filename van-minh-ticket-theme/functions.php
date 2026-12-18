@@ -70,6 +70,16 @@ function van_minh_ticket_body_classes( $classes ) {
 		$classes[] = 'is-ticket-booking';
 		$classes[] = 'is-home';
 	}
+	if ( get_query_var( 'van_minh_ticket_invoice' ) ) {
+		$classes[] = 'is-ticket-invoice';
+		$classes[] = 'is-ticket-booking';
+		$classes[] = 'is-home';
+	}
+	if ( get_query_var( 'van_minh_ticket_contact' ) ) {
+		$classes[] = 'is-ticket-contact';
+		$classes[] = 'is-ticket-booking';
+		$classes[] = 'is-home';
+	}
 	if ( get_query_var( 'van_minh_ticket_offices' ) ) {
 		$classes[] = 'is-ticket-booking';
 		$classes[] = 'is-home';
@@ -87,6 +97,12 @@ function van_minh_ticket_booking_menu_link( $items, $args ) {
 		if ( 'van-phong' === sanitize_title( $item->title ) ) {
 			$item->url = home_url( '/van-phong/' );
 		}
+		if ( 'hoa-don' === sanitize_title( $item->title ) ) {
+			$item->url = home_url( '/hoa-don/' );
+		}
+		if ( 'lien-he' === sanitize_title( $item->title ) || 'liên-hệ' === sanitize_title( $item->title ) ) {
+			$item->url = home_url( '/lien-he/' );
+		}
 	}
 	return $items;
 }
@@ -95,10 +111,12 @@ add_filter( 'wp_nav_menu_objects', 'van_minh_ticket_booking_menu_link', 10, 2 );
 function van_minh_ticket_register_route_rewrite() {
 	add_rewrite_rule( '^ve-xe/([a-z0-9-]+)/?$', 'index.php?van_minh_ticket_route=$matches[1]', 'top' );
 	add_rewrite_rule( '^dat-ve/?$', 'index.php?van_minh_ticket_booking=1', 'top' );
+	add_rewrite_rule( '^hoa-don/?$', 'index.php?van_minh_ticket_invoice=1', 'top' );
+	add_rewrite_rule( '^lien-he/?$', 'index.php?van_minh_ticket_contact=1', 'top' );
 	add_rewrite_rule( '^van-phong/?$', 'index.php?van_minh_ticket_offices=1', 'top' );
-	if ( get_option( 'van_minh_ticket_route_rewrite_version' ) !== '3' ) {
+	if ( get_option( 'van_minh_ticket_route_rewrite_version' ) !== '5' ) {
 		flush_rewrite_rules( false );
-		update_option( 'van_minh_ticket_route_rewrite_version', '3' );
+		update_option( 'van_minh_ticket_route_rewrite_version', '5' );
 	}
 }
 add_action( 'init', 'van_minh_ticket_register_route_rewrite' );
@@ -106,6 +124,8 @@ add_action( 'init', 'van_minh_ticket_register_route_rewrite' );
 function van_minh_ticket_route_query_var( $vars ) {
 	$vars[] = 'van_minh_ticket_route';
 	$vars[] = 'van_minh_ticket_booking';
+	$vars[] = 'van_minh_ticket_invoice';
+	$vars[] = 'van_minh_ticket_contact';
 	$vars[] = 'van_minh_ticket_offices';
 	return $vars;
 }
@@ -119,6 +139,14 @@ function van_minh_ticket_route_template( $template ) {
 	if ( get_query_var( 'van_minh_ticket_booking' ) ) {
 		$booking_template = get_template_directory() . '/page-dat-ve.php';
 		if ( file_exists( $booking_template ) ) { return $booking_template; }
+	}
+	if ( get_query_var( 'van_minh_ticket_invoice' ) ) {
+		$invoice_template = get_template_directory() . '/page-hoa-don.php';
+		if ( file_exists( $invoice_template ) ) { return $invoice_template; }
+	}
+	if ( get_query_var( 'van_minh_ticket_contact' ) ) {
+		$contact_template = get_template_directory() . '/page-lien-he.php';
+		if ( file_exists( $contact_template ) ) { return $contact_template; }
 	}
 	if ( get_query_var( 'van_minh_ticket_route' ) ) {
 		$route_template = get_template_directory() . '/route-results.php';
