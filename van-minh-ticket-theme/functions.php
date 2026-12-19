@@ -80,6 +80,21 @@ function van_minh_ticket_body_classes( $classes ) {
 		$classes[] = 'is-ticket-booking';
 		$classes[] = 'is-home';
 	}
+	if ( get_query_var( 'van_minh_ticket_payment' ) ) {
+		$classes[] = 'is-ticket-payment';
+		$classes[] = 'is-ticket-booking';
+		$classes[] = 'is-home';
+	}
+	if ( get_query_var( 'van_minh_ticket_policy' ) ) {
+		$classes[] = 'is-ticket-policy';
+		$classes[] = 'is-ticket-booking';
+		$classes[] = 'is-home';
+	}
+	if ( get_query_var( 'van_minh_ticket_terms' ) ) {
+		$classes[] = 'is-ticket-terms';
+		$classes[] = 'is-ticket-booking';
+		$classes[] = 'is-home';
+	}
 	if ( get_query_var( 'van_minh_ticket_offices' ) ) {
 		$classes[] = 'is-ticket-booking';
 		$classes[] = 'is-home';
@@ -113,10 +128,13 @@ function van_minh_ticket_register_route_rewrite() {
 	add_rewrite_rule( '^dat-ve/?$', 'index.php?van_minh_ticket_booking=1', 'top' );
 	add_rewrite_rule( '^hoa-don/?$', 'index.php?van_minh_ticket_invoice=1', 'top' );
 	add_rewrite_rule( '^lien-he/?$', 'index.php?van_minh_ticket_contact=1', 'top' );
+	add_rewrite_rule( '^thu-tuc-thanh-toan/?$', 'index.php?van_minh_ticket_payment=1', 'top' );
+	add_rewrite_rule( '^chinh-sach-doi-tra/?$', 'index.php?van_minh_ticket_policy=1', 'top' );
+	add_rewrite_rule( '^chinh-sach-dieu-khoan-su-dung/?$', 'index.php?van_minh_ticket_terms=1', 'top' );
 	add_rewrite_rule( '^van-phong/?$', 'index.php?van_minh_ticket_offices=1', 'top' );
-	if ( get_option( 'van_minh_ticket_route_rewrite_version' ) !== '5' ) {
+	if ( get_option( 'van_minh_ticket_route_rewrite_version' ) !== '8' ) {
 		flush_rewrite_rules( false );
-		update_option( 'van_minh_ticket_route_rewrite_version', '5' );
+		update_option( 'van_minh_ticket_route_rewrite_version', '8' );
 	}
 }
 add_action( 'init', 'van_minh_ticket_register_route_rewrite' );
@@ -126,6 +144,9 @@ function van_minh_ticket_route_query_var( $vars ) {
 	$vars[] = 'van_minh_ticket_booking';
 	$vars[] = 'van_minh_ticket_invoice';
 	$vars[] = 'van_minh_ticket_contact';
+	$vars[] = 'van_minh_ticket_payment';
+	$vars[] = 'van_minh_ticket_policy';
+	$vars[] = 'van_minh_ticket_terms';
 	$vars[] = 'van_minh_ticket_offices';
 	return $vars;
 }
@@ -147,6 +168,18 @@ function van_minh_ticket_route_template( $template ) {
 	if ( get_query_var( 'van_minh_ticket_contact' ) ) {
 		$contact_template = get_template_directory() . '/page-lien-he.php';
 		if ( file_exists( $contact_template ) ) { return $contact_template; }
+	}
+	if ( get_query_var( 'van_minh_ticket_payment' ) ) {
+		$payment_template = get_template_directory() . '/page-thu-tuc-thanh-toan.php';
+		if ( file_exists( $payment_template ) ) { return $payment_template; }
+	}
+	if ( get_query_var( 'van_minh_ticket_policy' ) ) {
+		$policy_template = get_template_directory() . '/page-chinh-sach-doi-tra.php';
+		if ( file_exists( $policy_template ) ) { return $policy_template; }
+	}
+	if ( get_query_var( 'van_minh_ticket_terms' ) ) {
+		$terms_template = get_template_directory() . '/page-chinh-sach-dieu-khoan.php';
+		if ( file_exists( $terms_template ) ) { return $terms_template; }
 	}
 	if ( get_query_var( 'van_minh_ticket_route' ) ) {
 		$route_template = get_template_directory() . '/route-results.php';
