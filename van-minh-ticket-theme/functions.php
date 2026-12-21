@@ -188,3 +188,90 @@ function van_minh_ticket_route_template( $template ) {
 	return $template;
 }
 add_filter( 'template_include', 'van_minh_ticket_route_template' );
+
+/** Return true when a SEO plugin already owns titles, metadata and schema. */
+function van_minh_ticket_has_seo_plugin() {
+	return defined( 'RANK_MATH_VERSION' ) || defined( 'WPSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || defined( 'AIOSEO_VERSION' );
+}
+
+/** Route titles for the custom route endpoint, which has no WordPress post object. */
+function van_minh_ticket_route_document_title( $title_parts ) {
+	$route_slug = sanitize_title( get_query_var( 'van_minh_ticket_route' ) );
+	if ( ! $route_slug ) { return $title_parts; }
+	$route_names = array(
+		'ha-noi-nghe-an' => 'Hà Nội – Nghệ An', 'ha-noi-ha-tinh' => 'Hà Nội – Hà Tĩnh',
+		'ha-noi-ky-anh' => 'Hà Nội – Kỳ Anh', 'ha-noi-quang-binh' => 'Hà Nội – Quảng Bình',
+		'ha-noi-da-nang' => 'Hà Nội – Đà Nẵng', 'nghe-an-ha-noi' => 'Nghệ An – Hà Nội',
+		'nghe-an-ha-tinh' => 'Nghệ An – Hà Tĩnh', 'nghe-an-quang-binh' => 'Nghệ An – Quảng Bình',
+		'nghe-an-da-nang' => 'Nghệ An – Đà Nẵng', 'ha-tinh-ha-noi' => 'Hà Tĩnh – Hà Nội',
+		'ha-tinh-nghe-an' => 'Hà Tĩnh – Nghệ An', 'ha-tinh-quang-binh' => 'Hà Tĩnh – Quảng Bình',
+		'ha-tinh-da-nang' => 'Hà Tĩnh – Đà Nẵng', 'ky-anh-ha-noi' => 'Kỳ Anh – Hà Nội',
+		'ky-anh-da-nang' => 'Kỳ Anh – Đà Nẵng', 'quang-binh-ha-noi' => 'Quảng Bình – Hà Nội',
+		'quang-binh-nghe-an' => 'Quảng Bình – Nghệ An', 'quang-binh-ha-tinh' => 'Quảng Bình – Hà Tĩnh',
+		'da-nang-ha-noi' => 'Đà Nẵng – Hà Nội', 'da-nang-nghe-an' => 'Đà Nẵng – Nghệ An',
+		'da-nang-ha-tinh' => 'Đà Nẵng – Hà Tĩnh', 'da-nang-ky-anh' => 'Đà Nẵng – Kỳ Anh',
+	);
+	$display_route = isset( $route_names[ $route_slug ] ) ? $route_names[ $route_slug ] : ucwords( str_replace( '-', ' ', $route_slug ) );
+	$title_parts['title'] = 'Vé xe ' . $display_route . ' | Nhà xe Văn Minh';
+	return $title_parts;
+}
+add_filter( 'document_title_parts', 'van_minh_ticket_route_document_title' );
+
+/** SEO fallback for installations without Rank Math, Yoast, SEOPress or AIOSEO. */
+function van_minh_ticket_seo_fallback() {
+	if ( van_minh_ticket_has_seo_plugin() ) { return; }
+	$description = 'Nhà xe Văn Minh cung cấp vé xe khách các tuyến Hà Nội, Nghệ An, Hà Tĩnh, Kỳ Anh, Quảng Bình và Đà Nẵng. Xem lịch chạy, điểm đón trả và đặt vé trực tuyến.';
+	$title = wp_get_document_title();
+	$url = is_singular() ? get_permalink() : home_url( '/' );
+	$image = '';
+	if ( is_singular() ) {
+		$post_id = get_queried_object_id();
+		$post = get_post( $post_id );
+		if ( $post ) {
+			$source = has_excerpt( $post ) ? get_the_excerpt( $post ) : wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
+			$source = preg_replace( '/\\s+/', ' ', trim( $source ) );
+			if ( $source ) { $description = wp_trim_words( $source, 30 ); }
+			if ( has_post_thumbnail( $post_id ) ) { $image = get_the_post_thumbnail_url( $post_id, 'full' ); }
+		}
+	} elseif ( get_query_var( 'van_minh_ticket_route' ) ) {
+		$description = 'Tra cứu lịch chạy, giá vé, dòng xe và điểm đón trả tuyến ' . str_replace( '-', ' – ', sanitize_title( get_query_var( 'van_minh_ticket_route' ) ) ) . ' của nhà xe Văn Minh. Chọn chuyến và đặt vé trực tuyến.';
+		$url = home_url( '/ve-xe/' . sanitize_title( get_query_var( 'van_minh_ticket_route' ) ) . '/' );
+	} elseif ( is_front_page() ) {
+		$url = home_url( '/' );
+	}
+	$description = wp_trim_words( wp_strip_all_tags( $description ), 30 );
+	if ( get_query_var( 'van_minh_ticket_route' ) ) {
+		echo '<link rel="canonical" href="' . esc_url( $url ) . '">' . "\n";
+	}
+	echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
+	echo '<meta property="og:locale" content="vi_VN">' . "\n";
+	echo '<meta property="og:type" content="' . ( is_singular( 'post' ) ? 'article' : 'website' ) . '">' . "\n";
+	echo '<meta property="og:site_name" content="Nhà xe Văn Minh">' . "\n";
+	echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
+	echo '<meta property="og:description" content="' . esc_attr( $description ) . '">' . "\n";
+	echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
+	if ( $image ) { echo '<meta property="og:image" content="' . esc_url( $image ) . '">' . "\n"; }
+	echo '<meta name="twitter:card" content="' . ( $image ? 'summary_large_image' : 'summary' ) . '">' . "\n";
+	echo '<meta name="twitter:title" content="' . esc_attr( $title ) . '">' . "\n";
+	echo '<meta name="twitter:description" content="' . esc_attr( $description ) . '">' . "\n";
+	if ( $image ) { echo '<meta name="twitter:image" content="' . esc_url( $image ) . '">' . "\n"; }
+	$schema = array(
+		'@context' => 'https://schema.org', '@type' => 'Organization', '@id' => home_url( '/#organization' ),
+		'name' => 'Nhà xe Văn Minh', 'url' => home_url( '/' ),
+		'telephone' => '+84-1900-575-725', 'email' => 'contact@nhaxevanminh.vn',
+	);
+	if ( is_singular( 'post' ) ) {
+		$schema = array(
+			'@context' => 'https://schema.org', '@type' => 'BlogPosting',
+			'headline' => wp_strip_all_tags( get_the_title( $post_id ) ),
+			'description' => $description, 'datePublished' => get_the_date( DATE_W3C, $post_id ),
+			'dateModified' => get_the_modified_date( DATE_W3C, $post_id ),
+			'author' => array( '@type' => 'Organization', 'name' => 'Nhà xe Văn Minh' ),
+			'publisher' => array( '@type' => 'Organization', 'name' => 'Nhà xe Văn Minh', 'url' => home_url( '/' ) ),
+			'mainEntityOfPage' => array( '@type' => 'WebPage', '@id' => get_permalink( $post_id ) ),
+		);
+		if ( $image ) { $schema['image'] = array( $image ); }
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+}
+add_action( 'wp_head', 'van_minh_ticket_seo_fallback', 2 );
