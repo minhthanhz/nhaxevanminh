@@ -126,6 +126,5 @@
 			</div>
 		</div>
 	</section>
-	<section class="cta-section"><div class="container cta-inner"><div><span class="eyebrow">SẴN SÀNG LÊN ĐƯỜNG?</span><h2>Chuyến đi tiếp theo<br><em>bắt đầu từ đây.</em></h2></div><a class="button button-light" href="#booking">Đặt vé ngay <span>→</span></a></div></section>
 </main>
 <?php get_footer(); ?>

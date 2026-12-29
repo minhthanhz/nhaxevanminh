@@ -12,6 +12,15 @@ function van_minh_ticket_setup() {
 }
 add_action( 'after_setup_theme', 'van_minh_ticket_setup' );
 
+/** Keep public page responses in UTF-8 so Vietnamese text is decoded correctly. */
+function van_minh_ticket_utf8_headers( $headers ) {
+	if ( ! is_admin() && ! is_feed() ) {
+		$headers['Content-Type'] = 'text/html; charset=UTF-8';
+	}
+	return $headers;
+}
+add_filter( 'wp_headers', 'van_minh_ticket_utf8_headers', 999 );
+
 function van_minh_ticket_assets() {
 	$version = wp_get_theme()->get( 'Version' );
 	$main_css_path = get_template_directory() . '/assets/css/main.css';
@@ -99,6 +108,11 @@ function van_minh_ticket_body_classes( $classes ) {
 		$classes[] = 'is-ticket-booking';
 		$classes[] = 'is-home';
 	}
+	if ( get_query_var( 'van_minh_ticket_about' ) ) {
+		$classes[] = 'is-ticket-about';
+		$classes[] = 'is-ticket-booking';
+		$classes[] = 'is-home';
+	}
 	return $classes;
 }
 add_filter( 'body_class', 'van_minh_ticket_body_classes' );
@@ -114,6 +128,9 @@ function van_minh_ticket_booking_menu_link( $items, $args ) {
 		}
 		if ( 'hoa-don' === sanitize_title( $item->title ) ) {
 			$item->url = home_url( '/hoa-don/' );
+		}
+		if ( 'gioi-thieu' === sanitize_title( $item->title ) ) {
+			$item->url = home_url( '/gioi-thieu/' );
 		}
 		if ( 'lien-he' === sanitize_title( $item->title ) || 'liên-hệ' === sanitize_title( $item->title ) ) {
 			$item->url = home_url( '/lien-he/' );
@@ -132,9 +149,10 @@ function van_minh_ticket_register_route_rewrite() {
 	add_rewrite_rule( '^chinh-sach-doi-tra/?$', 'index.php?van_minh_ticket_policy=1', 'top' );
 	add_rewrite_rule( '^chinh-sach-dieu-khoan-su-dung/?$', 'index.php?van_minh_ticket_terms=1', 'top' );
 	add_rewrite_rule( '^van-phong/?$', 'index.php?van_minh_ticket_offices=1', 'top' );
-	if ( get_option( 'van_minh_ticket_route_rewrite_version' ) !== '8' ) {
+	add_rewrite_rule( '^gioi-thieu/?$', 'index.php?van_minh_ticket_about=1', 'top' );
+	if ( get_option( 'van_minh_ticket_route_rewrite_version' ) !== '11' ) {
 		flush_rewrite_rules( false );
-		update_option( 'van_minh_ticket_route_rewrite_version', '8' );
+		update_option( 'van_minh_ticket_route_rewrite_version', '11' );
 	}
 }
 add_action( 'init', 'van_minh_ticket_register_route_rewrite' );
@@ -148,14 +166,23 @@ function van_minh_ticket_route_query_var( $vars ) {
 	$vars[] = 'van_minh_ticket_policy';
 	$vars[] = 'van_minh_ticket_terms';
 	$vars[] = 'van_minh_ticket_offices';
+	$vars[] = 'van_minh_ticket_about';
 	return $vars;
 }
 add_filter( 'query_vars', 'van_minh_ticket_route_query_var' );
 
 function van_minh_ticket_route_template( $template ) {
+	if ( is_page( 'gioi-thieu' ) ) {
+		$about_page_template = get_template_directory() . '/page-gioi-thieu.php';
+		if ( file_exists( $about_page_template ) ) { return $about_page_template; }
+	}
 	if ( get_query_var( 'van_minh_ticket_offices' ) ) {
 		$offices_template = get_template_directory() . '/page-van-phong.php';
 		if ( file_exists( $offices_template ) ) { return $offices_template; }
+	}
+	if ( get_query_var( 'van_minh_ticket_about' ) ) {
+		$about_template = get_template_directory() . '/page-gioi-thieu.php';
+		if ( file_exists( $about_template ) ) { return $about_template; }
 	}
 	if ( get_query_var( 'van_minh_ticket_booking' ) ) {
 		$booking_template = get_template_directory() . '/page-dat-ve.php';
@@ -196,6 +223,10 @@ function van_minh_ticket_has_seo_plugin() {
 
 /** Route titles for the custom route endpoint, which has no WordPress post object. */
 function van_minh_ticket_route_document_title( $title_parts ) {
+	if ( get_query_var( 'van_minh_ticket_about' ) ) {
+		$title_parts['title'] = 'Giới thiệu | Nhà xe Văn Minh';
+		return $title_parts;
+	}
 	$route_slug = sanitize_title( get_query_var( 'van_minh_ticket_route' ) );
 	if ( ! $route_slug ) { return $title_parts; }
 	$route_names = array(
@@ -239,8 +270,12 @@ function van_minh_ticket_seo_fallback() {
 	} elseif ( is_front_page() ) {
 		$url = home_url( '/' );
 	}
+	if ( get_query_var( 'van_minh_ticket_about' ) ) {
+		$description = 'Tìm hiểu Nhà xe Văn Minh, các tuyến xe khách, dòng xe và dịch vụ đặt vé trực tuyến kết nối Hà Nội với Nghệ An, Hà Tĩnh, Kỳ Anh, Quảng Bình và Đà Nẵng.';
+		$url = home_url( '/gioi-thieu/' );
+	}
 	$description = wp_trim_words( wp_strip_all_tags( $description ), 30 );
-	if ( get_query_var( 'van_minh_ticket_route' ) ) {
+	if ( get_query_var( 'van_minh_ticket_route' ) || get_query_var( 'van_minh_ticket_about' ) ) {
 		echo '<link rel="canonical" href="' . esc_url( $url ) . '">' . "\n";
 	}
 	echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
@@ -275,3 +310,54 @@ function van_minh_ticket_seo_fallback() {
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
 }
 add_action( 'wp_head', 'van_minh_ticket_seo_fallback', 2 );
+
+/** Vehicle and fare rows for standard WordPress posts. */
+function van_minh_ticket_add_vehicle_info_meta_box() {
+	add_meta_box( 'van-minh-ticket-vehicle-info', 'Thông tin xe & giá vé', 'van_minh_ticket_render_vehicle_info_meta_box', 'post', 'normal', 'high' );
+}
+add_action( 'add_meta_boxes_post', 'van_minh_ticket_add_vehicle_info_meta_box' );
+
+function van_minh_ticket_render_vehicle_info_meta_box( $post ) {
+	$vehicle_rows = get_post_meta( $post->ID, 'thong_tin', true );
+	if ( ! is_array( $vehicle_rows ) ) { $vehicle_rows = array(); }
+	$vehicle_rows = array_values( array_filter( $vehicle_rows, 'is_array' ) );
+	if ( empty( $vehicle_rows ) ) { $vehicle_rows[] = array( 'icon' => '', 'title' => '', 'text' => '' ); }
+	wp_nonce_field( 'van_minh_ticket_save_vehicle_info', 'van_minh_ticket_vehicle_info_nonce' );
+	echo '<p>Thêm thông tin xe, giá vé hoặc liên hệ. Các dòng đã nhập sẽ xuất hiện bên dưới ảnh bài viết.</p>';
+	echo '<table class="widefat striped vm-vehicle-info-table"><thead><tr><th style="width:30%">Icon (Font Awesome)</th><th style="width:25%">Tên mục</th><th>Thông tin / giá trị</th><th style="width:70px">Xóa</th></tr></thead><tbody data-next-index="' . esc_attr( count( $vehicle_rows ) ) . '">';
+	foreach ( $vehicle_rows as $index => $row ) {
+		$icon  = isset( $row['icon'] ) ? $row['icon'] : '';
+		$title = isset( $row['title'] ) ? $row['title'] : '';
+		$text  = isset( $row['text'] ) ? $row['text'] : '';
+		echo '<tr><td><input type="text" class="widefat" name="van_minh_ticket_vehicle_rows[' . esc_attr( $index ) . '][icon]" value="' . esc_attr( $icon ) . '" placeholder="<i class=\'fas fa-bus\'></i>"></td><td><input type="text" class="widefat" name="van_minh_ticket_vehicle_rows[' . esc_attr( $index ) . '][title]" value="' . esc_attr( $title ) . '" placeholder="Ví dụ: Hãng xe"></td><td><input type="text" class="widefat" name="van_minh_ticket_vehicle_rows[' . esc_attr( $index ) . '][text]" value="' . esc_attr( $text ) . '" placeholder="Ví dụ: Hyundai Universe"></td><td><button type="button" class="button-link-delete vm-vehicle-remove-row">Xóa dòng</button></td></tr>';
+	}
+	echo '</tbody></table>';
+	echo '<p><button type="button" class="button button-secondary vm-vehicle-add-row">Thêm dòng</button></p>';
+	echo '<template class="vm-vehicle-row-template"><tr><td><input type="text" class="widefat" name="van_minh_ticket_vehicle_rows[__index__][icon]" value="" placeholder="<i class=\'fas fa-bus\'></i>"></td><td><input type="text" class="widefat" name="van_minh_ticket_vehicle_rows[__index__][title]" value="" placeholder="Ví dụ: Hãng xe"></td><td><input type="text" class="widefat" name="van_minh_ticket_vehicle_rows[__index__][text]" value="" placeholder="Ví dụ: Hyundai Universe"></td><td><button type="button" class="button-link-delete vm-vehicle-remove-row">Xóa dòng</button></td></tr></template>';
+}
+
+function van_minh_ticket_save_vehicle_info( $post_id ) {
+	if ( ! isset( $_POST['van_minh_ticket_vehicle_info_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['van_minh_ticket_vehicle_info_nonce'] ) ), 'van_minh_ticket_save_vehicle_info' ) ) { return; }
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) { return; }
+	if ( wp_is_post_revision( $post_id ) || 'post' !== get_post_type( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) { return; }
+	$submitted_rows = isset( $_POST['van_minh_ticket_vehicle_rows'] ) && is_array( $_POST['van_minh_ticket_vehicle_rows'] ) ? wp_unslash( $_POST['van_minh_ticket_vehicle_rows'] ) : array();
+	$allowed_icon_html = array( 'i' => array( 'class' => true, 'aria-hidden' => true ) );
+	$clean_rows = array();
+	foreach ( $submitted_rows as $row ) {
+		if ( ! is_array( $row ) ) { continue; }
+		$icon = isset( $row['icon'] ) ? wp_kses( $row['icon'], $allowed_icon_html ) : '';
+		$title = isset( $row['title'] ) ? sanitize_text_field( $row['title'] ) : '';
+		$text = isset( $row['text'] ) ? sanitize_text_field( $row['text'] ) : '';
+		if ( '' === trim( wp_strip_all_tags( $icon ) ) && '' === $title && '' === $text ) { continue; }
+		$clean_rows[] = array( 'icon' => $icon, 'title' => $title, 'text' => $text );
+	}
+	if ( empty( $clean_rows ) ) { delete_post_meta( $post_id, 'thong_tin' ); }
+	else { update_post_meta( $post_id, 'thong_tin', $clean_rows ); }
+}
+add_action( 'save_post_post', 'van_minh_ticket_save_vehicle_info' );
+
+function van_minh_ticket_vehicle_info_admin_script() {
+	echo '<script>(function(){document.addEventListener("click",function(event){var add=event.target.closest(".vm-vehicle-add-row");if(add){var box=add.closest(".inside");if(!box){return;}var table=box.querySelector(".vm-vehicle-info-table");var template=box.querySelector(".vm-vehicle-row-template");if(!table||!template){return;}var body=table.querySelector("tbody");var index=parseInt(body.getAttribute("data-next-index"),10)||0;body.setAttribute("data-next-index",index+1);body.insertAdjacentHTML("beforeend",template.innerHTML.replace(/__index__/g,String(index)));}var remove=event.target.closest(".vm-vehicle-remove-row");if(remove){var row=remove.closest("tr");if(row){row.remove();}}});})();</script>';
+}
+add_action( 'admin_footer-post.php', 'van_minh_ticket_vehicle_info_admin_script' );
+add_action( 'admin_footer-post-new.php', 'van_minh_ticket_vehicle_info_admin_script' );
