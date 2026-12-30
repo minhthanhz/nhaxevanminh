@@ -1181,3 +1181,13 @@ body.is-home .faq-title{margin-bottom:40px}
 @media(max-width:700px){body.is-home .site-header{top:60px}}
 
 @media(max-width:700px){body.is-home .site-header{top:50px}}
+
+/* Homepage customer review cards */
+body.is-home .customer-reviews-section .testimonial-card{border:1.5px solid #00923f;background:#fff11e}
+body.is-home .customer-reviews-section .customer-review-card{border:1.5px solid #00923f;background:#fff11e}
+
+/* Pale green ring around customer review cards */
+body.is-home .customer-reviews-section .customer-review-card,
+body.is-home .customer-reviews-section .testimonial-card{box-shadow:0 0 0 7px #d7eee1,0 12px 28px #18324b0c}
+
+@media(max-width:700px){body.is-home .customer-reviews-stage{gap:30px}}
