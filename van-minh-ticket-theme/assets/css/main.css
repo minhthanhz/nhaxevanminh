@@ -1241,3 +1241,6 @@ body.is-home .testimonial-card__details{color:#5f6c78;font-weight:550}
 body.is-home section .container{margin-left:auto!important;margin-right:auto!important}
 body.is-home .customer-reviews-stage{width:100%;margin-left:auto;margin-right:auto}
 }
+
+/* Match the homepage footer panel width to the mobile section containers. */
+@media(max-width:700px){body.is-home .site-footer .footer-panel{width:calc(100% - 34px)!important;margin-left:auto;margin-right:auto}}
