@@ -1222,3 +1222,22 @@ body.is-home .testimonial-card__details{color:#5f6c78;font-weight:550}
 
 /* Lower non-home navbars by 20px on mobile. */
 @media(max-width:700px){body.is-ticket-booking:not(.front-page) .site-header{top:10px}body.route-results-page .site-header{margin-top:-30px}body.single-post .site-header{margin-top:-10px}.single-preview .single-navbar-band{margin-top:-10px}}
+
+/* Raise non-home navbars by 5px on mobile. */
+@media(max-width:700px){body.is-ticket-booking:not(.front-page) .site-header{top:5px}body.route-results-page .site-header{margin-top:-35px}body.single-post .site-header{margin-top:-15px}.single-preview .single-navbar-band{margin-top:-15px}}
+
+/* Match cargo card width to the other homepage sections on phones. */
+@media(max-width:700px){body.is-home .cargo-services-section .container{width:calc(100% - 28px)!important;max-width:none}body.is-home .cargo-services-grid{width:100%}body.is-home .cargo-service-card{width:100%}}
+
+/* Keep 2px visible space at the outer edge of homepage cards on mobile. */
+@media(max-width:700px){body.is-home section .container{width:calc(100% - 18px)!important;max-width:none}}
+
+@media(max-width:700px){body.is-home section .container{width:calc(100% - 24px)!important;max-width:none}}
+
+@media(max-width:700px){body.is-home section .container{width:calc(100% - 34px)!important;max-width:none}}
+
+/* Explicitly center mobile section containers and review cards. */
+@media(max-width:700px){
+body.is-home section .container{margin-left:auto!important;margin-right:auto!important}
+body.is-home .customer-reviews-stage{width:100%;margin-left:auto;margin-right:auto}
+}
