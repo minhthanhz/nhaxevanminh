@@ -1126,3 +1126,48 @@ body.is-home .footer-panel{border:2px solid #00923f;background:#fff11e;box-shado
 .ticket-booking-page .ticket-route-row:last-child{border-bottom:0}
 .ticket-booking-page .ticket-steps-grid article>span{border:1.5px solid #00923f;background:#fff8a0;color:#008c3b}
 @media(max-width:700px){.ticket-booking-page .ticket-route-columns{row-gap:22px}.ticket-booking-page .ticket-steps-grid{gap:22px}.ticket-booking-page .ticket-booking-help{margin-top:22px}}
+
+/* Keep non-home footers aligned with the content section above. */
+.site-footer .footer-panel{width:min(1200px,calc(100% - 48px))}
+body.front-page .site-footer .footer-panel,
+body.is-home:not(.is-ticket-booking):not(.route-results-page) .site-footer .footer-panel{width:min(1448px,calc(100% - 48px))}
+@media(max-width:700px){.site-footer .footer-panel{width:calc(100% - 28px)}}
+
+/* Office directory cards */
+.office-page-content .office-directory-cards .office-location-card{border:1.5px solid #00923f;background:#fff11e;box-shadow:0 0 0 7px #d7eee1}
+
+/* Green separators in the office list and footer */
+.office-location-item{border-bottom-color:#00923f}
+.footer-bottom{border-top-color:#00923f}
+
+/* Add breathing room between the homepage FAQ cards. */
+body.is-home .faq-list{gap:36px}
+body.is-home .faq-title{margin-bottom:40px}
+@media(max-width:700px){body.is-home .faq-list{gap:30px}body.is-home .faq-title{margin-bottom:34px}}
+
+/* Separate the office directory cards and their outer halos. */
+.office-page-content .office-directory-cards{gap:28px}
+@media(max-width:700px){.office-page-content .office-directory-cards{gap:24px}}
+
+/* Invoice page cards */
+.invoice-page .invoice-guide,
+.invoice-page .invoice-guide-steps article,
+.invoice-page .invoice-note{border:1.5px solid #00923f;background:#fff11e;box-shadow:0 0 0 7px #d7eee1}
+.invoice-page .invoice-guide-steps{gap:24px}
+.invoice-page .invoice-note{color:#655b2d}
+@media(max-width:700px){.invoice-page .invoice-guide-steps{gap:22px}}
+
+/* Remove the pale outer rings from the inner invoice cards. */
+.invoice-page .invoice-guide-steps article,
+.invoice-page .invoice-note{box-shadow:none}
+
+/* Contact page cards */
+.contact-page .contact-form-card{border:1.5px solid #00923f;background:#fff11e;box-shadow:0 0 0 7px #d7eee1}
+.contact-page .contact-detail-card,
+.contact-page .contact-address-note{border:1.5px solid #00923f;background:#fff11e}
+
+/* Green outlines for contact form fields */
+.contact-page .contact-form-fields input,
+.contact-page .contact-message textarea{border-color:#00923f}
+.contact-page .contact-form-fields input:focus,
+.contact-page .contact-message textarea:focus{border-color:#007a35;box-shadow:0 0 0 3px #00923f24}
