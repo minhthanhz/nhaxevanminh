@@ -1191,3 +1191,17 @@ body.is-home .customer-reviews-section .customer-review-card,
 body.is-home .customer-reviews-section .testimonial-card{box-shadow:0 0 0 7px #d7eee1,0 12px 28px #18324b0c}
 
 @media(max-width:700px){body.is-home .customer-reviews-stage{gap:30px}}
+
+/* Improve text weight in homepage customer review cards */
+body.is-home .customer-review-card .customer-review-heading strong{font-weight:750}
+body.is-home .customer-review-card .customer-review-heading small{font-weight:650}
+body.is-home .customer-review-card>p{font-weight:600}
+body.is-home .customer-review-card .review-route{color:#5f6c78;font-weight:550}
+
+/* Apply stronger text across all six desktop testimonial cards. */
+@media(min-width:701px){
+body.is-home .testimonial-card__identity strong{font-weight:750}
+body.is-home .testimonial-card__verified{font-weight:650}
+body.is-home .testimonial-card>p{font-weight:600}
+body.is-home .testimonial-card__details{color:#5f6c78;font-weight:550}
+}
