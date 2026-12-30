@@ -1171,3 +1171,13 @@ body.is-home .faq-title{margin-bottom:40px}
 .contact-page .contact-message textarea{border-color:#00923f}
 .contact-page .contact-form-fields input:focus,
 .contact-page .contact-message textarea:focus{border-color:#007a35;box-shadow:0 0 0 3px #00923f24}
+
+/* Raise the home-style navbar by 20px on desktop and mobile. */
+@media(min-width:701px){body.is-home .site-header{top:91px}}
+@media(max-width:700px){body.is-home .site-header{top:70px}}
+
+/* Raise the navbar another 10px on desktop and mobile. */
+@media(min-width:701px){body.is-home .site-header{top:81px}}
+@media(max-width:700px){body.is-home .site-header{top:60px}}
+
+@media(max-width:700px){body.is-home .site-header{top:50px}}
