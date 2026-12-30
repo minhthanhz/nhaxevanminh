@@ -10,7 +10,7 @@
 					<p class="footer-company-name"><b>NH&#192; XE V&#258;N MINH - &#272;&#7840;I L&#221; ADAM VI&#7878;T</b></p>
 					<p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:contact@nhaxevanminh.vn">contact@nhaxevanminh.vn</a></p>
 					<p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2Z"/></svg><span>T&#7893;ng &#273;&#224;i &#273;&#7863;t v&#233;: <a href="tel:1900575725">1900 57 57 25</a> - <a href="tel:02438506999">0243 850 6999</a></span></p>
-					<p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2Z"/></svg><span>Hotline 24/7: <a href="tel:0888389996">0888 389 996</a> - <a href="tel:0915383663">0915 383 663</a></span></p>
+					<p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2Z"/></svg><span>Hotline 24/7: <a href="tel:0888389996">0888 389 996</a> - <a href="tel:0941859966">0941 859 966</a></span></p>
 					<p><svg class="footer-detail-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Th&#7901;i gian l&#224;m vi&#7879;c: 06:00 - 23:59 (Th&#7913; 2 - Ch&#7911; Nh&#7853;t)</span></p>
 				</div>
 			</div>

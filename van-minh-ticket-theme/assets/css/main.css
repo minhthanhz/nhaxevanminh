@@ -1086,3 +1086,43 @@ body.single-post .article-breadcrumb a[aria-current="page"]{color:#394b5b;font-w
 @media(max-width:700px){body.single-post .site-header{height:56px;padding:0 8px}body.single-post .site-logo{width:180px;height:48px}body.single-post .menu-toggle{display:flex;order:3;width:36px;height:36px;margin-left:8px;border:0;border-radius:50%;background:#009c4b}body.single-post .menu-toggle>span{width:18px;height:2px;border-radius:2px;background:#fff}body.single-post .primary-nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;padding:12px 18px 18px;border:1px solid #dce8dd;border-radius:18px;background:#fff;box-shadow:0 12px 24px #102a4320}body.single-post .primary-nav.is-open{display:block}body.single-post .nav-list{align-items:stretch;flex-direction:column;gap:0}body.single-post .nav-list a{display:block;padding:10px 4px;font-size:14px}}
 body.single-post .article-page,.single-preview .article-page{padding-top:30px}
 @media(max-width:700px){body.single-post .article-breadcrumb,.single-preview .article-breadcrumb{flex-wrap:nowrap;gap:5px;overflow:hidden;white-space:nowrap;font-size:10px}body.single-post .article-breadcrumb>:last-child,.single-preview .article-breadcrumb>:last-child{flex:1 1 auto;min-width:0}}
+
+body.is-home .booking-section .booking-form{background:#fff11e!important}
+
+body.is-home .booking-section .input-wrap,body.is-home .booking-section .input-wrap:hover,body.is-home .booking-section .input-wrap:focus-within,body.is-home .booking-section .route-picker-open,body.is-home .booking-section .input-wrap .booking-icon,body.is-home .booking-section .input-wrap .flag-icon,body.is-home .booking-section .swap-button{border-color:#00923f!important}
+
+body.is-home .booking-steps-section .booking-step-card{background:#fff11e!important}
+
+body.is-home .booking-steps-section .booking-step-icon{border:2.5px solid #00923f}body.is-home .booking-steps-section .booking-step-icon svg{stroke:#00923f!important;stroke-width:3.2px!important}
+
+body.is-home .booking-steps-section .booking-step-card{border-width:2px}
+
+body.is-home .office-contact-card,body.is-home .office-directory{border:2px solid #00923f;background:#fff11e}
+
+body.is-home .office-contact-icon{border:2px solid #00923f}
+
+body.is-home .cargo-service-card{border:2px solid #00923f;background:#fff11e}
+
+body.is-home .cargo-service-card svg{stroke:#00923f;stroke-width:2.1}
+
+body.is-home .faq-item{border:2px solid #00923f;background:#fff11e}
+
+body.is-home .booking-section .booking-form{border:2px solid #00923f!important;box-shadow:0 0 0 9px #d7eee1!important}
+body.is-home .booking-section .input-wrap,body.is-home .booking-section .input-wrap .booking-icon,body.is-home .booking-section .input-wrap .flag-icon,body.is-home .booking-section .swap-button{border-color:#00923f!important}
+/* Matching green outline and pale halo for homepage section cards. */
+body.is-home .booking-step-card,body.is-home .office-contact-card,body.is-home .office-directory,body.is-home .cargo-service-card,body.is-home .faq-item{border-color:#00923f!important;box-shadow:0 0 0 8px #d7eee1!important}
+body.is-home .office-location-card{border-color:#00923f!important}
+body.is-home .office-city-tabs button{border-color:#00923f!important}
+body.is-home .footer-panel{border:2px solid #00923f;background:#fff11e;box-shadow:0 0 0 8px #d7eee1}
+
+@media(max-width:900px){body.is-home .booking-steps-title{margin-bottom:24px}body.is-home .booking-steps-grid{row-gap:28px}}
+@media(max-width:900px){body.is-home .office-system-grid{gap:28px}body.is-home .office-system-title{margin-bottom:36px}body.is-home .cargo-services-grid{gap:28px}body.is-home .cargo-services-title{margin-bottom:34px}body.is-home .faq-list{gap:28px}body.is-home .faq-title{margin-bottom:34px}}
+/* Booking page card colors */
+.ticket-booking-page .ticket-route-panel,
+.ticket-booking-page .ticket-steps-grid article,
+.ticket-booking-page .ticket-booking-help{border:1.5px solid #00923f;background:#fff11e;box-shadow:0 0 0 7px #d7eee1}
+.ticket-booking-page .ticket-route-panel>header{border-bottom-color:#00923f;background:#fff11e}
+.ticket-booking-page .ticket-route-row{border-bottom-color:#8bc99b}
+.ticket-booking-page .ticket-route-row:last-child{border-bottom:0}
+.ticket-booking-page .ticket-steps-grid article>span{border:1.5px solid #00923f;background:#fff8a0;color:#008c3b}
+@media(max-width:700px){.ticket-booking-page .ticket-route-columns{row-gap:22px}.ticket-booking-page .ticket-steps-grid{gap:22px}.ticket-booking-page .ticket-booking-help{margin-top:22px}}

@@ -35,7 +35,7 @@ get_header();
 			</form>
 		</section>
 		<aside class="contact-details" aria-label="Thông tin liên hệ">
-			<a class="contact-hotline" href="tel:1900575725"><small>Hotline hỗ trợ đặt vé</small><strong>1900 57 57 25</strong><span>Hotline 24/7: 0888 389 996 · 0915 383 663</span></a>
+			<a class="contact-hotline" href="tel:1900575725"><small>Hotline hỗ trợ đặt vé</small><strong>1900 57 57 25</strong><span>Hotline 24/7: 0888 389 996 · 0941 859 966</span></a>
 			<div class="contact-detail-grid">
 				<a class="contact-detail-card" href="mailto:contact@nhaxevanminh.vn"><small>Email</small><strong>contact@nhaxevanminh.vn</strong></a>
 				<a class="contact-detail-card" href="https://zalo.me/2790028924321259756" target="_blank" rel="noopener noreferrer"><small>Zalo hỗ trợ</small><strong>Nhắn tin qua Zalo</strong></a>
