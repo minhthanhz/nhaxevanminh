@@ -1205,3 +1205,20 @@ body.is-home .testimonial-card__verified{font-weight:650}
 body.is-home .testimonial-card>p{font-weight:600}
 body.is-home .testimonial-card__details{color:#5f6c78;font-weight:550}
 }
+
+/* Raise the shared navbar on all non-home pages by 20px. */
+@media(min-width:701px){body.is-ticket-booking:not(.front-page) .site-header{top:61px}body.route-results-page .site-header{margin-top:8px}body.single-post .site-header,.single-preview .site-header{margin-top:20px}}
+@media(max-width:700px){body.is-ticket-booking:not(.front-page) .site-header{top:40px}body.route-results-page .site-header{margin-top:0}body.single-post .site-header,.single-preview .site-header{margin-top:20px}}
+@media(min-width:701px){.single-preview .site-header{margin-top:0}.single-preview .single-navbar-band{margin-top:20px}}
+@media(max-width:700px){.single-preview .site-header{margin-top:0}.single-preview .single-navbar-band{margin-top:20px}}
+
+/* Raise non-home navbars another 20px. */
+@media(min-width:701px){body.is-ticket-booking:not(.front-page) .site-header{top:41px}body.route-results-page .site-header{margin-top:-12px}body.single-post .site-header{margin-top:0}.single-preview .single-navbar-band{margin-top:0}}
+@media(max-width:700px){body.is-ticket-booking:not(.front-page) .site-header{top:20px}body.route-results-page .site-header{margin-top:-20px}body.single-post .site-header{margin-top:0}.single-preview .single-navbar-band{margin-top:0}}
+
+/* Raise non-home navbars another 30px. */
+@media(min-width:701px){body.is-ticket-booking:not(.front-page) .site-header{top:11px}body.route-results-page .site-header{margin-top:-42px}body.single-post .site-header{margin-top:-30px}.single-preview .single-navbar-band{margin-top:-30px}}
+@media(max-width:700px){body.is-ticket-booking:not(.front-page) .site-header{top:-10px}body.route-results-page .site-header{margin-top:-50px}body.single-post .site-header{margin-top:-30px}.single-preview .single-navbar-band{margin-top:-30px}}
+
+/* Lower non-home navbars by 20px on mobile. */
+@media(max-width:700px){body.is-ticket-booking:not(.front-page) .site-header{top:10px}body.route-results-page .site-header{margin-top:-30px}body.single-post .site-header{margin-top:-10px}.single-preview .single-navbar-band{margin-top:-10px}}
