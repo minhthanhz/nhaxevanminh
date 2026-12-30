@@ -1244,3 +1244,13 @@ body.is-home .customer-reviews-stage{width:100%;margin-left:auto;margin-right:au
 
 /* Match the homepage footer panel width to the mobile section containers. */
 @media(max-width:700px){body.is-home .site-footer .footer-panel{width:calc(100% - 34px)!important;margin-left:auto;margin-right:auto}}
+
+/* Add top spacing to the single article navbar and its preview. */
+@media(min-width:701px){body.single-post .site-header{margin-top:30px}.single-preview .single-navbar-band{margin-top:30px}}
+@media(max-width:700px){body.single-post .site-header{margin-top:20px}.single-preview .single-navbar-band{margin-top:20px}}
+
+/* Match the single article footer to the homepage footer and article width. */
+body.single-post .site-footer .footer-panel,
+.single-preview .site-footer .footer-panel{width:min(1120px,calc(100% - 40px));max-width:none;border:2px solid #00923f;background:#fff11e;box-shadow:0 0 0 8px #d7eee1}
+@media(max-width:700px){body.single-post .site-footer .footer-panel,
+.single-preview .site-footer .footer-panel{width:calc(100% - 28px)}}
